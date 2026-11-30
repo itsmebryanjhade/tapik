@@ -3,21 +3,13 @@ import { useTranslations } from 'next-intl';
 import { EmailForm } from './EmailForm';
 import { Icon, type IconName } from './Icon';
 import { LadderReveal } from './LadderReveal';
+import { Logo } from './Logo';
 import { Phone } from './Phone';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 const card = 'rounded-md border border-line bg-surface-raised p-5';
-
-export function Logo() {
-  return (
-    <picture>
-      <source srcSet="/brand/tapik-lockup-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
-      <img src="/brand/tapik-lockup-horizontal.svg" alt="Tapik" width={122} height={48} className="h-12 w-auto" />
-    </picture>
-  );
-}
 
 function Point({ icon, title, body }: { icon: IconName; title: string; body: string }) {
   return (
@@ -45,22 +37,23 @@ export function Landing({ locale }: { locale: string }) {
         {t('site.skip')}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-line bg-paper">
-        <nav className={`${wrap} flex h-16 items-center justify-between gap-4`}>
-          <Link href={`/${locale}`} aria-label={t('site.home')} className="-ml-1 rounded-sm px-1">
+      <header className="site-header sticky top-0 z-40 border-b border-line bg-paper">
+        <nav aria-label="Main" className={`${wrap} flex h-[72px] items-center justify-between gap-6`}>
+          <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-1.5 flex items-center rounded-sm p-1.5">
             <Logo />
           </Link>
-          <div className="flex items-center gap-1 sm:gap-2">
-            <ul className="hidden items-center gap-1 md:flex">
+          <div className="flex items-center gap-2">
+            <ul className="hidden items-center md:flex">
               {(['how', 'privacy', 'faq'] as const).map((k) => (
                 <li key={k}>
-                  <a href={`#${k}`} className="inline-flex min-h-11 items-center rounded-sm px-3 text-[15px] text-ink-muted transition-colors hover:text-teal">
-                    {t(`site.${k}`)}
+                  <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center rounded-sm px-3.5 text-[15px] text-ink-muted transition-colors duration-150 hover:text-ink">
+                    <span>{t(`site.${k}`)}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-sm border border-line bg-surface-raised px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+            <span aria-hidden="true" className="mx-2 hidden h-5 w-px bg-line md:block" />
+            <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-sm border border-line bg-surface-raised px-[18px] text-[15px] font-medium text-teal transition-[background-color,transform] duration-150 hover:bg-teal-tint active:translate-y-px">
               {t('site.signIn')}
             </Link>
           </div>
@@ -72,9 +65,8 @@ export function Landing({ locale }: { locale: string }) {
         <section className="pt-12 pb-20 md:pt-20 md:pb-28">
           <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}>
             <div className="enter">
-              <p className="flex items-center gap-3 text-[15px] text-ink-muted">
-                {/* eslint-disable-next-line @next/next/no-img-element -- small brand accent */}
-                <img src="/brand/tapik-icon-glossy.webp" alt="" width={40} height={40} className="size-10 rounded-[10px]" />
+              <p className="flex items-center gap-2.5 text-[15px] text-ink-muted">
+                <span aria-hidden="true" className="size-2.5 rounded-full bg-tap" />
                 {t('hero.eyebrow')}
               </p>
               <h1 className="mt-6 max-w-[14ch] text-[40px] leading-[44px] tracking-[-1.4px] sm:text-[52px] sm:leading-[56px] sm:tracking-[-2px] lg:text-[60px] lg:leading-[64px]">

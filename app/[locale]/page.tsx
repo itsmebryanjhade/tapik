@@ -1,7 +1,8 @@
 import { redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createServerSupabase } from '@/lib/supabase/server';
-import { Landing, Logo } from '@/components/landing/Landing';
+import { Landing } from '@/components/landing/Landing';
+import { Logo } from '@/components/landing/Logo';
 
 async function signOut(formData: FormData) {
   'use server';

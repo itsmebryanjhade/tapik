@@ -107,3 +107,14 @@ body {
   .enter { animation: none; }
   .ladder[data-armed] li { opacity: 1; transform: none; transition: none; }
 }
+
+/* Header: the hairline appears once the page scrolls (scroll-driven, no JS; static line where unsupported). */
+@supports (animation-timeline: scroll()) {
+  .site-header { animation: header-line linear both; animation-timeline: scroll(); animation-range: 0 48px; }
+  @keyframes header-line { from { border-color: transparent; } to { border-color: var(--line); } }
+}
+
+/* Nav links: underline draws from the left on hover. */
+.nav-link span { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; padding-bottom: 2px; transition: background-size 200ms ease-out; }
+.nav-link:hover span { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) { .nav-link span { transition: none; } }

@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createServerSupabase } from '@/lib/supabase/server';
 import { EmailForm } from '@/components/landing/EmailForm';
+import { Logo } from '@/components/landing/Logo';
 
 export default async function LoginPage({
   params,
@@ -22,10 +23,7 @@ export default async function LoginPage({
   return (
     <main className="mx-auto flex min-h-screen max-w-[440px] flex-col px-4 pt-12 pb-16">
       <Link href={`/${locale}`} aria-label={t('back')} className="self-start rounded-sm">
-        <picture>
-          <source srcSet="/brand/tapik-lockup-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
-          <img src="/brand/tapik-lockup-horizontal.svg" alt="Tapik" width={122} height={48} className="h-12 w-auto" />
-        </picture>
+        <Logo />
       </Link>
       <h1 className="mt-12 text-[40px] leading-[44px] tracking-[-1.4px]">{t('loginTitle')}</h1>
       <p className="mt-3 mb-8 text-ink-muted">{t('loginBody')}</p>
