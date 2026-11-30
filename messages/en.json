@@ -154,6 +154,16 @@
         "title": "Not an emergency service",
         "body": "Tapik tells people you trust. It doesn't call responders. In an emergency, call 911."
       }
+    },
+    "email": {
+      "fromLabel": "From",
+      "toLabel": "To",
+      "subjectLabel": "Subject",
+      "subject": "Pakisilip po si Juan",
+      "body": "Si Juan po ay hindi pa nag-check in since 10:00 AM. Kayo po ang pinakamalapit. Pwede po bang pakisilip siya?",
+      "last": "Huling check-in",
+      "lastValue": "Kahapon, 8:46 AM",
+      "remove": "Ayaw ko na pong makatanggap ng alerts para kay Juan"
     }
   },
   "compare": {

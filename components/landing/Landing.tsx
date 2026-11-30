@@ -228,15 +228,58 @@ export function Landing({ locale }: { locale: string }) {
 
         {/* Privacy */}
         <section id="privacy" className="bg-surface">
-          <div className={`${wrap} ${section}`}>
-            <h2 className={h2}>{t('privacy.title')}</h2>
-            <p className="mt-4 max-w-[36rem] text-lg leading-7 text-ink-muted">{t('privacy.body')}</p>
-            <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              <Point icon="mapOff" title={t('privacy.points.location.title')} body={t('privacy.points.location.body')} />
-              <Point icon="check" title={t('privacy.points.status.title')} body={t('privacy.points.status.body')} />
-              <Point icon="mail" title={t('privacy.points.consent.title')} body={t('privacy.points.consent.body')} />
-              <Point icon="phone" title={t('privacy.points.emergency.title')} body={t('privacy.points.emergency.body')} />
-            </ul>
+          <div className={`${wrap} ${section} grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`}>
+            <div>
+              <h2 className={h2}>{t('privacy.title')}</h2>
+              <p className="mt-4 max-w-[30rem] text-lg leading-7 text-ink-muted">{t('privacy.body')}</p>
+              <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+                {([
+                  ['location', 'mapOff'],
+                  ['status', 'check'],
+                  ['consent', 'mail'],
+                  ['emergency', 'phone'],
+                ] as const).map(([k, icon]) => (
+                  <li key={k}>
+                    <span className="flex size-9 items-center justify-center rounded-sm bg-teal-tint text-teal">
+                      <Icon name={icon} className="size-[18px]" />
+                    </span>
+                    <h3 className="mt-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`privacy.points.${k}.title`)}</h3>
+                    <p className="mt-1.5 text-[15px] leading-[22px] text-ink-muted">{t(`privacy.points.${k}.body`)}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* The alert email a contact receives: status only, never a location. Decorative. */}
+            <div aria-hidden="true" className="overflow-hidden rounded-lg border border-line bg-surface-raised">
+              <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
+                <span className="size-2.5 rounded-full bg-line" />
+                <span className="size-2.5 rounded-full bg-line" />
+                <span className="size-2.5 rounded-full bg-line" />
+              </div>
+              <dl className="grid grid-cols-[64px_1fr] gap-y-1.5 border-b border-line px-5 py-4 text-[13px] sm:px-6">
+                <dt className="text-ink-muted">{t('privacy.email.fromLabel')}</dt>
+                <dd>Tapik &lt;alerts@tapik.sanx.dev&gt;</dd>
+                <dt className="text-ink-muted">{t('privacy.email.toLabel')}</dt>
+                <dd>Aling Rosa</dd>
+                <dt className="text-ink-muted">{t('privacy.email.subjectLabel')}</dt>
+                <dd className="font-medium">{t('privacy.email.subject')}</dd>
+              </dl>
+              <div className="px-5 py-6 sm:px-6">
+                <p className="text-[15px] leading-[23px]">{t('privacy.email.body')}</p>
+                <div className="mt-5 flex items-center justify-between gap-4 rounded-md bg-alert-tint px-4 py-3 text-alert">
+                  <span className="flex items-center gap-2 text-[13px] font-medium">
+                    <Icon name="bell" className="size-[18px]" />
+                    {t('privacy.email.last')}
+                  </span>
+                  <span className="font-mono text-[13px] font-medium">{t('privacy.email.lastValue')}</span>
+                </div>
+                <div className="mt-6 border-t border-line pt-4 text-[12px] leading-[18px] text-ink-muted">
+                  <p>{t('footer.emergency')}</p>
+                  <p className="mt-1 text-teal underline underline-offset-2">{t('privacy.email.remove')}</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
