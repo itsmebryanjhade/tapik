@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "description": "Daily check-in para sa mga nakatira mag-isa. Isang tap lang kada araw. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan."
+  },
+  "site": {
+    "skip": "Lumaktaw sa content",
+    "home": "Tapik home",
+    "how": "Paano gumagana",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "signIn": "Mag-sign in",
+    "otherLocale": "English",
+    "otherLocaleLabel": "Read in English"
+  },
+  "auth": {
+    "emailLabel": "Email address",
+    "emailPlaceholder": "ikaw@email.com",
+    "start": "Magsimula nang libre",
+    "send": "I-send ang sign-in link",
+    "sending": "Sine-send ang link…",
+    "note": "Magse-send kami ng sign-in link sa email mo. Walang password.",
+    "sentTitle": "Tingnan ang inbox mo",
+    "sentBody": "Nag-send kami ng sign-in link sa {email}. Buksan ito sa device na ito para tumuloy.",
+    "sentHint": "Wala pa after isang minuto? Silipin ang spam o promotions.",
+    "useOther": "Ibang email ang gamitin",
+    "errorInvalid": "Mukhang hindi ito email address. Baka may typo, gaya ng kulang na @ o tuldok.",
+    "errorRate": "Masyadong maraming sign-in link ang na-send sa maikling oras. Maghintay ng ilang minuto, tapos subukan ulit.",
+    "errorGeneric": "Hindi na-send ang link. I-check ang connection mo at subukan ulit.",
+    "errorLink": "Expired na o nagamit na ang sign-in link na iyon. Ilagay ang email mo para sa bago.",
+    "loginTitle": "Mag-sign in sa Tapik",
+    "loginBody": "Ilagay ang email mo at magse-send kami ng link. Bago ka rito? Ang parehong link ang gagawa ng account mo.",
+    "back": "Bumalik sa Tapik"
+  },
+  "home": {
+    "signedInAs": "Naka-sign in ka bilang {email}",
+    "body": "Ginagawa pa ang daily check-in screen mo. Wala pang sine-send kahit kanino.",
+    "signOut": "Mag-sign out"
+  },
+  "hero": {
+    "eyebrow": "Silence is the signal.",
+    "title": "Daily check-in para sa mga nakatira mag-isa.",
+    "body": "Isang tap kada araw para sabihing okay ka. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan.",
+    "fact": "Libre · Alerts sa email · Gumagana sa kahit anong phone browser"
+  },
+  "phone": {
+    "time": "8:46 AM",
+    "greeting": "Magandang umaga, Bryan",
+    "bannerStrong": "Hinihintay ka today.",
+    "banner": "Mag-check in bago mag-10:00 AM.",
+    "button": "Okay ako",
+    "buttonSub": "Isang tap today",
+    "due": "Due in",
+    "countdown": "1h 13m 42s",
+    "streak": "12-day streak",
+    "nextLabel": "Kapag tahimik ka",
+    "next": "Si Aling Rosa sa 10:30 AM, tapos si Mama sa 11:00 AM"
+  },
+  "why": {
+    "title": "Kapag mag-isa ka, baka ilang araw bago may makapansin.",
+    "body": "Mga 1 sa bawat 11 household sa Pilipinas ay isang tao lang na nakatira mag-isa. Nadulas, nilagnat, namatayan ng phone: kadalasan, hindi alam ng mga taong tutulong na may mali na pala.",
+    "source": "Household figure: Philippine Institute for Development Studies.",
+    "points": {
+      "reply": {
+        "title": "Sa Messenger, kailangan mong mag-reply",
+        "body": "Gumagana lang ang group chat kung kaya mong sumagot. Ang araw na hindi mo kaya ang araw na mahalaga."
+      },
+      "tracking": {
+        "title": "Hindi privacy ang location sharing",
+        "body": "Ang i-share kung nasaan ka buong araw, araw-araw, ay malaking kapalit para sa bihirang masamang araw."
+      },
+      "rule": {
+        "title": "Walang nakakaalam kung kailan dapat mag-alala",
+        "body": "Kakaiba ba na hindi ka pa nagre-reply since kahapon? Kapag walang rule, naghihintayan ang lahat."
+      }
+    }
+  },
+  "how": {
+    "title": "Paano gumagana ang Tapik",
+    "steps": {
+      "one": {
+        "title": "I-set ang oras mo at dalawang tao",
+        "body": "Pumili ng daily deadline, halimbawa 10:00 AM. Magdagdag ng taong malapit, landlady o roommate, at isang kapamilya."
+      },
+      "two": {
+        "title": "I-tap ang Okay ako isang beses kada araw",
+        "body": "Isang tap bago ang deadline mo. Iyon na ang buong habit. Busy o bibiyahe? I-pause muna ang alerts."
+      },
+      "three": {
+        "title": "Kapag tahimik ka, magsisimula ang ladder",
+        "body": "Ikaw muna ang ie-email ng Tapik. After 30 minutes, ang taong pinakamalapit sa'yo. After another 30 minutes, ang pamilya mo."
+      }
+    },
+    "ladderTitle": "Isang umagang hindi nakapag-check in",
+    "ladder": {
+      "you": "Step 1 · Ikaw",
+      "youSub": "Na-send ang reminder",
+      "rosa": "Step 2 · Aling Rosa",
+      "rosaSub": "Na-alert ang malapit na contact",
+      "rosaMsg": "Si Bryan po ay hindi pa nag-check in since 10:00 AM. Kayo po ang pinakamalapit. Pwede po bang pakisilip siya?",
+      "mama": "Step 3 · Mama",
+      "mamaSub": "Na-alert ang pamilya",
+      "safe": "Safe",
+      "safeSub": "Nag-check in si Bryan nang 11:12 AM. Nasabihan na ang lahat na okay siya."
+    }
+  },
+  "privacy": {
+    "title": "Private by design",
+    "body": "Ang alam lang ng Tapik ay kung nag-check in ka. Iyon lang ang sine-share nito.",
+    "points": {
+      "location": {
+        "title": "Walang location, kahit kailan",
+        "body": "Hindi hinihingi, sine-save o sine-send ng Tapik kung nasaan ka."
+      },
+      "status": {
+        "title": "Status lang",
+        "body": "Isang bagay lang ang nalalaman ng contacts mo: kung kailan ka huling nag-check in."
+      },
+      "consent": {
+        "title": "Nauuna ang heads-up sa contacts",
+        "body": "Bawat tao ay may heads-up email pag idinagdag mo, may one-click link para tanggalin ang sarili nila."
+      },
+      "emergency": {
+        "title": "Hindi ito emergency service",
+        "body": "Sinasabihan ng Tapik ang mga taong pinagkakatiwalaan mo. Hindi ito tumatawag ng responders. Sa emergency, tumawag sa 911."
+      }
+    }
+  },
+  "compare": {
+    "title": "Paano naiiba ang Tapik",
+    "body": "Kinuha ng Tapik ang idea ng viral app na \"Are You Dead?\" at binago ang rules para bumagay sa buhay dito.",
+    "caption": "Tapik kumpara sa \"Are You Dead?\" at location sharing",
+    "cols": {
+      "feature": "Feature",
+      "tapik": "Tapik",
+      "ayd": "\"Are You Dead?\"",
+      "location": "Location sharing"
+    },
+    "rows": {
+      "when": {
+        "label": "Kailan nag-a-alert",
+        "tapik": "Within one hour ng sarili mong daily deadline",
+        "ayd": "After mga 48 hours",
+        "location": "Hindi; may kailangang sumilip"
+      },
+      "who": {
+        "label": "Sino ang unang nakakaalam",
+        "tapik": "Ang taong pinakamalapit sa'yo",
+        "ayd": "Pamilya, madalas malayo",
+        "location": "Kung sino ang napatingin"
+      },
+      "how": {
+        "label": "Paano sinasabihan",
+        "tapik": "Isa-isa, 30 minutes ang pagitan",
+        "ayd": "Lahat ng contacts sabay-sabay",
+        "location": "Walang sinasabihan"
+      },
+      "busy": {
+        "label": "Busy o bumibiyahe",
+        "tapik": "I-pause ang alerts",
+        "ayd": "Walang pause",
+        "location": "Tuloy ang sharing"
+      },
+      "where": {
+        "label": "Ang location mo",
+        "tapik": "Hindi kinukuha",
+        "ayd": "Hindi kasama sa alert",
+        "location": "Shared buong araw"
+      }
+    }
+  },
+  "who": {
+    "title": "Para kanino ang Tapik",
+    "items": {
+      "students": {
+        "title": "Mga estudyante sa boarding house",
+        "body": "Malayo sa bahay dahil sa school, may landlady sa baba na sisilip kung pakikiusapan."
+      },
+      "parents": {
+        "title": "Mga magulang na may pamilya abroad",
+        "body": "Mag-isa sa bahay habang nasa abroad ang mga anak, at gusto ng simpleng paraan para sabihing okay sila."
+      },
+      "workers": {
+        "title": "Mga nakatira mag-isa dahil sa trabaho",
+        "body": "Nasa city dahil sa work, nasa probinsya ang pamilya, at may kapitbahay na malapit."
+      }
+    }
+  },
+  "faq": {
+    "title": "Mga madalas itanong",
+    "items": {
+      "free": {
+        "q": "Libre ba ito?",
+        "a": "Oo. Walang ads at walang paid plan."
+      },
+      "contacts": {
+        "q": "Ano ang matatanggap ng contacts ko?",
+        "a": "Pag idinagdag mo sila, isang heads-up email na nagsasabi kung sino ka at ano ang Tapik, may link para tanggalin ang sarili nila. Pagkatapos noon, wala na, maliban kung tumahimik ka. Saka may maikling email na nagsasabi kung kailan ka huling nag-check in at humihiling na silipin ka nila."
+      },
+      "busy": {
+        "q": "Paano kung busy ako o bibiyahe?",
+        "a": "I-pause ang alerts bago ka umalis. Walang ie-email habang naka-pause, at i-on mo ulit pag nakauwi ka na."
+      },
+      "emergency": {
+        "q": "Emergency service ba ito?",
+        "a": "Hindi. Sinasabihan ng Tapik ang mga taong pinagkakatiwalaan mo na tahimik ka. Hindi ito tumatawag ng responders at hindi nito alam kung nasaan ka. Sa emergency, tumawag sa 911."
+      },
+      "data": {
+        "q": "Nasaan ang data ko?",
+        "a": "Ang email, pangalan, daily deadline mo, ang pangalan at email ng dalawang contacts mo, at ang oras ng mga check-in mo ay naka-store sa isang Supabase database. Walang location, walang phone contacts, at walang ibinebenta o ipinapakita sa advertisers."
+      }
+    }
+  },
+  "cta": {
+    "title": "I-set up ang daily check-in mo.",
+    "body": "Dalawang minuto: email mo, deadline mo, dalawang taong pinagkakatiwalaan mo."
+  },
+  "footer": {
+    "tagline": "Silence is the signal.",
+    "emergency": "Not an emergency service. In an emergency, call 911.",
+    "credit": "Built on safety-checkin, MIT licence."
+  },
+  "setup": {
+    "title": "First Time Setup",
+    "subtitle": "Please fill in your basic information",
+    "name": {
+      "label": "Your Name",
+      "placeholder": "Enter your name"
+    },
+    "emergencyEmail": {
+      "label": "Emergency Contact Email",
+      "placeholder": "example@email.com",
+      "help": "If you don't check in for 2 consecutive days, we'll send an alert to this email"
+    },
+    "submit": "Get Started",
+    "processing": "Setting up...",
+    "error": "Setup failed, please try again"
+  },
+  "checkin": {
+    "button": "Check In",
+    "buttonChecked": "Checked In Today",
+    "lastCheckin": "Last Check-in",
+    "streak": "{days} day streak",
+    "reminder": "If you don't check in for 2 consecutive days, the system will automatically email your emergency contact on day 3",
+    "success": "Checked in successfully",
+    "error": "Check-in failed, please retry",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{days} days ago",
+    "never": "Never checked in"
+  },
+  "settings": {
+    "title": "Settings",
+    "name": {
+      "label": "Name",
+      "placeholder": "Enter your name"
+    },
+    "emergencyEmail": {
+      "label": "Emergency Contact Email",
+      "placeholder": "example@email.com"
+    },
+    "history": {
+      "title": "Check-in History",
+      "empty": "No check-in records yet",
+      "last30days": "Last 30 days"
+    },
+    "privacy": "Privacy Policy",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved successfully",
+    "error": "Save failed",
+    "deleteAccount": "Delete Account",
+    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  },
+  "nav": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "language": {
+    "switch": "Switch Language",
+    "zh": "中文",
+    "en": "English"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "back": "Back",
+    "close": "Close"
+  }
+}

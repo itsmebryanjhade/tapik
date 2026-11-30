@@ -1,7 +1,223 @@
 {
-  "app": {
-    "title": "Still Kicking",
-    "description": "Silence is the signal. A daily check-in for people who live alone."
+  "meta": {
+    "description": "A daily check-in for people who live alone. One tap a day. If you go quiet, Tapik reminds you, then the person nearest you, then your family. No location, ever."
+  },
+  "site": {
+    "skip": "Skip to content",
+    "home": "Tapik home",
+    "how": "How it works",
+    "privacy": "Privacy",
+    "faq": "FAQ",
+    "signIn": "Sign in",
+    "otherLocale": "Taglish",
+    "otherLocaleLabel": "Basahin sa Taglish"
+  },
+  "auth": {
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@email.com",
+    "start": "Start free",
+    "send": "Send sign-in link",
+    "sending": "Sending link…",
+    "note": "We'll email you a sign-in link. No password.",
+    "sentTitle": "Check your inbox",
+    "sentBody": "We sent a sign-in link to {email}. Open it on this device to continue.",
+    "sentHint": "No email after a minute? Look in spam or promotions.",
+    "useOther": "Use a different email",
+    "errorInvalid": "That doesn't look like an email address. Check for a typo, like a missing @ or dot.",
+    "errorRate": "Too many sign-in links were sent in a short time. Wait a few minutes, then try again.",
+    "errorGeneric": "The link couldn't be sent. Check your connection and try again.",
+    "errorLink": "That sign-in link expired or was already used. Enter your email for a new one.",
+    "loginTitle": "Sign in to Tapik",
+    "loginBody": "Enter your email and we'll send you a link. New here? The same link creates your account.",
+    "back": "Back to Tapik"
+  },
+  "home": {
+    "signedInAs": "You're signed in as {email}",
+    "body": "Your daily check-in screen is being built. Nothing is being sent to anyone yet.",
+    "signOut": "Sign out"
+  },
+  "hero": {
+    "eyebrow": "Silence is the signal.",
+    "title": "A daily check-in for people who live alone.",
+    "body": "One tap a day says you're okay. If you go quiet, Tapik reminds you, then the person nearest you, then your family. No location, ever.",
+    "fact": "Free · Alerts by email · Works in any phone browser"
+  },
+  "phone": {
+    "time": "8:46 AM",
+    "greeting": "Good morning, Bryan",
+    "bannerStrong": "Waiting for today.",
+    "banner": "Check in before 10:00 AM.",
+    "button": "Okay ako",
+    "buttonSub": "Tap once today",
+    "due": "Due in",
+    "countdown": "1h 13m 42s",
+    "streak": "12-day streak",
+    "nextLabel": "If you're quiet",
+    "next": "Aling Rosa at 10:30 AM, then Mama at 11:00 AM"
+  },
+  "why": {
+    "title": "When you live alone, nobody may notice for days.",
+    "body": "About 1 in 11 households in the Philippines is one person living alone. A fall, a fever, a phone that died: the people who would help often don't know anything is wrong.",
+    "source": "Household figure: Philippine Institute for Development Studies.",
+    "points": {
+      "reply": {
+        "title": "Messenger needs you to reply",
+        "body": "A group chat only works if you can answer it. The day you can't is the day it matters."
+      },
+      "tracking": {
+        "title": "Location sharing isn't privacy",
+        "body": "Sharing where you are all day, every day, is a lot to give up for a rare bad day."
+      },
+      "rule": {
+        "title": "Nobody knows when to worry",
+        "body": "Is it strange you haven't replied since yesterday? Without a rule, everyone waits for someone else."
+      }
+    }
+  },
+  "how": {
+    "title": "How Tapik works",
+    "steps": {
+      "one": {
+        "title": "Set your time and two people",
+        "body": "Pick a daily deadline, like 10:00 AM. Add someone nearby, a landlord or roommate, and someone in your family."
+      },
+      "two": {
+        "title": "Tap Okay ako once a day",
+        "body": "One tap before your deadline. That's the whole habit. Busy or traveling? Pause alerts first."
+      },
+      "three": {
+        "title": "If you're quiet, the ladder starts",
+        "body": "Tapik emails you first. Thirty minutes later, the person nearest you. Thirty minutes after that, your family."
+      }
+    },
+    "ladderTitle": "A missed morning, step by step",
+    "ladder": {
+      "you": "Step 1 · You",
+      "youSub": "Reminder sent",
+      "rosa": "Step 2 · Aling Rosa",
+      "rosaSub": "Nearby contact alerted",
+      "rosaMsg": "Si Bryan po ay hindi pa nag-check in since 10:00 AM. Kayo po ang pinakamalapit. Pwede po bang pakisilip siya?",
+      "mama": "Step 3 · Mama",
+      "mamaSub": "Family alerted",
+      "safe": "Safe",
+      "safeSub": "Bryan checked in at 11:12 AM. Everyone was told he's okay."
+    }
+  },
+  "privacy": {
+    "title": "Private by design",
+    "body": "Tapik only knows whether you checked in. That's all it ever shares.",
+    "points": {
+      "location": {
+        "title": "No location, ever",
+        "body": "Tapik never asks for, stores or sends where you are."
+      },
+      "status": {
+        "title": "Status only",
+        "body": "Your contacts learn one thing: when you last checked in."
+      },
+      "consent": {
+        "title": "Contacts hear from you first",
+        "body": "Each person gets a heads-up email when you add them, with a one-click link to remove themselves."
+      },
+      "emergency": {
+        "title": "Not an emergency service",
+        "body": "Tapik tells people you trust. It doesn't call responders. In an emergency, call 911."
+      }
+    }
+  },
+  "compare": {
+    "title": "How Tapik compares",
+    "body": "Tapik keeps the idea behind the viral app \"Are You Dead?\" and changes the rules to fit how people live here.",
+    "caption": "Tapik compared with \"Are You Dead?\" and location sharing",
+    "cols": {
+      "feature": "Feature",
+      "tapik": "Tapik",
+      "ayd": "\"Are You Dead?\"",
+      "location": "Location sharing"
+    },
+    "rows": {
+      "when": {
+        "label": "When it alerts",
+        "tapik": "Within an hour of your own daily deadline",
+        "ayd": "After about 48 hours",
+        "location": "It doesn't; someone has to check"
+      },
+      "who": {
+        "label": "Who hears first",
+        "tapik": "The person nearest you",
+        "ayd": "Family, often far away",
+        "location": "Whoever happens to look"
+      },
+      "how": {
+        "label": "How people are told",
+        "tapik": "One at a time, 30 minutes apart",
+        "ayd": "All contacts at once",
+        "location": "Nobody is told"
+      },
+      "busy": {
+        "label": "Busy or traveling",
+        "tapik": "Pause alerts",
+        "ayd": "No pause",
+        "location": "Keeps sharing"
+      },
+      "where": {
+        "label": "Your location",
+        "tapik": "Never collected",
+        "ayd": "Not part of the alert",
+        "location": "Shared all day"
+      }
+    }
+  },
+  "who": {
+    "title": "Who Tapik is for",
+    "items": {
+      "students": {
+        "title": "Students in boarding houses",
+        "body": "Far from home for school, with a landlord downstairs who'd look in if asked."
+      },
+      "parents": {
+        "title": "Parents with family abroad",
+        "body": "Living on their own while the kids work overseas, with a simple way to say okay."
+      },
+      "workers": {
+        "title": "People living alone for work",
+        "body": "In the city for the job, with family in the province and a neighbor close by."
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions people ask",
+    "items": {
+      "free": {
+        "q": "Is it free?",
+        "a": "Yes. There are no ads and no paid plan."
+      },
+      "contacts": {
+        "q": "What do my contacts receive?",
+        "a": "When you add them, one heads-up email that says who you are and what Tapik is, with a link to remove themselves. After that, nothing unless you go quiet. Then a short email says when you last checked in and asks them to look in on you."
+      },
+      "busy": {
+        "q": "What if I'm busy or traveling?",
+        "a": "Pause alerts before you go. Nobody is emailed while alerts are paused, and you turn them back on when you're home."
+      },
+      "emergency": {
+        "q": "Is it an emergency service?",
+        "a": "No. Tapik tells people you trust that you've gone quiet. It doesn't contact responders and doesn't know where you are. In an emergency, call 911."
+      },
+      "data": {
+        "q": "Where is my data?",
+        "a": "Your email, name, daily deadline, your two contacts' names and emails, and the times you checked in are stored in a Supabase database. No location, no phone contacts, and nothing is sold or shown to advertisers."
+      }
+    }
+  },
+  "cta": {
+    "title": "Set up your daily check-in.",
+    "body": "Two minutes: your email, your deadline, two people you trust."
+  },
+  "footer": {
+    "tagline": "Silence is the signal.",
+    "emergency": "Not an emergency service. In an emergency, call 911.",
+    "credit": "Built on safety-checkin, MIT licence."
   },
   "setup": {
     "title": "First Time Setup",

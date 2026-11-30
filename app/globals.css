@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
+/* Tokens from docs/design-system/tokens.json (light on :root, dark under prefers-color-scheme). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #f7f9f8;
+  --surface: #ebf0ee;
+  --surface-raised: #ffffff;
+  --line: #d5e2df;
+  --ink: #0b2a2e;
+  --ink-muted: #4a6a6d;
+  --teal: #06525c;
+  --on-teal: #f7f9f8;
+  --teal-tint: #e3eeec;
+  --tap: #f2b705;
+  --alert: #b23b0a;
+  --alert-tint: #fbeee6;
+  --safe: #17694a;
+  --safe-tint: #e2f2ea;
+  --shadow-raised: 0 1px 2px rgba(11, 42, 46, 0.06), 0 6px 20px rgba(11, 42, 46, 0.06);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-full: 999px;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0c1c1e;
+    --surface: #132a2d;
+    --surface-raised: #1a3337;
+    --line: #2a4549;
+    --ink: #e6efee;
+    --ink-muted: #9cb4b7;
+    --teal: #6cc0c9;
+    --on-teal: #04262b;
+    --teal-tint: #16363b;
+    --tap: #f5c84a;
+    --alert: #f4a07a;
+    --alert-tint: #3a2118;
+    --safe: #7fd4a8;
+    --safe-tint: #12302a;
+    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-teal: var(--teal);
+  --color-on-teal: var(--on-teal);
+  --color-teal-tint: var(--teal-tint);
+  --color-tap: var(--tap);
+  --color-alert: var(--alert);
+  --color-alert-tint: var(--alert-tint);
+  --color-safe: var(--safe);
+  --color-safe-tint: var(--safe-tint);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-full: var(--radius-full);
+  --shadow-raised: var(--shadow-raised);
+  --font-sans: var(--font-onest), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring: 2px teal with a 2px paper gap, every focusable control. */
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* Hero enters once on load. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: enter 480ms cubic-bezier(.2, .7, .2, 1) both; }
+.enter-2 { animation-delay: 120ms; }
+
+/* The ladder moment: steps slide in 8px and fade over 240ms, once, when scrolled into view. */
+.ladder[data-armed] li { opacity: 0; transform: translateY(8px); transition: opacity 240ms ease-out, transform 240ms ease-out; }
+.ladder[data-armed][data-played] li { opacity: 1; transform: none; }
+.ladder[data-played] li:nth-child(2) { transition-delay: 500ms; }
+.ladder[data-played] li:nth-child(3) { transition-delay: 1000ms; }
+.ladder[data-played] li:nth-child(4) { transition-delay: 1700ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter { animation: none; }
+  .ladder[data-armed] li { opacity: 1; transform: none; transition: none; }
 }

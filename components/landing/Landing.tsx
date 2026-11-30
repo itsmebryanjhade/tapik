@@ -1,0 +1,268 @@
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { EmailForm } from './EmailForm';
+import { Icon, type IconName } from './Icon';
+import { LadderReveal } from './LadderReveal';
+import { Phone } from './Phone';
+
+const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
+const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
+const section = 'py-20 md:py-28';
+const card = 'rounded-md border border-line bg-surface-raised p-5';
+
+export function Logo() {
+  return (
+    <picture>
+      <source srcSet="/brand/tapik-lockup-horizontal-dark.svg" media="(prefers-color-scheme: dark)" />
+      <img src="/brand/tapik-lockup-horizontal.svg" alt="Tapik" width={122} height={48} className="h-12 w-auto" />
+    </picture>
+  );
+}
+
+function Point({ icon, title, body }: { icon: IconName; title: string; body: string }) {
+  return (
+    <li className={card}>
+      <span className="flex size-10 items-center justify-center rounded-sm bg-teal-tint text-teal">
+        <Icon name={icon} />
+      </span>
+      <h3 className="mt-4 text-lg leading-[26px] font-medium tracking-[-0.2px]">{title}</h3>
+      <p className="mt-2 text-ink-muted">{body}</p>
+    </li>
+  );
+}
+
+export function Landing({ locale }: { locale: string }) {
+  const t = useTranslations();
+  const other = locale === 'tl' ? 'en' : 'tl';
+
+  const steps = ['one', 'two', 'three'] as const;
+  const rows = ['when', 'who', 'how', 'busy', 'where'] as const;
+  const faqs = ['free', 'contacts', 'busy', 'emergency', 'data'] as const;
+
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-teal focus:px-4 focus:py-3 focus:text-on-teal">
+        {t('site.skip')}
+      </a>
+
+      <header className="sticky top-0 z-40 border-b border-line bg-paper">
+        <nav className={`${wrap} flex h-16 items-center justify-between gap-4`}>
+          <Link href={`/${locale}`} aria-label={t('site.home')} className="-ml-1 rounded-sm px-1">
+            <Logo />
+          </Link>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <ul className="hidden items-center gap-1 md:flex">
+              {(['how', 'privacy', 'faq'] as const).map((k) => (
+                <li key={k}>
+                  <a href={`#${k}`} className="inline-flex min-h-11 items-center rounded-sm px-3 text-[15px] text-ink-muted transition-colors hover:text-teal">
+                    {t(`site.${k}`)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-sm border border-line bg-surface-raised px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+              {t('site.signIn')}
+            </Link>
+          </div>
+        </nav>
+      </header>
+
+      <main id="main">
+        {/* Hero */}
+        <section className="pt-12 pb-20 md:pt-20 md:pb-28">
+          <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}>
+            <div className="enter">
+              <p className="flex items-center gap-3 text-[15px] text-ink-muted">
+                {/* eslint-disable-next-line @next/next/no-img-element -- small brand accent */}
+                <img src="/brand/tapik-icon-glossy.webp" alt="" width={40} height={40} className="size-10 rounded-[10px]" />
+                {t('hero.eyebrow')}
+              </p>
+              <h1 className="mt-6 max-w-[14ch] text-[40px] leading-[44px] tracking-[-1.4px] sm:text-[52px] sm:leading-[56px] sm:tracking-[-2px] lg:text-[60px] lg:leading-[64px]">
+                {t('hero.title')}
+              </h1>
+              <p className="mt-6 max-w-[34rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
+              <div className="mt-8">
+                <EmailForm />
+              </div>
+              <p className="mt-6 text-sm text-ink-muted">{t('hero.fact')}</p>
+            </div>
+            <div className="enter enter-2">
+              <Phone />
+            </div>
+          </div>
+        </section>
+
+        {/* Why */}
+        <section className="bg-surface">
+          <div className={`${wrap} ${section}`}>
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+              <h2 className={h2}>{t('why.title')}</h2>
+              <div>
+                <p className="text-lg leading-7">{t('why.body')}</p>
+                <p className="mt-3 text-sm text-ink-muted">{t('why.source')}</p>
+              </div>
+            </div>
+            <ul className="mt-12 grid gap-3 md:grid-cols-3">
+              <Point icon="message" title={t('why.points.reply.title')} body={t('why.points.reply.body')} />
+              <Point icon="eye" title={t('why.points.tracking.title')} body={t('why.points.tracking.body')} />
+              <Point icon="help" title={t('why.points.rule.title')} body={t('why.points.rule.body')} />
+            </ul>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how">
+          <div className={`${wrap} ${section} grid gap-12 lg:grid-cols-2 lg:gap-16`}>
+            <div>
+              <h2 className={h2}>{t('how.title')}</h2>
+              <ol className="mt-10 flex flex-col gap-8">
+                {steps.map((s, i) => (
+                  <li key={s} className="grid grid-cols-[40px_1fr] gap-4">
+                    <span className="flex size-10 items-center justify-center rounded-full border border-line bg-surface-raised font-mono text-[15px] font-medium text-teal">{i + 1}</span>
+                    <div>
+                      <h3 className="text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`how.steps.${s}.title`)}</h3>
+                      <p className="mt-2 text-ink-muted">{t(`how.steps.${s}.body`)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="rounded-lg bg-surface p-4 sm:p-6">
+              <h3 className="mb-5 text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('how.ladderTitle')}</h3>
+              <LadderReveal label={t('how.ladderTitle')}>
+                <Step tone="alert" title={t('how.ladder.you')} time="10:00 AM" sub={t('how.ladder.youSub')} />
+                <Step tone="alert" title={t('how.ladder.rosa')} time="10:30 AM" sub={t('how.ladder.rosaSub')} msg={t('how.ladder.rosaMsg')} />
+                <Step tone="alert" title={t('how.ladder.mama')} time="11:00 AM" sub={t('how.ladder.mamaSub')} />
+                <Step tone="safe" title={t('how.ladder.safe')} time="11:12 AM" sub={t('how.ladder.safeSub')} />
+              </LadderReveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Privacy */}
+        <section id="privacy" className="bg-surface">
+          <div className={`${wrap} ${section}`}>
+            <h2 className={h2}>{t('privacy.title')}</h2>
+            <p className="mt-4 max-w-[36rem] text-lg leading-7 text-ink-muted">{t('privacy.body')}</p>
+            <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <Point icon="mapOff" title={t('privacy.points.location.title')} body={t('privacy.points.location.body')} />
+              <Point icon="check" title={t('privacy.points.status.title')} body={t('privacy.points.status.body')} />
+              <Point icon="mail" title={t('privacy.points.consent.title')} body={t('privacy.points.consent.body')} />
+              <Point icon="phone" title={t('privacy.points.emergency.title')} body={t('privacy.points.emergency.body')} />
+            </ul>
+          </div>
+        </section>
+
+        {/* Compare */}
+        <section>
+          <div className={`${wrap} ${section}`}>
+            <h2 className={h2}>{t('compare.title')}</h2>
+            <p className="mt-4 max-w-[40rem] text-lg leading-7 text-ink-muted">{t('compare.body')}</p>
+            <div role="region" aria-label={t('compare.caption')} tabIndex={0} className="mt-10 overflow-x-auto rounded-md border border-line">
+              <table className="w-full min-w-[680px] border-collapse text-left">
+                <caption className="sr-only">{t('compare.caption')}</caption>
+                <thead>
+                  <tr className="border-b border-line text-[13px] font-medium tracking-[0.2px] text-ink-muted">
+                    <th scope="col" className="w-[22%] bg-surface-raised p-4 font-medium">{t('compare.cols.feature')}</th>
+                    <th scope="col" className="w-[26%] bg-teal-tint p-4 text-base font-medium text-teal">{t('compare.cols.tapik')}</th>
+                    <th scope="col" className="w-[26%] bg-surface-raised p-4 font-medium">{t('compare.cols.ayd')}</th>
+                    <th scope="col" className="w-[26%] bg-surface-raised p-4 font-medium">{t('compare.cols.location')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r} className="border-b border-line last:border-0">
+                      <th scope="row" className="bg-surface-raised p-4 text-sm font-medium">{t(`compare.rows.${r}.label`)}</th>
+                      <td className="bg-teal-tint p-4 font-medium text-teal">{t(`compare.rows.${r}.tapik`)}</td>
+                      <td className="bg-surface-raised p-4 text-ink-muted">{t(`compare.rows.${r}.ayd`)}</td>
+                      <td className="bg-surface-raised p-4 text-ink-muted">{t(`compare.rows.${r}.location`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Who it's for */}
+        <section className="bg-surface">
+          <div className={`${wrap} ${section}`}>
+            <h2 className={h2}>{t('who.title')}</h2>
+            <ul className="mt-12 grid gap-3 md:grid-cols-3">
+              <Point icon="book" title={t('who.items.students.title')} body={t('who.items.students.body')} />
+              <Point icon="plane" title={t('who.items.parents.title')} body={t('who.items.parents.body')} />
+              <Point icon="briefcase" title={t('who.items.workers.title')} body={t('who.items.workers.body')} />
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq">
+          <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
+            <h2 className={h2}>{t('faq.title')}</h2>
+            <div className="border-t border-line">
+              {faqs.map((f) => (
+                <details key={f} className="group border-b border-line">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4 text-lg leading-[26px] font-medium tracking-[-0.2px] transition-colors hover:text-teal [&::-webkit-details-marker]:hidden">
+                    {t(`faq.items.${f}.q`)}
+                    <span className="text-teal transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
+                      <Icon name="plus" />
+                    </span>
+                  </summary>
+                  <p className="max-w-[40rem] pb-5 text-ink-muted">{t(`faq.items.${f}.a`)}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="bg-teal text-on-teal">
+          <div className={`${wrap} ${section} grid items-end gap-10 lg:grid-cols-2 lg:gap-16`}>
+            <div>
+              <h2 className={h2}>{t('cta.title')}</h2>
+              <p className="mt-4 text-lg leading-7 text-on-teal/85">{t('cta.body')}</p>
+            </div>
+            <EmailForm onTeal />
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div className={`${wrap} flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between`}>
+          <div>
+            <Logo />
+            <p className="mt-3 text-ink-muted">{t('footer.tagline')}</p>
+          </div>
+          <div className="flex flex-col gap-2 text-sm text-ink-muted md:items-end md:text-right">
+            <p className="font-medium text-ink">{t('footer.emergency')}</p>
+            <a href="https://github.com/cypggs/safety-checkin" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-teal hover:underline">
+              {t('footer.credit')}
+            </a>
+            <Link href={`/${other}`} hrefLang={other} aria-label={t('site.otherLocaleLabel')} className="inline-flex min-h-11 items-center font-medium text-teal underline-offset-4 hover:underline">
+              {t('site.otherLocale')}
+            </Link>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function Step({ tone, title, time, sub, msg }: { tone: 'alert' | 'safe'; title: string; time: string; sub: string; msg?: string }) {
+  const safe = tone === 'safe';
+  return (
+    <li className={`relative rounded-md px-4 py-3.5 ${safe ? 'bg-safe-tint text-safe' : 'bg-alert-tint text-alert'}`}>
+      <span className={`absolute top-5 -left-[30px] size-3 rounded-full ring-4 ring-surface ${safe ? 'bg-safe' : 'bg-alert'}`} />
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="flex items-center gap-2 text-lg leading-[26px] font-medium tracking-[-0.2px]">
+          <Icon name={safe ? 'check' : 'bell'} />
+          <span className={safe ? '' : 'text-ink'}>{title}</span>
+        </span>
+        <span className="font-mono text-[13px] font-medium">{time}</span>
+      </div>
+      <p className="mt-0.5 text-sm">{sub}</p>
+      {msg && <p className="mt-2.5 rounded-sm bg-surface-raised px-3 py-2.5 text-sm text-ink">{msg}</p>}
+    </li>
+  );
+}
