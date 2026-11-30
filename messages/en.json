@@ -166,63 +166,25 @@
       "remove": "Ayaw ko na pong makatanggap ng alerts para kay Juan"
     }
   },
-  "compare": {
-    "title": "How Tapik compares",
-    "body": "Tapik keeps the idea behind the viral app \"Are You Dead?\" and changes the rules to fit how people live here.",
-    "caption": "Tapik compared with \"Are You Dead?\" and location sharing",
-    "cols": {
-      "feature": "Feature",
-      "tapik": "Tapik",
-      "ayd": "\"Are You Dead?\"",
-      "location": "Location sharing"
-    },
-    "rows": {
-      "when": {
-        "label": "When it alerts",
-        "tapik": "Within an hour of your own daily deadline",
-        "ayd": "After about 48 hours",
-        "location": "It doesn't; someone has to check"
-      },
-      "who": {
-        "label": "Who hears first",
-        "tapik": "The person nearest you",
-        "ayd": "Family, often far away",
-        "location": "Whoever happens to look"
-      },
-      "how": {
-        "label": "How people are told",
-        "tapik": "One at a time, 30 minutes apart",
-        "ayd": "All contacts at once",
-        "location": "Nobody is told"
-      },
-      "busy": {
-        "label": "Busy or traveling",
-        "tapik": "Pause alerts",
-        "ayd": "No pause",
-        "location": "Keeps sharing"
-      },
-      "where": {
-        "label": "Your location",
-        "tapik": "Never collected",
-        "ayd": "Not part of the alert",
-        "location": "Shared all day"
-      }
-    }
-  },
   "who": {
     "title": "Who Tapik is for",
+    "nearbyLabel": "Nearby",
+    "familyLabel": "Family",
     "items": {
       "students": {
         "title": "Students in boarding houses",
-        "body": "Far from home for school, with a landlord downstairs who'd look in if asked."
+        "nearby": "Aling Rosa, landlady downstairs",
+        "family": "Mama, in Iloilo"
       },
       "parents": {
-        "title": "Parents with family abroad",
-        "body": "Living on their own while the kids work overseas, with a simple way to say okay."
+        "title": "Parents with kids abroad",
+        "nearby": "Mang Ben, next door",
+        "family": "Ate Liza, in Dubai"
       },
       "workers": {
         "title": "People living alone for work",
-        "body": "In the city for the job, with family in the province and a neighbor close by."
+        "nearby": "Mika, roommate",
+        "family": "Kuya, in Batangas"
       }
     }
   },

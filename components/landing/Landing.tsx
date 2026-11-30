@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { EmailForm } from './EmailForm';
-import { Icon, type IconName } from './Icon';
+import { Icon } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
 import { PhoneDemo } from './PhoneDemo';
@@ -9,26 +9,12 @@ import { PhoneDemo } from './PhoneDemo';
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
-const card = 'rounded-md border border-line bg-surface-raised p-5';
-
-function Point({ icon, title, body }: { icon: IconName; title: string; body: string }) {
-  return (
-    <li className={card}>
-      <span className="flex size-10 items-center justify-center rounded-sm bg-teal-tint text-teal">
-        <Icon name={icon} />
-      </span>
-      <h3 className="mt-4 text-lg leading-[26px] font-medium tracking-[-0.2px]">{title}</h3>
-      <p className="mt-2 text-ink-muted">{body}</p>
-    </li>
-  );
-}
 
 export function Landing({ locale }: { locale: string }) {
   const t = useTranslations();
   const other = locale === 'tl' ? 'en' : 'tl';
 
   const steps = ['one', 'two', 'three'] as const;
-  const rows = ['when', 'who', 'how', 'busy', 'where'] as const;
   const faqs = ['free', 'contacts', 'busy', 'emergency', 'data'] as const;
 
   return (
@@ -283,51 +269,42 @@ export function Landing({ locale }: { locale: string }) {
           </div>
         </section>
 
-        {/* Compare */}
+        {/* Who it's for */}
         <section>
           <div className={`${wrap} ${section}`}>
-            <h2 className={h2}>{t('compare.title')}</h2>
-            <p className="mt-4 max-w-[40rem] text-lg leading-7 text-ink-muted">{t('compare.body')}</p>
-            <div role="region" aria-label={t('compare.caption')} tabIndex={0} className="mt-10 overflow-x-auto rounded-md border border-line">
-              <table className="w-full min-w-[680px] border-collapse text-left">
-                <caption className="sr-only">{t('compare.caption')}</caption>
-                <thead>
-                  <tr className="border-b border-line text-[13px] font-medium tracking-[0.2px] text-ink-muted">
-                    <th scope="col" className="w-[22%] bg-surface-raised p-4 font-medium">{t('compare.cols.feature')}</th>
-                    <th scope="col" className="w-[26%] bg-teal-tint p-4 text-base font-medium text-teal">{t('compare.cols.tapik')}</th>
-                    <th scope="col" className="w-[26%] bg-surface-raised p-4 font-medium">{t('compare.cols.ayd')}</th>
-                    <th scope="col" className="w-[26%] bg-surface-raised p-4 font-medium">{t('compare.cols.location')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r} className="border-b border-line last:border-0">
-                      <th scope="row" className="bg-surface-raised p-4 text-sm font-medium">{t(`compare.rows.${r}.label`)}</th>
-                      <td className="bg-teal-tint p-4 font-medium text-teal">{t(`compare.rows.${r}.tapik`)}</td>
-                      <td className="bg-surface-raised p-4 text-ink-muted">{t(`compare.rows.${r}.ayd`)}</td>
-                      <td className="bg-surface-raised p-4 text-ink-muted">{t(`compare.rows.${r}.location`)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        {/* Who it's for */}
-        <section className="bg-surface">
-          <div className={`${wrap} ${section}`}>
             <h2 className={h2}>{t('who.title')}</h2>
-            <ul className="mt-12 grid gap-3 md:grid-cols-3">
-              <Point icon="book" title={t('who.items.students.title')} body={t('who.items.students.body')} />
-              <Point icon="plane" title={t('who.items.parents.title')} body={t('who.items.parents.body')} />
-              <Point icon="briefcase" title={t('who.items.workers.title')} body={t('who.items.workers.body')} />
+            <ul className="mt-12 grid gap-4 md:grid-cols-3">
+              {([
+                ['students', 'book'],
+                ['parents', 'plane'],
+                ['workers', 'briefcase'],
+              ] as const).map(([k, icon]) => (
+                <li key={k} className="flex flex-col rounded-lg border border-line bg-surface-raised p-6">
+                  <span className="flex size-10 items-center justify-center rounded-sm bg-teal-tint text-teal">
+                    <Icon name={icon} />
+                  </span>
+                  <h3 className="mt-5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`who.items.${k}.title`)}</h3>
+                  <dl className="mt-6 flex flex-col gap-3 border-t border-line pt-5">
+                    {(['nearby', 'family'] as const).map((r) => (
+                      <div key={r} className="flex items-center gap-3">
+                        <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-surface text-teal">
+                          <Icon name={r === 'nearby' ? 'home' : 'users'} className="size-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <dt className="text-[12px] text-ink-muted">{t(`who.${r}Label`)}</dt>
+                          <dd className="text-[15px] leading-5">{t(`who.items.${k}.${r}`)}</dd>
+                        </div>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
         {/* FAQ */}
-        <section id="faq">
+        <section id="faq" className="bg-surface">
           <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
             <h2 className={h2}>{t('faq.title')}</h2>
             <div className="border-t border-line">

@@ -166,63 +166,25 @@
       "remove": "Ayaw ko na pong makatanggap ng alerts para kay Juan"
     }
   },
-  "compare": {
-    "title": "Paano naiiba ang Tapik",
-    "body": "Kinuha ng Tapik ang idea ng viral app na \"Are You Dead?\" at binago ang rules para bumagay sa buhay dito.",
-    "caption": "Tapik kumpara sa \"Are You Dead?\" at location sharing",
-    "cols": {
-      "feature": "Feature",
-      "tapik": "Tapik",
-      "ayd": "\"Are You Dead?\"",
-      "location": "Location sharing"
-    },
-    "rows": {
-      "when": {
-        "label": "Kailan nag-a-alert",
-        "tapik": "Within one hour ng sarili mong daily deadline",
-        "ayd": "After mga 48 hours",
-        "location": "Hindi; may kailangang sumilip"
-      },
-      "who": {
-        "label": "Sino ang unang nakakaalam",
-        "tapik": "Ang taong pinakamalapit sa'yo",
-        "ayd": "Pamilya, madalas malayo",
-        "location": "Kung sino ang napatingin"
-      },
-      "how": {
-        "label": "Paano sinasabihan",
-        "tapik": "Isa-isa, 30 minutes ang pagitan",
-        "ayd": "Lahat ng contacts sabay-sabay",
-        "location": "Walang sinasabihan"
-      },
-      "busy": {
-        "label": "Busy o bumibiyahe",
-        "tapik": "I-pause ang alerts",
-        "ayd": "Walang pause",
-        "location": "Tuloy ang sharing"
-      },
-      "where": {
-        "label": "Ang location mo",
-        "tapik": "Hindi kinukuha",
-        "ayd": "Hindi kasama sa alert",
-        "location": "Shared buong araw"
-      }
-    }
-  },
   "who": {
     "title": "Para kanino ang Tapik",
+    "nearbyLabel": "Malapit",
+    "familyLabel": "Pamilya",
     "items": {
       "students": {
         "title": "Mga estudyante sa boarding house",
-        "body": "Malayo sa bahay dahil sa school, may landlady sa baba na sisilip kung pakikiusapan."
+        "nearby": "Aling Rosa, landlady sa baba",
+        "family": "Mama, nasa Iloilo"
       },
       "parents": {
-        "title": "Mga magulang na may pamilya abroad",
-        "body": "Mag-isa sa bahay habang nasa abroad ang mga anak, at gusto ng simpleng paraan para sabihing okay sila."
+        "title": "Mga magulang na may anak abroad",
+        "nearby": "Mang Ben, katabing bahay",
+        "family": "Ate Liza, nasa Dubai"
       },
       "workers": {
         "title": "Mga nakatira mag-isa dahil sa trabaho",
-        "body": "Nasa city dahil sa work, nasa probinsya ang pamilya, at may kapitbahay na malapit."
+        "nearby": "Mika, roommate",
+        "family": "Kuya, nasa Batangas"
       }
     }
   },
