@@ -137,3 +137,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .due-pulse, .tap-ripple { animation: none; opacity: 0; }
 }
+
+/* FAQ: answers open smoothly where the browser can animate to auto height; instant elsewhere. */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: hidden; transition: block-size 240ms ease-out, content-visibility 240ms allow-discrete; }
+.faq[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .faq::details-content { transition: none; } }

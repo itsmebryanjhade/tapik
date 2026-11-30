@@ -193,23 +193,23 @@
     "items": {
       "free": {
         "q": "Is it free?",
-        "a": "Yes. There are no ads and no paid plan."
+        "a": "Yes. No ads and no paid plan."
       },
       "contacts": {
         "q": "What do my contacts receive?",
-        "a": "When you add them, one heads-up email that says who you are and what Tapik is, with a link to remove themselves. After that, nothing unless you go quiet. Then a short email says when you last checked in and asks them to look in on you."
+        "a": "One heads-up email when you add them, with a link to remove themselves. After that, nothing unless you go quiet."
       },
       "busy": {
         "q": "What if I'm busy or traveling?",
-        "a": "Pause alerts before you go. Nobody is emailed while alerts are paused, and you turn them back on when you're home."
+        "a": "Pause alerts before you go. Nobody is emailed until you turn them back on."
       },
       "emergency": {
         "q": "Is it an emergency service?",
-        "a": "No. Tapik tells people you trust that you've gone quiet. It doesn't contact responders and doesn't know where you are. In an emergency, call 911."
+        "a": "No. Tapik tells people you trust that you've gone quiet. In an emergency, call 911."
       },
       "data": {
         "q": "Where is my data?",
-        "a": "Your email, name, daily deadline, your two contacts' names and emails, and the times you checked in are stored in a Supabase database. No location, no phone contacts, and nothing is sold or shown to advertisers."
+        "a": "Your email, name, deadline, two contacts and check-in times, stored in Supabase. No location, and nothing is sold."
       }
     }
   },

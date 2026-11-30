@@ -197,19 +197,19 @@
       },
       "contacts": {
         "q": "Ano ang matatanggap ng contacts ko?",
-        "a": "Pag idinagdag mo sila, isang heads-up email na nagsasabi kung sino ka at ano ang Tapik, may link para tanggalin ang sarili nila. Pagkatapos noon, wala na, maliban kung tumahimik ka. Saka may maikling email na nagsasabi kung kailan ka huling nag-check in at humihiling na silipin ka nila."
+        "a": "Isang heads-up email pag idinagdag mo sila, may link para tanggalin ang sarili nila. Pagkatapos noon, wala na, maliban kung tumahimik ka."
       },
       "busy": {
         "q": "Paano kung busy ako o bibiyahe?",
-        "a": "I-pause ang alerts bago ka umalis. Walang ie-email habang naka-pause, at i-on mo ulit pag nakauwi ka na."
+        "a": "I-pause ang alerts bago ka umalis. Walang ie-email hangga’t hindi mo ito ibinabalik."
       },
       "emergency": {
         "q": "Emergency service ba ito?",
-        "a": "Hindi. Sinasabihan ng Tapik ang mga taong pinagkakatiwalaan mo na tahimik ka. Hindi ito tumatawag ng responders at hindi nito alam kung nasaan ka. Sa emergency, tumawag sa 911."
+        "a": "Hindi. Sinasabihan ng Tapik ang mga pinagkakatiwalaan mo na tahimik ka. Sa emergency, tumawag sa 911."
       },
       "data": {
         "q": "Nasaan ang data ko?",
-        "a": "Ang email, pangalan, daily deadline mo, ang pangalan at email ng dalawang contacts mo, at ang oras ng mga check-in mo ay naka-store sa isang Supabase database. Walang location, walang phone contacts, at walang ibinebenta o ipinapakita sa advertisers."
+        "a": "Email, pangalan, deadline, dalawang contacts at oras ng check-in mo, naka-store sa Supabase. Walang location, at walang ibinebenta."
       }
     }
   },

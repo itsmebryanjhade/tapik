@@ -305,18 +305,18 @@ export function Landing({ locale }: { locale: string }) {
 
         {/* FAQ */}
         <section id="faq" className="bg-surface">
-          <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
+          <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
             <h2 className={h2}>{t('faq.title')}</h2>
-            <div className="border-t border-line">
-              {faqs.map((f) => (
-                <details key={f} className="group border-b border-line">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-4 text-lg leading-[26px] font-medium tracking-[-0.2px] transition-colors hover:text-teal [&::-webkit-details-marker]:hidden">
+            <div className="overflow-hidden rounded-lg border border-line bg-surface-raised">
+              {faqs.map((f, i) => (
+                <details key={f} open={i === 0} className="faq group border-b border-line last:border-0">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[17px] leading-6 font-medium tracking-[-0.2px] transition-colors hover:text-teal sm:px-6 [&::-webkit-details-marker]:hidden">
                     {t(`faq.items.${f}.q`)}
-                    <span className="text-teal transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none">
-                      <Icon name="plus" />
+                    <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full border border-line text-teal transition-[transform,background-color] duration-200 group-open:rotate-45 group-open:bg-teal-tint motion-reduce:transition-none">
+                      <Icon name="plus" className="size-4" />
                     </span>
                   </summary>
-                  <p className="max-w-[40rem] pb-5 text-ink-muted">{t(`faq.items.${f}.a`)}</p>
+                  <p className="max-w-[36rem] px-5 pb-5 text-ink-muted sm:px-6">{t(`faq.items.${f}.a`)}</p>
                 </details>
               ))}
             </div>
