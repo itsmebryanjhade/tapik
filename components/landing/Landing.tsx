@@ -10,6 +10,20 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
+// Final CTA card: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
+// gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
+const ctaCard = {
+  '--paper': '#f7f9f8', '--surface': '#ebf0ee', '--surface-raised': '#ffffff', '--line': '#d5e2df',
+  '--ink': '#0b2a2e', '--ink-muted': '#4a6a6d', '--teal': '#06525c', '--on-teal': '#f7f9f8', '--teal-tint': '#e3eeec',
+  colorScheme: 'light',
+  background: [
+    'radial-gradient(50% 70% at 88% 0%, rgba(242, 183, 5, 0.14), transparent 70%)',
+    'radial-gradient(70% 100% at 12% 0%, #1a8a92 0%, transparent 65%)',
+    'linear-gradient(165deg, #0a6872 0%, #06525c 45%, #043a41 100%)',
+  ].join(', '),
+  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(6, 82, 92, 0.55)',
+} as React.CSSProperties;
+
 export function Landing({ locale }: { locale: string }) {
   const t = useTranslations();
   const other = locale === 'tl' ? 'en' : 'tl';
@@ -323,20 +337,15 @@ export function Landing({ locale }: { locale: string }) {
           </div>
         </section>
 
-        {/* Final CTA: a contained teal panel with the app, checked in, rising from its bottom edge. */}
+        {/* Final CTA: text-only card on the brand gradient (owner's call; the one gradient outside the icon). */}
         <section className="py-20 md:py-28">
           <div className={wrap}>
-            <div className="grid overflow-hidden rounded-[28px] bg-teal text-on-teal lg:grid-cols-[1.1fr_1fr]">
-              <div className="flex flex-col justify-center px-6 py-14 sm:px-10 md:px-14 lg:py-20">
-                <h2 className="max-w-[14ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[48px] md:leading-[54px] md:tracking-[-1.8px]">{t('cta.title')}</h2>
-                <p className="mt-4 max-w-[26rem] text-lg leading-7 text-on-teal/80">{t('cta.body')}</p>
-                <div className="mt-9">
+            <div style={ctaCard} className="relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-on-teal sm:px-10 md:py-24">
+              <div className="relative mx-auto flex max-w-[640px] flex-col items-center">
+                <h2 className="max-w-[16ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">{t('cta.title')}</h2>
+                <p className="mt-4 max-w-[28rem] text-lg leading-7 text-balance text-on-teal/80">{t('cta.body')}</p>
+                <div className="mt-10 flex w-full justify-center text-left">
                   <EmailForm onTeal compact />
-                </div>
-              </div>
-              <div className="relative h-[340px] sm:h-[400px] lg:h-auto lg:min-h-[480px]">
-                <div className="absolute top-10 left-1/2 w-[312px] -translate-x-1/2 lg:top-16">
-                  <PhoneDemo still />
                 </div>
               </div>
             </div>
