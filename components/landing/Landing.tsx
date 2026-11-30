@@ -215,13 +215,16 @@ export function Landing({ locale }: { locale: string }) {
         </section>
 
         {/* How it works */}
-        <section id="how">
+        <section id="how" className="relative">
           <div className={`${wrap} ${section}`}>
-            <h2 className={h2}>{t('how.title')}</h2>
-            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+            <h2 className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+              {t.rich('how.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
+            </h2>
+            <ol className="mt-14 grid gap-4 md:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s}>
-                  <div aria-hidden="true" className="flex h-44 items-center justify-center rounded-md border border-line bg-surface px-5">
+                <li key={s} className="rounded-lg border border-line bg-surface-raised p-2">
+                  <div aria-hidden="true" className="relative flex h-44 items-center justify-center rounded-md bg-surface px-5">
+                    <span className="absolute top-3 left-3 rounded-full border border-line bg-surface-raised px-2 py-0.5 font-mono text-[11px] font-medium text-teal">0{i + 1}</span>
                     {i === 0 && (
                       <div className="w-full max-w-[240px] rounded-md border border-line bg-surface-raised p-3.5">
                         <p className="text-[12px] font-medium text-ink-muted">{t('how.ui.deadline')}</p>
@@ -259,14 +262,12 @@ export function Landing({ locale }: { locale: string }) {
                       </div>
                     )}
                   </div>
-                  <p className="mt-5 font-mono text-[13px] font-medium text-teal">0{i + 1}</p>
-                  <h3 className="mt-1.5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`how.steps.${s}.title`)}</h3>
-                  <p className="mt-2 text-ink-muted">{t(`how.steps.${s}.body`)}</p>
+                  <h3 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`how.steps.${s}.title`)}</h3>
                 </li>
               ))}
             </ol>
 
-            <div className="mt-16 rounded-lg bg-surface p-4 sm:p-6 lg:p-8">
+            <div className="mt-4 rounded-[24px] border border-line bg-surface p-4 sm:p-6 lg:p-8">
               <h3 className="text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('how.ladderTitle')}</h3>
               <LadderReveal className="relative mt-5 lg:mt-7">
                 {/* Desktop track: alert from step 1 to 3, safe from 3 to 4; node centres sit 6px into each column. */}
@@ -282,6 +283,7 @@ export function Landing({ locale }: { locale: string }) {
               </LadderReveal>
             </div>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-surface" />
         </section>
 
         {/* Privacy */}

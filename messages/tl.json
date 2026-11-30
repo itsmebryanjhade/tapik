@@ -102,19 +102,16 @@
     }
   },
   "how": {
-    "title": "Paano gumagana ang Tapik",
+    "title": "Paano gumagana ang Tapik. <muted>I-set minsan. Isang tap kada araw.</muted>",
     "steps": {
       "one": {
-        "title": "I-set ang oras mo at dalawang tao",
-        "body": "Pumili ng daily deadline, halimbawa 10:00 AM. Magdagdag ng taong malapit, landlady o roommate, at isang kapamilya."
+        "title": "I-set ang oras mo at dalawang tao"
       },
       "two": {
-        "title": "I-tap ang Okay ako isang beses kada araw",
-        "body": "Isang tap bago ang deadline mo. Iyon na ang buong habit. Busy o bibiyahe? I-pause muna ang alerts."
+        "title": "I-tap ang Okay ako isang beses kada araw"
       },
       "three": {
-        "title": "Kapag tahimik ka, magsisimula ang ladder",
-        "body": "Ikaw muna ang ie-email ng Tapik. After 30 minutes, ang taong pinakamalapit sa'yo. After another 30 minutes, ang pamilya mo."
+        "title": "Kapag tahimik ka, magsisimula ang ladder"
       }
     },
     "ladderTitle": "Isang umagang hindi nakapag-check in",

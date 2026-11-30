@@ -102,19 +102,16 @@
     }
   },
   "how": {
-    "title": "How Tapik works",
+    "title": "How Tapik works. <muted>Set it once. Tap once a day.</muted>",
     "steps": {
       "one": {
-        "title": "Set your time and two people",
-        "body": "Pick a daily deadline, like 10:00 AM. Add someone nearby, a landlord or roommate, and someone in your family."
+        "title": "Set your time and two people"
       },
       "two": {
-        "title": "Tap Okay ako once a day",
-        "body": "One tap before your deadline. That's the whole habit. Busy or traveling? Pause alerts first."
+        "title": "Tap Okay ako once a day"
       },
       "three": {
-        "title": "If you're quiet, the ladder starts",
-        "body": "Tapik emails you first. Thirty minutes later, the person nearest you. Thirty minutes after that, your family."
+        "title": "If you're quiet, the ladder starts"
       }
     },
     "ladderTitle": "A missed morning, step by step",
