@@ -10,12 +10,25 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
-// Final CTA band: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
-// gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
-const ctaBand = {
+// Brand grounds: deep teal gradients from the glossy app icon with a faint tap-yellow glow (owner's call; the only
+// gradients outside the icon). Tokens are pinned to light values inside them so text, the form and the phone demo
+// read the same in both themes.
+const lightTokens = {
   '--paper': '#f7f9f8', '--surface': '#ebf0ee', '--surface-raised': '#ffffff', '--line': '#d5e2df',
   '--ink': '#0b2a2e', '--ink-muted': '#4a6a6d', '--teal': '#06525c', '--on-teal': '#f7f9f8', '--teal-tint': '#e3eeec',
-  colorScheme: 'light',
+  '--tap': '#f2b705', colorScheme: 'light',
+};
+const heroBand = {
+  ...lightTokens,
+  background: [
+    'radial-gradient(38% 55% at 74% 46%, rgba(108, 192, 201, 0.32), transparent 70%)',
+    'radial-gradient(30% 45% at 92% 4%, rgba(242, 183, 5, 0.12), transparent 70%)',
+    'radial-gradient(60% 90% at 8% 0%, #1a8a92 0%, transparent 60%)',
+    'linear-gradient(170deg, #0a6872 0%, #06525c 40%, #043a41 100%)',
+  ].join(', '),
+} as React.CSSProperties;
+const ctaBand = {
+  ...lightTokens,
   background: [
     'radial-gradient(40% 70% at 85% 0%, rgba(242, 183, 5, 0.14), transparent 70%)',
     'radial-gradient(55% 100% at 15% 0%, #1a8a92 0%, transparent 65%)',
@@ -59,35 +72,27 @@ export function Landing({ locale }: { locale: string }) {
       </header>
 
       <main id="main">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className={`${wrap} grid items-center gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-14 lg:pb-24`}>
+        {/* Hero: full-screen brand gradient, one line of copy, the working demo. */}
+        <section style={heroBand} className="relative overflow-hidden text-on-teal">
+          <div className={`${wrap} grid min-h-[calc(100svh-72px)] items-center gap-14 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:py-12`}>
             <div className="enter relative z-10">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-on-teal/90">
                 <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
                 {t('hero.eyebrow')}
               </p>
-              <h1 className="mt-6 max-w-[460px] text-[40px] leading-[44px] tracking-[-1.4px] text-balance sm:text-[54px] sm:leading-[58px] sm:tracking-[-2px] lg:text-[62px] lg:leading-[66px] lg:tracking-[-2.4px]">
+              <h1 className="mt-7 max-w-[460px] text-[42px] leading-[46px] tracking-[-1.5px] text-balance sm:text-[56px] sm:leading-[60px] sm:tracking-[-2.2px] lg:text-[64px] lg:leading-[68px] lg:tracking-[-2.6px]">
                 {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
               </h1>
-              <p className="mt-6 max-w-[28rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
-              <div className="mt-8">
-                <EmailForm compact />
+              <p className="mt-6 max-w-[24rem] text-lg leading-7 text-on-teal/80">{t('hero.body')}</p>
+              <div className="mt-10">
+                <EmailForm onTeal compact />
               </div>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
-                {(['free', 'password', 'location'] as const).map((f) => (
-                  <li key={f} className="flex items-center gap-1.5">
-                    <Icon name="check" className="size-4 text-teal" />
-                    {t(`hero.facts.${f}`)}
-                  </li>
-                ))}
-              </ul>
             </div>
             <div className="enter enter-2 relative flex justify-center">
-              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="hero-rings pointer-events-none absolute top-[42%] left-1/2 w-[760px] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[880px]">
-                <circle r="210" strokeWidth="1" />
-                <circle r="280" strokeWidth="1" opacity="0.75" />
-                <circle r="350" strokeWidth="1" opacity="0.45" />
+              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-[42%] left-1/2 w-[760px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-white lg:w-[900px]">
+                <circle r="210" strokeOpacity="0.14" />
+                <circle r="280" strokeOpacity="0.09" />
+                <circle r="350" strokeOpacity="0.05" />
               </svg>
               <div className="relative">
                 <PhoneDemo />

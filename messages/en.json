@@ -37,12 +37,7 @@
   "hero": {
     "eyebrow": "Silence is the signal.",
     "title": "A daily <nb>check-in</nb> for people who live alone.",
-    "body": "One tap a day says you're okay. Go quiet, and Tapik tells the people nearest you.",
-    "facts": {
-      "free": "Free, no ads",
-      "password": "No password",
-      "location": "No location, ever"
-    }
+    "body": "One tap a day. If you go quiet, the people nearest you find out."
   },
   "phone": {
     "label": "Tapik home screen. Try the check-in button.",
