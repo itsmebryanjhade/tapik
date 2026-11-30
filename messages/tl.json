@@ -49,8 +49,6 @@
   "phone": {
     "label": "Tapik home screen. Subukan ang check-in button.",
     "time": "8:46 AM",
-    "greetingLabel": "Magandang umaga,",
-    "name": "Bryan",
     "bannerWaitStrong": "Hinihintay ka today.",
     "bannerWait": "Mag-check in bago mag-10:00 AM.",
     "bannerDoneStrong": "Naka-check in ka na.",
@@ -70,7 +68,9 @@
     "mama": "Mama",
     "mamaInitial": "M",
     "mamaRole": "pamilya",
-    "mamaTime": "11:00 AM"
+    "mamaTime": "11:00 AM",
+    "day": "Miyerkules",
+    "greeting": "Magandang umaga"
   },
   "why": {
     "title": "Kapag mag-isa ka, baka ilang araw bago may makapansin.",

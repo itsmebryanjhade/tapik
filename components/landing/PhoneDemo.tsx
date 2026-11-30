@@ -57,10 +57,12 @@ export function PhoneDemo() {
           {/* Greeting */}
           <div className="mt-7 flex items-start justify-between">
             <div>
-              <p className="text-[13px] text-ink-muted">{t('greetingLabel')}</p>
-              <p className="text-[26px] leading-[30px] tracking-[-0.8px]">{t('name')}</p>
+              <p className="text-[13px] text-ink-muted">{t('day')}</p>
+              <p className="text-[26px] leading-[30px] tracking-[-0.8px]">{t('greeting')}</p>
             </div>
-            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full border border-line bg-surface-raised text-[13px] font-medium text-teal">B</span>
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full border border-line bg-surface-raised text-teal">
+              <Icon name="user" className="size-[18px]" />
+            </span>
           </div>
 
           {/* Status banner */}

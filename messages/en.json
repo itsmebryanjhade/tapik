@@ -49,8 +49,6 @@
   "phone": {
     "label": "Tapik home screen. Try the check-in button.",
     "time": "8:46 AM",
-    "greetingLabel": "Good morning,",
-    "name": "Bryan",
     "bannerWaitStrong": "Waiting for today.",
     "bannerWait": "Check in before 10:00 AM.",
     "bannerDoneStrong": "Checked in.",
@@ -70,7 +68,9 @@
     "mama": "Mama",
     "mamaInitial": "M",
     "mamaRole": "family",
-    "mamaTime": "11:00 AM"
+    "mamaTime": "11:00 AM",
+    "day": "Wednesday",
+    "greeting": "Good morning"
   },
   "why": {
     "title": "When you live alone, nobody may notice for days.",
