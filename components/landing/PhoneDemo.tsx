@@ -15,20 +15,22 @@ function fmt(s: number) {
   return `${h}h ${String(m).padStart(2, '0')}m ${String(s % 60).padStart(2, '0')}s`;
 }
 
-export function PhoneDemo() {
+// still: a decorative, non-interactive copy frozen in the checked-in state (final CTA).
+export function PhoneDemo({ still = false }: { still?: boolean }) {
   const t = useTranslations('phone');
   const [left, setLeft] = useState(START);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState(still);
   const [ripple, setRipple] = useState(0);
 
   useEffect(() => {
+    if (still) return;
     if (done) {
       const id = setTimeout(() => setDone(false), RESET_AFTER);
       return () => clearTimeout(id);
     }
     const id = setInterval(() => setLeft((s) => (s > 1 ? s - 1 : START)), 1000);
     return () => clearInterval(id);
-  }, [done]);
+  }, [done, still]);
 
   function checkIn() {
     if (done) return;
@@ -40,10 +42,10 @@ export function PhoneDemo() {
   const week = t('week').split(' ');
 
   return (
-    <figure aria-label={t('label')} className="relative mx-auto w-[312px] max-w-full select-none">
+    <figure aria-label={still ? undefined : t('label')} aria-hidden={still || undefined} inert={still || undefined} className="relative mx-auto w-[312px] max-w-full select-none">
       {/* Device */}
       <div className="rounded-[52px] bg-[#0e2124] p-[9px] shadow-[0_1px_2px_rgba(11,42,46,0.08),0_24px_60px_-12px_rgba(11,42,46,0.28)] ring-1 ring-line dark:bg-[#061214]">
-        <div className="relative overflow-hidden rounded-[44px] bg-paper px-5 pt-3.5 pb-6">
+        <div className="relative overflow-hidden rounded-[44px] bg-paper px-5 pt-3.5 pb-6 text-ink">
           {/* Status bar */}
           <div aria-hidden="true" className="relative flex h-7 items-center justify-between px-2 text-[12px] font-medium text-ink">
             <span>{t('time')}</span>

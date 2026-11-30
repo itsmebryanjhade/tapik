@@ -323,19 +323,22 @@ export function Landing({ locale }: { locale: string }) {
           </div>
         </section>
 
-        {/* Final CTA */}
-        <section className="relative overflow-hidden bg-teal text-on-teal">
-          {/* The hero's ripple rings again, faint on teal, centred behind the ask. */}
-          <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-1/2 left-1/2 w-[880px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-current opacity-[0.14]">
-            <circle r="170" />
-            <circle r="250" opacity="0.8" />
-            <circle r="330" opacity="0.55" />
-          </svg>
-          <div className={`${wrap} relative flex flex-col items-center py-24 text-center md:py-32`}>
-            <h2 className="max-w-[18ch] text-[32px] leading-[38px] tracking-[-1px] text-balance md:text-[48px] md:leading-[54px] md:tracking-[-1.8px]">{t('cta.title')}</h2>
-            <p className="mt-4 max-w-[30rem] text-lg leading-7 text-balance text-on-teal/85">{t('cta.body')}</p>
-            <div className="mt-9 flex w-full justify-center text-left">
-              <EmailForm onTeal compact />
+        {/* Final CTA: a contained teal panel with the app, checked in, rising from its bottom edge. */}
+        <section className="py-20 md:py-28">
+          <div className={wrap}>
+            <div className="grid overflow-hidden rounded-[28px] bg-teal text-on-teal lg:grid-cols-[1.1fr_1fr]">
+              <div className="flex flex-col justify-center px-6 py-14 sm:px-10 md:px-14 lg:py-20">
+                <h2 className="max-w-[14ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[48px] md:leading-[54px] md:tracking-[-1.8px]">{t('cta.title')}</h2>
+                <p className="mt-4 max-w-[26rem] text-lg leading-7 text-on-teal/80">{t('cta.body')}</p>
+                <div className="mt-9">
+                  <EmailForm onTeal compact />
+                </div>
+              </div>
+              <div className="relative h-[340px] sm:h-[400px] lg:h-auto lg:min-h-[480px]">
+                <div className="absolute top-10 left-1/2 w-[312px] -translate-x-1/2 lg:top-16">
+                  <PhoneDemo still />
+                </div>
+              </div>
             </div>
           </div>
         </section>
