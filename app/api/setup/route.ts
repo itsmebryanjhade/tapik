@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim().replace(/^["']|["']$/g, '').replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim().replace(/^["']|["']$/g, '');
 
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
 
       if (error) {
         console.error('Error updating user:', error);
-        return NextResponse.json({ error: 'Failed to update user' }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to update user', details: error.message }, { status: 500 });
       }
 
       return NextResponse.json({ user: data });
@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('Error creating user:', error);
-      return NextResponse.json({ error: 'Failed to create user' }, { status: 500 });
+      return NextResponse.json({ error: 'Failed to create user', details: error.message }, { status: 500 });
     }
 
     return NextResponse.json({ user: data });

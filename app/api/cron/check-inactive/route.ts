@@ -3,8 +3,8 @@ import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 import CryptoJS from 'crypto-js';
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim().replace(/^["']|["']$/g, '').replace(/\/rest\/v1\/?$/, '').replace(/\/+$/, '');
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() || (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '').trim().replace(/^["']|["']$/g, '');
 const resendApiKey = process.env.RESEND_API_KEY;
 const cronSecret = process.env.CRON_SECRET;
 const encryptionKey = process.env.NEXT_PUBLIC_ENCRYPTION_KEY || 'still-kicking-default-key';
