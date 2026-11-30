@@ -1,0 +1,26 @@
+<!-- @dsCard group="Check-in" height=380 subtitle="The escalation ladder, mid-alert" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Onest,"Segoe UI",system-ui,sans-serif}
+ol{list-style:none;margin:0 auto;padding:20px 16px 20px 40px;max-width:440px;position:relative;display:flex;flex-direction:column;gap:12px}
+ol::before{content:"";position:absolute;left:23px;top:34px;bottom:34px;width:2px;background:var(--line)}
+li{position:relative;background:var(--surface-raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+li::before{content:"";position:absolute;left:-22px;top:20px;width:12px;height:12px;border-radius:999px;background:var(--line);box-shadow:0 0 0 4px var(--paper)}
+.fired{background:var(--alert-tint);border-color:transparent}
+.fired::before{background:var(--alert)}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h3{margin:0;font-size:18px;line-height:26px;font-weight:500;letter-spacing:-.2px}
+.t{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;font-size:13px;color:var(--alert)}
+.sub{font-size:14px;line-height:20px;color:var(--ink-muted);margin-top:2px}
+.fired .sub{color:var(--alert)}
+.msg{margin-top:10px;background:var(--surface-raised);border-radius:8px;padding:10px 12px;font-size:14px;line-height:20px;color:var(--ink)}
+</style></head><body>
+<ol>
+  <li class="fired"><div class="top"><h3>Step 1 · You</h3><span class="t">10:00 AM</span></div><div class="sub">Reminder sent</div></li>
+  <li class="fired"><div class="top"><h3>Step 2 · Aling Rosa</h3><span class="t">10:30 AM</span></div><div class="sub">Nearby contact alerted</div><div class="msg">Si Bryan po ay hindi pa nag-check in since 10:00 AM. Kayo po ang pinakamalapit. Pwede po bang pakisilip siya?</div></li>
+  <li><div class="top"><h3>Step 3 · Mama</h3></div><div class="sub">Family · alerted at 11:00 AM if still quiet</div></li>
+</ol>
+<script></script>
+</body></html>

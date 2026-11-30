@@ -1,0 +1,40 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+html,body{margin:0;background:var(--paper)}
+.wrap{position:relative;width:960px;height:288px;overflow:hidden;background:var(--paper)}
+svg{position:absolute;inset:0}
+.teal{fill:var(--teal)}.ink{fill:var(--ink)}.tint{fill:var(--teal-tint)}.surface{fill:var(--surface)}.tap{fill:var(--tap)}
+.ripple{fill:none;stroke:var(--tap);stroke-width:8;stroke-linecap:round}
+.ring{fill:none;stroke:var(--paper);stroke-width:2;opacity:.35}
+.r-md{rx:var(--radius-md)}.r-lg{rx:var(--radius-lg)}
+.name{position:absolute;left:48px;bottom:84px;margin:0;font:400 120px/.92 Onest,"Segoe UI",system-ui,sans-serif;letter-spacing:-4.8px;color:var(--ink);max-width:440px}
+.tag{position:absolute;left:52px;bottom:48px;margin:0;font:400 14px/20px Onest,"Segoe UI",system-ui,sans-serif;color:var(--ink-muted);max-width:440px}
+</style></head><body>
+<div class="wrap">
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<!--
+blocks: teal slab 288x288+ (bleeds top/bottom), ink 112x128, teal-tint 112x144, surface 96x96, tap disc r=24
+arrangement: one tall teal slab with satellites, right of x=480, slab bleeding off the right edge
+pattern: literal motif "tap ripple" -> concentric arcs from radius steps (24, 48, 72, 96) over the slab; chosen because the brand is a tap on the shoulder that sends out a quiet signal
+scales: space-4 16 / space-8 32 gaps, radius-md 14, radius-lg 22, radius-full disc
+-->
+<rect class="tint r-lg" x="496" y="32" width="112" height="144"/>
+<rect class="ink r-md" x="496" y="192" width="112" height="128"/>
+<rect class="surface r-md" x="624" y="-16" width="96" height="96"/>
+<rect class="teal r-lg" x="624" y="96" width="368" height="224"/>
+<rect class="teal r-lg" x="736" y="-32" width="256" height="160"/>
+<circle class="ring" cx="828" cy="176" r="48"/>
+<circle class="ring" cx="828" cy="176" r="72"/>
+<circle class="ring" cx="828" cy="176" r="96"/>
+<circle class="tap" cx="828" cy="176" r="24"/>
+<path class="ripple" d="M866 134 A56 56 0 0 1 880 206"/>
+<path class="ripple" d="M892 112 A86 86 0 0 1 912 220"/>
+</svg>
+<h1 class="name">Tapik</h1>
+<p class="tag">Silence is the signal. A daily check-in for people who live alone.</p>
+</div>
+<script></script>
+</body></html>

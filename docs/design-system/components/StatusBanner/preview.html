@@ -1,0 +1,23 @@
+<!-- @dsCard group="Check-in" height=260 subtitle="Waiting, escalating, safe, paused" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);font-family:Onest,"Segoe UI",system-ui,sans-serif}
+.stack{display:flex;flex-direction:column;gap:12px;padding:20px 16px;max-width:440px;margin:0 auto}
+.b{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;font-size:14px;line-height:20px}
+.b svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-top:0}
+.b strong{font-weight:500}
+.wait{background:var(--teal-tint);color:var(--teal)}
+.esc{background:var(--alert-tint);color:var(--alert)}
+.safe{background:var(--safe-tint);color:var(--safe)}
+.pause{background:var(--surface);color:var(--ink-muted)}
+</style></head><body>
+<div class="stack">
+  <div class="b wait"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Waiting for today.</strong> Check in before 10:00 AM.</span></div>
+  <div class="b esc"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><strong>Missed check-in.</strong> Aling Rosa was alerted at 10:30 AM.</span></div>
+  <div class="b safe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><strong>Safe since 10:41 AM.</strong> Your contacts were told you're okay.</span></div>
+  <div class="b pause"><svg viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span><strong>Alerts paused.</strong> Busy mode is on until you turn it off.</span></div>
+</div>
+<script></script>
+</body></html>

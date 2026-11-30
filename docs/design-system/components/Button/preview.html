@@ -1,0 +1,22 @@
+<!-- @dsCard group="Actions" height=150 subtitle="Primary, secondary, quiet" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&display=swap">
+<style>
+body{margin:0;background:var(--paper);font-family:Onest,"Segoe UI",system-ui,sans-serif}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;padding:28px 16px}
+.btn{height:48px;padding:0 20px;border-radius:8px;font:500 15px/1 Onest,"Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid transparent;transition:background 120ms,transform 120ms}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.p{background:var(--teal);color:var(--on-teal)}
+.s{background:var(--surface-raised);color:var(--teal);border-color:var(--line)}
+.s:hover{background:var(--teal-tint)}
+.q{background:transparent;color:var(--teal);text-decoration:underline;text-underline-offset:4px;padding:0 8px}
+</style></head><body>
+<div class="row">
+  <button class="btn p">Save contacts</button>
+  <button class="btn s">Test my ladder</button>
+  <button class="btn q">Pause alerts</button>
+</div>
+<script></script>
+</body></html>

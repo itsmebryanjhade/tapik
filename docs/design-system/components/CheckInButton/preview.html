@@ -1,0 +1,27 @@
+<!-- @dsCard group="Check-in" height=300 subtitle="Due, pressed and done" -->
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Onest,"Segoe UI",system-ui,sans-serif}
+.row{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:28px 16px;flex-wrap:wrap}
+.cell{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ck{width:176px;height:176px;border-radius:999px;border:0;background:var(--teal);color:var(--on-teal);box-shadow:var(--shadow-raised);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;transition:transform 180ms cubic-bezier(.3,1.4,.6,1)}
+.ck:active{transform:scale(.96)}
+.ck:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.ck b{font-size:28px;line-height:32px;font-weight:500;letter-spacing:-.6px}
+.ck span{font-size:13px;opacity:.85}
+.due{box-shadow:var(--shadow-raised),0 0 0 10px var(--teal-tint)}
+.pressed{transform:scale(.96)}
+.done{background:var(--surface-raised);color:var(--teal);border:1px solid var(--line);box-shadow:none}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--tap);display:inline-block;margin-right:6px;vertical-align:1px}
+.cap{font-size:13px;color:var(--ink-muted)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500;color:var(--ink)}
+</style></head><body>
+<div class="row">
+  <div class="cell"><button class="ck due"><b>Okay ako</b><span>Tap once today</span></button><div class="cap">Due · <span class="mono">2h 14m 08s</span></div></div>
+  <div class="cell"><button class="ck pressed"><b>Okay ako</b><span>Checking in…</span></button><div class="cap">Pressed</div></div>
+  <div class="cell"><button class="ck done"><b>Checked in</b><span>7:42 AM</span></button><div class="cap"><span class="dot"></span>12-day streak</div></div>
+</div>
+<script></script>
+</body></html>
