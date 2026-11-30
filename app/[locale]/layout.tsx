@@ -1,0 +1,45 @@
+import type { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { Geist, Noto_Sans_SC } from 'next/font/google';
+import '../globals.css';
+
+// Fonts
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
+const notoSansSC = Noto_Sans_SC({
+  variable: '--font-noto-sans-sc',
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+});
+
+export const metadata: Metadata = {
+  title: 'Still Kicking',
+  description: 'Silence is the signal. A daily check-in for people who live alone.',
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
+  themeColor: '#ffffff',
+};
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale} className={`${geistSans.variable} ${notoSansSC.variable}`}>
+      <body className="antialiased bg-gray-50 min-h-screen">
+        <NextIntlClientProvider messages={messages}>
+          {children}
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}
