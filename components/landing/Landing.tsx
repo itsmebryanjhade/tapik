@@ -72,12 +72,12 @@ export function Landing({ locale }: { locale: string }) {
               <h1 className="mt-6 max-w-[460px] text-[40px] leading-[44px] tracking-[-1.4px] text-balance sm:text-[54px] sm:leading-[58px] sm:tracking-[-2px] lg:text-[62px] lg:leading-[66px] lg:tracking-[-2.4px]">
                 {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
               </h1>
-              <p className="mt-6 max-w-[32rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
-              <div className="mt-9">
-                <EmailForm />
+              <p className="mt-6 max-w-[28rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
+              <div className="mt-8">
+                <EmailForm compact />
               </div>
-              <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
-                {(['free', 'email', 'browser'] as const).map((f) => (
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+                {(['free', 'password', 'location'] as const).map((f) => (
                   <li key={f} className="flex items-center gap-1.5">
                     <Icon name="check" className="size-4 text-teal" />
                     {t(`hero.facts.${f}`)}

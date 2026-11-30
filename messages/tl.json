@@ -39,11 +39,11 @@
   "hero": {
     "eyebrow": "Silence is the signal.",
     "title": "Daily <nb>check-in</nb> para sa mga nakatira mag-isa.",
-    "body": "Isang tap kada araw para sabihing okay ka. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan.",
+    "body": "Isang tap kada araw para sabihing okay ka. Kapag tahimik ka, sasabihan ng Tapik ang mga pinakamalapit sa'yo.",
     "facts": {
       "free": "Libre, walang ads",
-      "email": "Alerts sa email",
-      "browser": "Gumagana sa kahit anong phone browser"
+      "password": "Walang password",
+      "location": "Walang location, kahit kailan"
     }
   },
   "phone": {

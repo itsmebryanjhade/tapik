@@ -9,7 +9,8 @@ type ErrorKey = 'errorInvalid' | 'errorRate' | 'errorGeneric' | 'errorLink';
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function EmailForm({ cta = 'start', onTeal = false, initialError }: { cta?: 'start' | 'send'; onTeal?: boolean; initialError?: 'errorLink' }) {
+// compact: label is screen-reader only and the helper note is hidden (errors still show) — for the hero.
+export function EmailForm({ cta = 'start', onTeal = false, compact = false, initialError }: { cta?: 'start' | 'send'; onTeal?: boolean; compact?: boolean; initialError?: 'errorLink' }) {
   const t = useTranslations('auth');
   const locale = useLocale();
   const id = useId();
@@ -61,7 +62,7 @@ export function EmailForm({ cta = 'start', onTeal = false, initialError }: { cta
   const invalid = status === 'error' && error === 'errorInvalid';
   return (
     <form onSubmit={submit} noValidate className="w-full max-w-md">
-      <label htmlFor={`${id}-email`} className={`mb-2 block text-[13px] font-medium tracking-[0.2px] ${ink}`}>
+      <label htmlFor={`${id}-email`} className={compact ? 'sr-only' : `mb-2 block text-[13px] font-medium tracking-[0.2px] ${ink}`}>
         {t('emailLabel')}
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -90,7 +91,7 @@ export function EmailForm({ cta = 'start', onTeal = false, initialError }: { cta
         </button>
       </div>
       <p id={`${id}-msg`} aria-live="polite" className={`mt-2 text-sm ${status === 'error' ? (onTeal ? 'font-medium text-on-teal' : 'text-alert') : muted}`}>
-        {status === 'error' && error ? t(error) : t('note')}
+        {status === 'error' && error ? t(error) : compact ? null : t('note')}
       </p>
     </form>
   );
