@@ -121,49 +121,56 @@ export function Landing({ locale }: { locale: string }) {
           </div>
         </section>
 
-        {/* Why */}
-        <section className="bg-surface">
-          <div className={`${wrap} ${section}`}>
-            <div className="grid gap-12 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
-              <div>
-                <h2 className={`${h2} max-w-[21ch] text-balance`}>{t('why.title')}</h2>
-                <p className="mt-5 max-w-[30rem] text-lg leading-7 text-ink-muted">{t('why.body')}</p>
-              </div>
-              <div className="rounded-lg border border-line bg-surface-raised p-6 sm:p-8">
-                <p className="text-[64px] leading-none tracking-[-2.5px] text-teal sm:text-[88px] sm:tracking-[-3.5px]">{t('why.stat')}</p>
-                <div aria-hidden="true" className="mt-5 flex gap-2">
-                  {Array.from({ length: 11 }, (_, i) => (
-                    <span key={i} className={`size-3.5 rounded-full ${i === 0 ? 'bg-teal' : 'border border-line bg-surface'}`} />
-                  ))}
-                </div>
-                <p className="mt-5 text-lg leading-7">{t('why.statBody')}</p>
-                <p className="mt-2 text-sm text-ink-muted">{t('why.source')}</p>
-              </div>
-            </div>
+        {/* Why: centred two-tone heading, the 1-in-11 fact as eleven homes (one sending the signal), three gaps. */}
+        <section className="overflow-hidden bg-surface">
+          <style>{`
+            @keyframes why-pulse { 0% { transform: translate(-50%, -50%) scale(.6); opacity: 0; } 15% { opacity: .8; } 100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; } }
+            .why-pulse { animation: why-pulse 4.5s cubic-bezier(.2,.5,.4,1) infinite; }
+            @media (prefers-reduced-motion: reduce) { .why-pulse { animation: none; opacity: 0; } }
+          `}</style>
+          <div className={`${wrap} ${section} flex flex-col items-center text-center`}>
+            <h2 className="max-w-[20ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">
+              {t.rich('why.title', { muted: (c) => <span className="text-ink-muted md:block">{c}</span> })}
+            </h2>
 
-            <h3 className="mt-20 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t('why.toolsTitle')}</h3>
-            <ul className="mt-6 grid gap-10 md:grid-cols-3 md:gap-8">
-              <li>
-                <div aria-hidden="true" className="flex h-28 flex-col items-start justify-center gap-1.5 rounded-md border border-line bg-paper px-5">
+            <div aria-hidden="true" className="mt-14 flex max-w-[330px] flex-wrap justify-center gap-2.5 sm:max-w-none sm:gap-3">
+              {Array.from({ length: 11 }, (_, i) => {
+                const lit = i === 5;
+                return (
+                  <span key={i} className={`relative flex size-11 items-center justify-center rounded-full sm:size-12 ${lit ? 'bg-teal text-on-teal shadow-raised' : 'border border-line bg-surface-raised text-ink-muted/50'}`}>
+                    {lit && [0, 1.5, 3].map((d) => (
+                      <span key={d} style={{ animationDelay: `${d}s` }} className="why-pulse absolute top-1/2 left-1/2 size-12 rounded-full border border-teal/40" />
+                    ))}
+                    <Icon name="home" className="relative size-5" />
+                  </span>
+                );
+              })}
+            </div>
+            <p className="mt-10 text-[56px] leading-none tracking-[-2.4px] text-teal md:text-[72px] md:tracking-[-3px]">{t('why.stat')}</p>
+            <p className="mt-4 max-w-[26rem] text-lg leading-7 text-balance">{t('why.statBody')}</p>
+            <p className="mt-2 text-[13px] text-ink-muted">{t('why.source')}</p>
+
+            <h3 className="mt-24 text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('why.toolsTitle')}</h3>
+            <ul className="mt-6 grid w-full gap-4 text-left md:grid-cols-3">
+              <li className="rounded-lg border border-line bg-surface-raised p-2">
+                <div aria-hidden="true" className="flex h-36 flex-col items-start justify-center gap-1.5 rounded-md bg-paper px-6">
                   <span className="rounded-[14px] rounded-bl-sm bg-surface px-3.5 py-2 text-sm">{t('why.points.reply.ui')}</span>
                   <span className="pl-1 text-[12px] text-ink-muted">{t('why.points.reply.meta')}</span>
                 </div>
-                <h4 className="mt-5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t('why.points.reply.title')}</h4>
-                <p className="mt-2 text-ink-muted">{t('why.points.reply.body')}</p>
+                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.reply.title')}</h4>
               </li>
-              <li>
-                <div aria-hidden="true" className="flex h-28 flex-col items-start justify-center gap-1.5 rounded-md border border-line bg-paper px-5">
+              <li className="rounded-lg border border-line bg-surface-raised p-2">
+                <div aria-hidden="true" className="flex h-36 flex-col items-start justify-center gap-1.5 rounded-md bg-paper px-6">
                   <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-2.5 text-sm">
                     <span className="relative flex size-2.5"><span className="absolute inset-0 rounded-full bg-teal opacity-30 ring-4 ring-teal/20" /><span className="relative size-2.5 rounded-full bg-teal" /></span>
                     {t('why.points.tracking.ui')}
                   </span>
                   <span className="pl-1 text-[12px] text-ink-muted">{t('why.points.tracking.meta')}</span>
                 </div>
-                <h4 className="mt-5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t('why.points.tracking.title')}</h4>
-                <p className="mt-2 text-ink-muted">{t('why.points.tracking.body')}</p>
+                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.tracking.title')}</h4>
               </li>
-              <li>
-                <div aria-hidden="true" className="flex h-28 items-center gap-3 rounded-md border border-line bg-paper px-5">
+              <li className="rounded-lg border border-line bg-surface-raised p-2">
+                <div aria-hidden="true" className="flex h-36 items-center gap-3 rounded-md bg-paper px-6">
                   <span className="relative flex size-10 items-center justify-center rounded-full bg-surface text-sm font-medium text-ink-muted">
                     J<span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-paper bg-line" />
                   </span>
@@ -172,8 +179,7 @@ export function Landing({ locale }: { locale: string }) {
                     <span className="text-[12px] text-ink-muted">{t('why.points.rule.meta')}</span>
                   </span>
                 </div>
-                <h4 className="mt-5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t('why.points.rule.title')}</h4>
-                <p className="mt-2 text-ink-muted">{t('why.points.rule.body')}</p>
+                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.rule.title')}</h4>
               </li>
             </ul>
           </div>

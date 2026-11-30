@@ -72,8 +72,7 @@
     "greeting": "Good morning"
   },
   "why": {
-    "title": "When you live alone, nobody may notice for days.",
-    "body": "A fall, a fever, a phone that died. The people who would help often don't know anything is wrong.",
+    "title": "When you live alone, <muted>nobody may notice for days.</muted>",
     "stat": "1 in 11",
     "statBody": "households in the Philippines is one person living alone.",
     "source": "Philippine Institute for Development Studies",
@@ -82,20 +81,17 @@
       "reply": {
         "ui": "Nak, okay ka lang?",
         "meta": "Sent yesterday · Not seen",
-        "title": "Messenger needs you to reply",
-        "body": "A group chat only works if you can answer it. The day you can't is the day it matters."
+        "title": "Messenger needs you to reply"
       },
       "tracking": {
         "ui": "Sharing live location",
         "meta": "Always on, all day",
-        "title": "Location sharing isn't privacy",
-        "body": "Sharing where you are every hour of every day is a lot to give up for a rare bad day."
+        "title": "Location sharing isn't privacy"
       },
       "rule": {
         "ui": "Juan",
         "meta": "Active 2 days ago",
-        "title": "Nobody knows when to worry",
-        "body": "Is two days quiet normal? Without a rule, everyone waits for someone else to check."
+        "title": "Nobody knows when to worry"
       }
     }
   },

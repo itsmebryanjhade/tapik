@@ -72,8 +72,7 @@
     "greeting": "Magandang umaga"
   },
   "why": {
-    "title": "Kapag mag-isa ka, baka ilang araw bago may makapansin.",
-    "body": "Nadulas, nilagnat, namatayan ng phone. Kadalasan, hindi alam ng mga taong tutulong na may mali na pala.",
+    "title": "Kapag mag-isa ka, <muted>baka ilang araw bago may makapansin.</muted>",
     "stat": "1 sa 11",
     "statBody": "na household sa Pilipinas ay isang tao lang na nakatira mag-isa.",
     "source": "Philippine Institute for Development Studies",
@@ -82,20 +81,17 @@
       "reply": {
         "ui": "Nak, okay ka lang?",
         "meta": "Sent kahapon · Hindi pa seen",
-        "title": "Sa Messenger, kailangan mong mag-reply",
-        "body": "Gumagana lang ang group chat kung kaya mong sumagot. Ang araw na hindi mo kaya ang araw na mahalaga."
+        "title": "Sa Messenger, kailangan mong mag-reply"
       },
       "tracking": {
         "ui": "Sharing live location",
         "meta": "Laging naka-on, buong araw",
-        "title": "Hindi privacy ang location sharing",
-        "body": "Ang i-share kung nasaan ka bawat oras, araw-araw, ay malaking kapalit para sa bihirang masamang araw."
+        "title": "Hindi privacy ang location sharing"
       },
       "rule": {
         "ui": "Juan",
         "meta": "Active 2 days ago",
-        "title": "Walang nakakaalam kung kailan dapat mag-alala",
-        "body": "Normal ba ang dalawang araw na tahimik? Kapag walang rule, naghihintayan ang lahat."
+        "title": "Walang nakakaalam kung kailan dapat mag-alala"
       }
     }
   },
