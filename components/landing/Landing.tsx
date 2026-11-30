@@ -124,7 +124,7 @@ export function Landing({ locale }: { locale: string }) {
         </section>
 
         {/* Why: centred two-tone heading, the 1-in-11 fact as eleven homes (one sending the signal), three gaps. */}
-        <section className="overflow-hidden bg-surface">
+        <section className="relative overflow-hidden bg-surface">
           <div className={`${wrap} ${section} flex flex-col items-center text-center`}>
             <h2 className="max-w-[20ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">
               {t.rich('why.title', { muted: (c) => <span className="text-ink-muted md:block">{c}</span> })}
@@ -160,37 +160,56 @@ export function Landing({ locale }: { locale: string }) {
               <span aria-hidden="true" className="h-px flex-1 bg-line" />
             </div>
             <ul className="mt-6 grid w-full gap-4 text-left md:grid-cols-3">
-              <li className="rounded-lg border border-line bg-surface-raised p-2">
-                <div aria-hidden="true" className="flex h-36 flex-col items-start justify-center gap-1.5 rounded-md bg-paper px-6">
-                  <span className="rounded-[14px] rounded-bl-sm bg-surface px-3.5 py-2 text-sm">{t('why.points.reply.ui')}</span>
-                  <span className="pl-1 text-[12px] text-ink-muted">{t('why.points.reply.meta')}</span>
-                </div>
-                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.reply.title')}</h4>
-              </li>
-              <li className="rounded-lg border border-line bg-surface-raised p-2">
-                <div aria-hidden="true" className="flex h-36 flex-col items-start justify-center gap-1.5 rounded-md bg-paper px-6">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-2.5 text-sm">
-                    <span className="relative flex size-2.5"><span className="absolute inset-0 rounded-full bg-teal opacity-30 ring-4 ring-teal/20" /><span className="relative size-2.5 rounded-full bg-teal" /></span>
-                    {t('why.points.tracking.ui')}
-                  </span>
-                  <span className="pl-1 text-[12px] text-ink-muted">{t('why.points.tracking.meta')}</span>
-                </div>
-                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.tracking.title')}</h4>
-              </li>
-              <li className="rounded-lg border border-line bg-surface-raised p-2">
-                <div aria-hidden="true" className="flex h-36 items-center gap-3 rounded-md bg-paper px-6">
-                  <span className="relative flex size-10 items-center justify-center rounded-full bg-surface text-sm font-medium text-ink-muted">
-                    J<span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-paper bg-line" />
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="text-sm font-medium">{t('why.points.rule.ui')}</span>
-                    <span className="text-[12px] text-ink-muted">{t('why.points.rule.meta')}</span>
-                  </span>
-                </div>
-                <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('why.points.rule.title')}</h4>
-              </li>
+              {([
+                ['reply', 'message'],
+                ['tracking', 'pin'],
+                ['rule', 'users'],
+              ] as const).map(([k, icon]) => (
+                <li key={k} className="rounded-lg border border-line bg-surface-raised p-2">
+                  <div aria-hidden="true" className="relative flex h-40 flex-col justify-center rounded-md bg-paper px-6">
+                    <span className="absolute top-3.5 left-4 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2px] text-ink-muted">
+                      <Icon name={icon} className="size-3.5" />
+                      {t(`why.points.${k}.app`)}
+                    </span>
+                    {k === 'reply' && (
+                      <div className="mt-4 flex flex-col items-end gap-1.5">
+                        <span className="rounded-[16px] rounded-br-sm bg-teal px-3.5 py-2 text-sm text-on-teal">{t('why.points.reply.ui')}</span>
+                        <span className="text-[11px] text-ink-muted">
+                          {t('why.points.reply.meta')} · <span className="font-medium text-alert">{t('why.points.reply.flag')}</span>
+                        </span>
+                      </div>
+                    )}
+                    {k === 'tracking' && (
+                      <div className="mt-4 flex flex-col items-start gap-1.5">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-2.5 text-sm">
+                          <span className="relative flex size-2.5"><span className="absolute inset-0 rounded-full bg-teal opacity-30 ring-4 ring-teal/20" /><span className="relative size-2.5 rounded-full bg-teal" /></span>
+                          {t('why.points.tracking.ui')}
+                        </span>
+                        <span className="pl-1 text-[11px] text-ink-muted">
+                          {t('why.points.tracking.meta')} · <span className="font-medium text-alert">{t('why.points.tracking.flag')}</span>
+                        </span>
+                      </div>
+                    )}
+                    {k === 'rule' && (
+                      <div className="mt-4 flex items-center gap-3">
+                        <span className="relative flex size-10 items-center justify-center rounded-full bg-surface text-sm font-medium text-ink-muted">
+                          J<span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full border-2 border-paper bg-line" />
+                        </span>
+                        <span className="flex flex-col">
+                          <span className="text-sm font-medium">{t('why.points.rule.ui')}</span>
+                          <span className="text-[11px] text-ink-muted">
+                            {t('why.points.rule.meta')} <span className="font-medium text-alert">{t('why.points.rule.flag')}</span>
+                          </span>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <h4 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`why.points.${k}.title`)}</h4>
+                </li>
+              ))}
             </ul>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </section>
 
         {/* How it works */}

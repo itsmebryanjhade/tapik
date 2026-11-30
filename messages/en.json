@@ -80,18 +80,24 @@
     "points": {
       "reply": {
         "ui": "Nak, okay ka lang?",
-        "meta": "Sent yesterday · Not seen",
-        "title": "Messenger needs you to reply"
+        "meta": "Sent yesterday",
+        "title": "Messenger needs you to reply",
+        "app": "Messenger",
+        "flag": "Not seen"
       },
       "tracking": {
         "ui": "Sharing live location",
-        "meta": "Always on, all day",
-        "title": "Location sharing isn't privacy"
+        "meta": "Live",
+        "title": "Location sharing isn't privacy",
+        "app": "Location sharing",
+        "flag": "Always on, all day"
       },
       "rule": {
         "ui": "Juan",
-        "meta": "Active 2 days ago",
-        "title": "Nobody knows when to worry"
+        "meta": "Active",
+        "title": "Nobody knows when to worry",
+        "app": "Group chat",
+        "flag": "2 days ago"
       }
     }
   },

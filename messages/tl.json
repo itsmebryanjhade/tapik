@@ -80,18 +80,24 @@
     "points": {
       "reply": {
         "ui": "Nak, okay ka lang?",
-        "meta": "Sent kahapon · Hindi pa seen",
-        "title": "Sa Messenger, kailangan mong mag-reply"
+        "meta": "Sent kahapon",
+        "title": "Sa Messenger, kailangan mong mag-reply",
+        "app": "Messenger",
+        "flag": "Hindi pa seen"
       },
       "tracking": {
         "ui": "Sharing live location",
-        "meta": "Laging naka-on, buong araw",
-        "title": "Hindi privacy ang location sharing"
+        "meta": "Live",
+        "title": "Hindi privacy ang location sharing",
+        "app": "Location sharing",
+        "flag": "Laging naka-on, buong araw"
       },
       "rule": {
         "ui": "Juan",
-        "meta": "Active 2 days ago",
-        "title": "Walang nakakaalam kung kailan dapat mag-alala"
+        "meta": "Active",
+        "title": "Walang nakakaalam kung kailan dapat mag-alala",
+        "app": "Group chat",
+        "flag": "2 days ago"
       }
     }
   },
