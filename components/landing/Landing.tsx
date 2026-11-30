@@ -69,7 +69,7 @@ export function Landing({ locale }: { locale: string }) {
 
       <main id="main">
         {/* Hero: centred copy on paper, the working app rising from the section's bottom edge. */}
-        <section className="relative overflow-hidden border-b border-line">
+        <section className="relative overflow-hidden">
           <div aria-hidden="true" style={heroDots} className="hero-fade pointer-events-none absolute inset-0" />
           <div className={`${wrap} relative flex flex-col items-center pt-14 text-center md:pt-20`}>
             <p className="enter inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
@@ -119,6 +119,8 @@ export function Landing({ locale }: { locale: string }) {
               </div>
             </div>
           </div>
+          {/* No seam: the hero's bottom dissolves into the next section's surface, phone and rings with it. */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-b from-transparent to-surface" />
         </section>
 
         {/* Why: centred two-tone heading, the 1-in-11 fact as eleven homes (one sending the signal), three gaps. */}
