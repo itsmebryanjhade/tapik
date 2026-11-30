@@ -133,24 +133,19 @@
     }
   },
   "privacy": {
-    "title": "Private by design",
-    "body": "Tapik only knows whether you checked in. That's all it ever shares.",
+    "title": "Private by design. <muted>Your status, never your location.</muted>",
     "points": {
       "location": {
-        "title": "No location, ever",
-        "body": "Tapik never asks for, stores or sends where you are."
+        "title": "No location, ever"
       },
       "status": {
-        "title": "Status only",
-        "body": "Your contacts learn one thing: when you last checked in."
+        "title": "Status only"
       },
       "consent": {
-        "title": "Contacts hear from you first",
-        "body": "Each person gets a heads-up email when you add them, with a one-click link to remove themselves."
+        "title": "Contacts hear from you first"
       },
       "emergency": {
-        "title": "Not an emergency service",
-        "body": "Tapik tells people you trust. It doesn't call responders. In an emergency, call 911."
+        "title": "Not an emergency service"
       }
     },
     "email": {

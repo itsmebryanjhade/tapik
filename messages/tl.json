@@ -133,24 +133,19 @@
     }
   },
   "privacy": {
-    "title": "Private by design",
-    "body": "Ang alam lang ng Tapik ay kung nag-check in ka. Iyon lang ang sine-share nito.",
+    "title": "Private by design. <muted>Status mo lang, hindi ang location mo.</muted>",
     "points": {
       "location": {
-        "title": "Walang location, kahit kailan",
-        "body": "Hindi hinihingi, sine-save o sine-send ng Tapik kung nasaan ka."
+        "title": "Walang location, kahit kailan"
       },
       "status": {
-        "title": "Status lang",
-        "body": "Isang bagay lang ang nalalaman ng contacts mo: kung kailan ka huling nag-check in."
+        "title": "Status lang"
       },
       "consent": {
-        "title": "Nauuna ang heads-up sa contacts",
-        "body": "Bawat tao ay may heads-up email pag idinagdag mo, may one-click link para tanggalin ang sarili nila."
+        "title": "Nauuna ang heads-up sa contacts"
       },
       "emergency": {
-        "title": "Hindi ito emergency service",
-        "body": "Sinasabihan ng Tapik ang mga taong pinagkakatiwalaan mo. Hindi ito tumatawag ng responders. Sa emergency, tumawag sa 911."
+        "title": "Hindi ito emergency service"
       }
     },
     "email": {

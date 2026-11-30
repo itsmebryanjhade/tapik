@@ -287,31 +287,31 @@ export function Landing({ locale }: { locale: string }) {
         </section>
 
         {/* Privacy */}
-        <section id="privacy" className="bg-surface">
+        <section id="privacy" className="relative bg-surface">
           <div className={`${wrap} ${section} grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`}>
             <div>
-              <h2 className={h2}>{t('privacy.title')}</h2>
-              <p className="mt-4 max-w-[30rem] text-lg leading-7 text-ink-muted">{t('privacy.body')}</p>
-              <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+              <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+                {t.rich('privacy.title', { muted: (c) => <span className="text-ink-muted">{c}</span> })}
+              </h2>
+              <ul className="mt-10 border-t border-line">
                 {([
                   ['location', 'mapOff'],
                   ['status', 'check'],
                   ['consent', 'mail'],
                   ['emergency', 'phone'],
                 ] as const).map(([k, icon]) => (
-                  <li key={k}>
-                    <span className="flex size-9 items-center justify-center rounded-sm bg-teal-tint text-teal">
+                  <li key={k} className="flex items-center gap-4 border-b border-line py-4">
+                    <span className="flex size-9 flex-none items-center justify-center rounded-full bg-surface-raised text-teal ring-1 ring-line">
                       <Icon name={icon} className="size-[18px]" />
                     </span>
-                    <h3 className="mt-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`privacy.points.${k}.title`)}</h3>
-                    <p className="mt-1.5 text-[15px] leading-[22px] text-ink-muted">{t(`privacy.points.${k}.body`)}</p>
+                    <h3 className="text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`privacy.points.${k}.title`)}</h3>
                   </li>
                 ))}
               </ul>
             </div>
 
             {/* The alert email a contact receives: status only, never a location. Decorative. */}
-            <div aria-hidden="true" className="overflow-hidden rounded-lg border border-line bg-surface-raised">
+            <div aria-hidden="true" className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
               <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
                 <span className="size-2.5 rounded-full bg-line" />
                 <span className="size-2.5 rounded-full bg-line" />
@@ -341,6 +341,7 @@ export function Landing({ locale }: { locale: string }) {
               </div>
             </div>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper" />
         </section>
 
         {/* Who it's for */}
