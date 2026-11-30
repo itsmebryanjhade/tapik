@@ -1,9 +1,14 @@
 @import "tailwindcss";
 
-/* Tokens from docs/design-system/tokens.json (light on :root, dark under prefers-color-scheme). */
+/* Theme comes from <html data-theme>, set before paint by the script in app/[locale]/layout.tsx. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Tokens from docs/design-system/tokens.json (light on :root, dark under [data-theme=dark]).
+   --section is a landing-page ground between paper and surface, so section fades stay soft in light. */
 :root {
   --paper: #f7f9f8;
   --surface: #ebf0ee;
+  --section: #f0f4f3;
   --surface-raised: #ffffff;
   --line: #d5e2df;
   --ink: #0b2a2e;
@@ -24,30 +29,30 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0c1c1e;
-    --surface: #132a2d;
-    --surface-raised: #1a3337;
-    --line: #2a4549;
-    --ink: #e6efee;
-    --ink-muted: #9cb4b7;
-    --teal: #6cc0c9;
-    --on-teal: #04262b;
-    --teal-tint: #16363b;
-    --tap: #f5c84a;
-    --alert: #f4a07a;
-    --alert-tint: #3a2118;
-    --safe: #7fd4a8;
-    --safe-tint: #12302a;
-    --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  --paper: #0c1c1e;
+  --surface: #132a2d;
+  --section: #132a2d;
+  --surface-raised: #1a3337;
+  --line: #2a4549;
+  --ink: #e6efee;
+  --ink-muted: #9cb4b7;
+  --teal: #6cc0c9;
+  --on-teal: #04262b;
+  --teal-tint: #16363b;
+  --tap: #f5c84a;
+  --alert: #f4a07a;
+  --alert-tint: #3a2118;
+  --safe: #7fd4a8;
+  --safe-tint: #12302a;
+  --shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-section: var(--section);
   --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
   --color-ink: var(--ink);
@@ -111,12 +116,6 @@ body {
   html { scroll-behavior: auto; }
   .enter { animation: none; }
   .ladder[data-armed] li, .ladder[data-armed] .ladder-fill { opacity: 1; transform: none; transition: none; }
-}
-
-/* Header: the hairline appears once the page scrolls (scroll-driven, no JS; static line where unsupported). */
-@supports (animation-timeline: scroll()) {
-  .site-header { animation: header-line linear both; animation-timeline: scroll(); animation-range: 0 48px; }
-  @keyframes header-line { from { border-color: transparent; } to { border-color: var(--line); } }
 }
 
 /* Nav links: underline draws from the left on hover. */

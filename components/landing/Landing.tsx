@@ -6,6 +6,7 @@ import { Icon } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
 import { PhoneDemo } from './PhoneDemo';
+import { ThemeToggle } from './ThemeToggle';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
@@ -44,27 +45,33 @@ export function Landing({ locale }: { locale: string }) {
         {t('site.skip')}
       </a>
 
-      <header className="site-header sticky top-0 z-40 border-b border-line bg-paper">
-        <nav aria-label="Main" className={`${wrap} flex h-[72px] items-center justify-between gap-6`}>
-          <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-1.5 flex items-center rounded-sm p-1.5">
-            <Logo />
-          </Link>
-          <div className="flex items-center gap-2">
+      {/* Floating pill header: frosted, rounded, logo left, links centred, theme toggle and Sign in right. */}
+      <header className="sticky top-0 z-40 pt-3">
+        <div className={wrap}>
+          <nav
+            aria-label="Main"
+            className="grid h-[60px] grid-cols-[1fr_auto] items-center rounded-full border border-line bg-paper/75 pr-2 pl-5 shadow-[0_10px_30px_-14px_rgba(11,42,46,0.22)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr]"
+          >
+            <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-2 flex items-center justify-self-start rounded-full p-2">
+              <Logo className="h-[30px] w-auto" />
+            </Link>
             <ul className="hidden items-center md:flex">
               {(['how', 'privacy', 'faq'] as const).map((k) => (
                 <li key={k}>
-                  <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center rounded-sm px-3.5 text-[15px] text-ink-muted transition-colors duration-150 hover:text-ink">
+                  <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center rounded-full px-4 text-[15px] text-ink-muted transition-colors duration-150 hover:text-ink">
                     <span>{t(`site.${k}`)}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <span aria-hidden="true" className="mx-2 hidden h-5 w-px bg-line md:block" />
-            <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-sm border border-line bg-surface-raised px-[18px] text-[15px] font-medium text-teal transition-[background-color,transform] duration-150 hover:bg-teal-tint active:translate-y-px">
-              {t('site.signIn')}
-            </Link>
-          </div>
-        </nav>
+            <div className="flex items-center gap-1 justify-self-end">
+              <ThemeToggle />
+              <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-full bg-teal px-5 text-[15px] font-medium text-on-teal transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px">
+                {t('site.signIn')}
+              </Link>
+            </div>
+          </nav>
+        </div>
       </header>
 
       <main id="main">
@@ -120,11 +127,11 @@ export function Landing({ locale }: { locale: string }) {
             </div>
           </div>
           {/* No seam: the hero's bottom dissolves into the next section's surface, phone and rings with it. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-b from-transparent to-surface" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-b from-transparent to-section" />
         </section>
 
         {/* Why: editorial split (heading left, the 1-in-11 stat card right), then the three gaps. */}
-        <section className="relative overflow-hidden bg-surface">
+        <section className="relative overflow-hidden bg-section">
           <div className={`${wrap} ${section} flex flex-col items-center`}>
             <div className="grid w-full items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
               <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
@@ -283,11 +290,11 @@ export function Landing({ locale }: { locale: string }) {
               </LadderReveal>
             </div>
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-surface" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-section" />
         </section>
 
         {/* Privacy */}
-        <section id="privacy" className="relative bg-surface">
+        <section id="privacy" className="relative bg-section">
           <div className={`${wrap} ${section} grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`}>
             <div>
               <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
@@ -341,7 +348,7 @@ export function Landing({ locale }: { locale: string }) {
               </div>
             </div>
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-paper" />
         </section>
 
         {/* Who it's for: two-tone heading; each persona card shows their own little ladder (you, nearby, family). */}
@@ -383,11 +390,11 @@ export function Landing({ locale }: { locale: string }) {
               ))}
             </ul>
           </div>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-surface" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-section" />
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="bg-surface">
+        <section id="faq" className="bg-section">
           <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
             <h2 className="max-w-[12ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
               {t.rich('faq.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}

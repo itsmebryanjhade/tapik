@@ -8,7 +8,8 @@
     "how": "Paano gumagana",
     "privacy": "Privacy",
     "faq": "FAQ",
-    "signIn": "Mag-sign in"
+    "signIn": "Mag-sign in",
+    "theme": "Palitan ang light o dark mode"
   },
   "auth": {
     "emailLabel": "Email address",

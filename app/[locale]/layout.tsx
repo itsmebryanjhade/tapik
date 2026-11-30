@@ -26,6 +26,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+const themeScript = `try{var t=localStorage.getItem('tapik-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -46,7 +48,11 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale === 'tl' ? 'tl' : 'en'} className={`${onest.variable} ${mono.variable}`}>
+    <html lang={locale === 'tl' ? 'tl' : 'en'} className={`${onest.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Set the theme before first paint: saved choice, else the device setting. Avoids a light flash. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
       </body>

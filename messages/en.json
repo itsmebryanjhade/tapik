@@ -8,7 +8,8 @@
     "how": "How it works",
     "privacy": "Privacy",
     "faq": "FAQ",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "theme": "Switch light or dark mode"
   },
   "auth": {
     "emailLabel": "Email address",
