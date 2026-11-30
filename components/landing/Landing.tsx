@@ -10,18 +10,17 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
-// Final CTA card: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
+// Final CTA band: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
 // gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
-const ctaCard = {
+const ctaBand = {
   '--paper': '#f7f9f8', '--surface': '#ebf0ee', '--surface-raised': '#ffffff', '--line': '#d5e2df',
   '--ink': '#0b2a2e', '--ink-muted': '#4a6a6d', '--teal': '#06525c', '--on-teal': '#f7f9f8', '--teal-tint': '#e3eeec',
   colorScheme: 'light',
   background: [
-    'radial-gradient(50% 70% at 88% 0%, rgba(242, 183, 5, 0.14), transparent 70%)',
-    'radial-gradient(70% 100% at 12% 0%, #1a8a92 0%, transparent 65%)',
+    'radial-gradient(40% 70% at 85% 0%, rgba(242, 183, 5, 0.14), transparent 70%)',
+    'radial-gradient(55% 100% at 15% 0%, #1a8a92 0%, transparent 65%)',
     'linear-gradient(165deg, #0a6872 0%, #06525c 45%, #043a41 100%)',
   ].join(', '),
-  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(6, 82, 92, 0.55)',
 } as React.CSSProperties;
 
 export function Landing({ locale }: { locale: string }) {
@@ -337,17 +336,13 @@ export function Landing({ locale }: { locale: string }) {
           </div>
         </section>
 
-        {/* Final CTA: text-only card on the brand gradient (owner's call; the one gradient outside the icon). */}
-        <section className="py-20 md:py-28">
-          <div className={wrap}>
-            <div style={ctaCard} className="relative overflow-hidden rounded-[28px] px-6 py-16 text-center text-on-teal sm:px-10 md:py-24">
-              <div className="relative mx-auto flex max-w-[640px] flex-col items-center">
-                <h2 className="max-w-[16ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">{t('cta.title')}</h2>
-                <p className="mt-4 max-w-[28rem] text-lg leading-7 text-balance text-on-teal/80">{t('cta.body')}</p>
-                <div className="mt-10 flex w-full justify-center text-left">
-                  <EmailForm onTeal compact />
-                </div>
-              </div>
+        {/* Final CTA: full-bleed band on the brand gradient (owner's call; the one gradient outside the icon). */}
+        <section style={ctaBand} className="text-on-teal">
+          <div className={`${wrap} flex flex-col items-center py-24 text-center md:py-32`}>
+            <h2 className="max-w-[16ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">{t('cta.title')}</h2>
+            <p className="mt-4 max-w-[28rem] text-lg leading-7 text-balance text-on-teal/80">{t('cta.body')}</p>
+            <div className="mt-10 flex w-full justify-center text-left">
+              <EmailForm onTeal compact />
             </div>
           </div>
         </section>
