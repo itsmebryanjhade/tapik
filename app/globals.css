@@ -118,3 +118,17 @@ body {
 .nav-link span { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; padding-bottom: 2px; transition: background-size 200ms ease-out; }
 .nav-link:hover span { background-size: 100% 1px; }
 @media (prefers-reduced-motion: reduce) { .nav-link span { transition: none; } }
+
+/* Hero phone demo: slow pulse while today's check-in is due (the one loop the design system allows),
+   and a single tap-yellow ripple on press. Both rest under reduced motion. */
+@keyframes due-pulse { from { transform: translate(-50%, -50%) scale(1); opacity: .9; } to { transform: translate(-50%, -50%) scale(1.22); opacity: 0; } }
+@keyframes tap-ripple { from { transform: translate(-50%, -50%) scale(1); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.45); opacity: 0; } }
+.due-pulse { transform: translate(-50%, -50%); animation: due-pulse 2.6s cubic-bezier(.2, .6, .3, 1) infinite; }
+.tap-ripple { transform: translate(-50%, -50%); opacity: 0; animation: tap-ripple 640ms ease-out; }
+
+/* Hero ground: flat concentric rings, the logo's shoulder-tap ripple drawn large behind the phone. */
+.hero-rings circle { fill: none; stroke: var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .due-pulse, .tap-ripple { animation: none; opacity: 0; }
+}

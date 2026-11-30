@@ -4,7 +4,7 @@ import { EmailForm } from './EmailForm';
 import { Icon, type IconName } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
-import { Phone } from './Phone';
+import { PhoneDemo } from './PhoneDemo';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
@@ -62,24 +62,38 @@ export function Landing({ locale }: { locale: string }) {
 
       <main id="main">
         {/* Hero */}
-        <section className="pt-12 pb-20 md:pt-20 md:pb-28">
-          <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16`}>
-            <div className="enter">
-              <p className="flex items-center gap-2.5 text-[15px] text-ink-muted">
-                <span aria-hidden="true" className="size-2.5 rounded-full bg-tap" />
+        <section className="relative overflow-hidden">
+          <div className={`${wrap} grid items-center gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pt-14 lg:pb-24`}>
+            <div className="enter relative z-10">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
+                <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
                 {t('hero.eyebrow')}
               </p>
-              <h1 className="mt-6 max-w-[14ch] text-[40px] leading-[44px] tracking-[-1.4px] sm:text-[52px] sm:leading-[56px] sm:tracking-[-2px] lg:text-[60px] lg:leading-[64px]">
-                {t('hero.title')}
+              <h1 className="mt-6 max-w-[460px] text-[40px] leading-[44px] tracking-[-1.4px] text-balance sm:text-[54px] sm:leading-[58px] sm:tracking-[-2px] lg:text-[62px] lg:leading-[66px] lg:tracking-[-2.4px]">
+                {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
               </h1>
-              <p className="mt-6 max-w-[34rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
-              <div className="mt-8">
+              <p className="mt-6 max-w-[32rem] text-lg leading-7 text-ink-muted">{t('hero.body')}</p>
+              <div className="mt-9">
                 <EmailForm />
               </div>
-              <p className="mt-6 text-sm text-ink-muted">{t('hero.fact')}</p>
+              <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+                {(['free', 'email', 'browser'] as const).map((f) => (
+                  <li key={f} className="flex items-center gap-1.5">
+                    <Icon name="check" className="size-4 text-teal" />
+                    {t(`hero.facts.${f}`)}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="enter enter-2">
-              <Phone />
+            <div className="enter enter-2 relative flex justify-center">
+              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="hero-rings pointer-events-none absolute top-[42%] left-1/2 w-[760px] max-w-none -translate-x-1/2 -translate-y-1/2 lg:w-[880px]">
+                <circle r="210" strokeWidth="1" />
+                <circle r="280" strokeWidth="1" opacity="0.75" />
+                <circle r="350" strokeWidth="1" opacity="0.45" />
+              </svg>
+              <div className="relative">
+                <PhoneDemo />
+              </div>
             </div>
           </div>
         </section>

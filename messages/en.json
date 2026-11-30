@@ -38,22 +38,39 @@
   },
   "hero": {
     "eyebrow": "Silence is the signal.",
-    "title": "A daily check-in for people who live alone.",
+    "title": "A daily <nb>check-in</nb> for people who live alone.",
     "body": "One tap a day says you're okay. If you go quiet, Tapik reminds you, then the person nearest you, then your family. No location, ever.",
-    "fact": "Free · Alerts by email · Works in any phone browser"
+    "facts": {
+      "free": "Free, no ads",
+      "email": "Alerts by email",
+      "browser": "Works in any phone browser"
+    }
   },
   "phone": {
+    "label": "Tapik home screen. Try the check-in button.",
     "time": "8:46 AM",
-    "greeting": "Good morning, Bryan",
-    "bannerStrong": "Waiting for today.",
-    "banner": "Check in before 10:00 AM.",
+    "greetingLabel": "Good morning,",
+    "name": "Bryan",
+    "bannerWaitStrong": "Waiting for today.",
+    "bannerWait": "Check in before 10:00 AM.",
+    "bannerDoneStrong": "Checked in.",
+    "bannerDone": "Nobody will be alerted today.",
     "button": "Okay ako",
     "buttonSub": "Tap once today",
+    "buttonDone": "Checked in",
     "due": "Due in",
-    "countdown": "1h 13m 42s",
-    "streak": "12-day streak",
-    "nextLabel": "If you're quiet",
-    "next": "Aling Rosa at 10:30 AM, then Mama at 11:00 AM"
+    "doneNext": "Next check-in: tomorrow before 10:00 AM",
+    "streak": "{count}-day streak",
+    "week": "T F S S M T W",
+    "ladderTitle": "If you're quiet",
+    "rosa": "Aling Rosa",
+    "rosaInitial": "R",
+    "rosaRole": "nearby",
+    "rosaTime": "10:30 AM",
+    "mama": "Mama",
+    "mamaInitial": "M",
+    "mamaRole": "family",
+    "mamaTime": "11:00 AM"
   },
   "why": {
     "title": "When you live alone, nobody may notice for days.",

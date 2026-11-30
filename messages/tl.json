@@ -38,22 +38,39 @@
   },
   "hero": {
     "eyebrow": "Silence is the signal.",
-    "title": "Daily check-in para sa mga nakatira mag-isa.",
+    "title": "Daily <nb>check-in</nb> para sa mga nakatira mag-isa.",
     "body": "Isang tap kada araw para sabihing okay ka. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan.",
-    "fact": "Libre · Alerts sa email · Gumagana sa kahit anong phone browser"
+    "facts": {
+      "free": "Libre, walang ads",
+      "email": "Alerts sa email",
+      "browser": "Gumagana sa kahit anong phone browser"
+    }
   },
   "phone": {
+    "label": "Tapik home screen. Subukan ang check-in button.",
     "time": "8:46 AM",
-    "greeting": "Magandang umaga, Bryan",
-    "bannerStrong": "Hinihintay ka today.",
-    "banner": "Mag-check in bago mag-10:00 AM.",
+    "greetingLabel": "Magandang umaga,",
+    "name": "Bryan",
+    "bannerWaitStrong": "Hinihintay ka today.",
+    "bannerWait": "Mag-check in bago mag-10:00 AM.",
+    "bannerDoneStrong": "Naka-check in ka na.",
+    "bannerDone": "Walang ia-alert today.",
     "button": "Okay ako",
     "buttonSub": "Isang tap today",
+    "buttonDone": "Checked in",
     "due": "Due in",
-    "countdown": "1h 13m 42s",
-    "streak": "12-day streak",
-    "nextLabel": "Kapag tahimik ka",
-    "next": "Si Aling Rosa sa 10:30 AM, tapos si Mama sa 11:00 AM"
+    "doneNext": "Susunod: bukas bago mag-10:00 AM",
+    "streak": "{count}-day streak",
+    "week": "H B S L L M M",
+    "ladderTitle": "Kapag tahimik ka",
+    "rosa": "Aling Rosa",
+    "rosaInitial": "R",
+    "rosaRole": "malapit",
+    "rosaTime": "10:30 AM",
+    "mama": "Mama",
+    "mamaInitial": "M",
+    "mamaRole": "pamilya",
+    "mamaTime": "11:00 AM"
   },
   "why": {
     "title": "Kapag mag-isa ka, baka ilang araw bago may makapansin.",
