@@ -36,7 +36,7 @@
   },
   "hero": {
     "eyebrow": "Silence is the signal.",
-    "title": "Daily <nb>check-in</nb> para sa mga nakatira mag-isa.",
+    "title": "Daily <nb>check-in</nb> <muted>para sa mga nakatira mag-isa.</muted>",
     "body": "Isang tap kada araw. Kapag tahimik ka, malalaman ng mga pinakamalapit sa'yo.",
     "cards": {
       "alertTitle": "Hindi nakapag-check in",

@@ -36,7 +36,7 @@
   },
   "hero": {
     "eyebrow": "Silence is the signal.",
-    "title": "A daily <nb>check-in</nb> for people who live alone.",
+    "title": "A daily <nb>check-in</nb> <muted>for people who live alone.</muted>",
     "body": "One tap a day. If you go quiet, the people nearest you find out.",
     "cards": {
       "alertTitle": "Missed check-in",

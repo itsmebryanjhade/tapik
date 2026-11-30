@@ -11,6 +11,14 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
+// Hero texture: a fine dot grid in the line colour, fading out from behind the headline.
+const heroDots = {
+  backgroundImage: 'radial-gradient(var(--line) 1px, transparent 1.4px)',
+  backgroundSize: '22px 22px',
+  maskImage: 'radial-gradient(ellipse 70% 55% at 50% 38%, #000 25%, transparent 75%)',
+  WebkitMaskImage: 'radial-gradient(ellipse 70% 55% at 50% 38%, #000 25%, transparent 75%)',
+} as React.CSSProperties;
+
 // Final CTA band: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
 // gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
 const ctaBand = {
@@ -62,24 +70,30 @@ export function Landing({ locale }: { locale: string }) {
       <main id="main">
         {/* Hero: centred copy on paper, the working app rising from the section's bottom edge. */}
         <section className="relative overflow-hidden border-b border-line">
-          <div className={`${wrap} flex flex-col items-center pt-14 text-center md:pt-20`}>
+          <div aria-hidden="true" style={heroDots} className="hero-fade pointer-events-none absolute inset-0" />
+          <div className={`${wrap} relative flex flex-col items-center pt-14 text-center md:pt-20`}>
             <p className="enter inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
               <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
               {t('hero.eyebrow')}
             </p>
-            <h1 className="enter mt-7 max-w-[16ch] text-[42px] leading-[46px] tracking-[-1.6px] text-balance sm:text-[60px] sm:leading-[62px] sm:tracking-[-2.4px] lg:text-[76px] lg:leading-[78px] lg:tracking-[-3.2px]">
-              {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
+            <h1 style={{ animationDelay: '80ms' }} className="enter mt-7 text-[42px] leading-[46px] tracking-[-1.6px] text-balance sm:text-[60px] sm:leading-[62px] sm:tracking-[-2.4px] lg:text-[76px] lg:leading-[80px] lg:tracking-[-3.2px]">
+              {t.rich('hero.title', {
+                nb: (c) => <span className="whitespace-nowrap">{c}</span>,
+                muted: (c) => <span className="text-ink-muted lg:block">{c}</span>,
+              })}
             </h1>
-            <p className="enter mt-6 max-w-[26rem] text-lg leading-7 text-balance text-ink-muted">{t('hero.body')}</p>
-            <div className="enter mt-9 flex w-full justify-center text-left">
+            <p style={{ animationDelay: '160ms' }} className="enter mt-6 max-w-[26rem] text-lg leading-7 text-balance text-ink-muted">{t('hero.body')}</p>
+            <div style={{ animationDelay: '240ms' }} className="enter mt-9 flex w-full justify-center text-left">
               <EmailForm compact />
             </div>
 
-            <div className="enter enter-2 relative mt-16 h-[440px] w-full sm:h-[520px]">
-              <HeroRipples />
+            <div className="relative mt-16 h-[440px] w-full sm:h-[520px]">
+              <div className="hero-fade absolute inset-0">
+                <HeroRipples />
+              </div>
 
               {/* Two story cards beside the phone (desktop only). */}
-              <div aria-hidden="true" className="absolute top-24 right-[calc(50%+190px)] hidden w-[262px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
+              <div aria-hidden="true" className="hero-card-l absolute top-24 right-[calc(50%+190px)] hidden w-[262px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
                 <span className="flex size-8 flex-none items-center justify-center rounded-full bg-alert-tint text-alert">
                   <Icon name="bell" className="size-4" />
                 </span>
@@ -88,7 +102,7 @@ export function Landing({ locale }: { locale: string }) {
                   <span className="mt-0.5 block text-[12px] text-ink-muted">{t('hero.cards.alertBody')}</span>
                 </span>
               </div>
-              <div aria-hidden="true" className="absolute top-60 left-[calc(50%+190px)] hidden w-[220px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
+              <div aria-hidden="true" className="hero-card-r absolute top-60 left-[calc(50%+190px)] hidden w-[220px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
                 <span className="flex size-8 flex-none items-center justify-center rounded-full bg-teal-tint text-teal">
                   <Icon name="mapOff" className="size-4" />
                 </span>
@@ -99,7 +113,9 @@ export function Landing({ locale }: { locale: string }) {
               </div>
 
               <div className="absolute top-0 left-1/2 -translate-x-1/2 text-left">
-                <PhoneDemo />
+                <div className="hero-rise">
+                  <PhoneDemo />
+                </div>
               </div>
             </div>
           </div>
