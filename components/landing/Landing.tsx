@@ -324,31 +324,59 @@ export function Landing({ locale }: { locale: string }) {
         </section>
 
         {/* Final CTA */}
-        <section className="bg-teal text-on-teal">
-          <div className={`${wrap} ${section} grid items-end gap-10 lg:grid-cols-2 lg:gap-16`}>
-            <div>
-              <h2 className={h2}>{t('cta.title')}</h2>
-              <p className="mt-4 text-lg leading-7 text-on-teal/85">{t('cta.body')}</p>
+        <section className="relative overflow-hidden bg-teal text-on-teal">
+          {/* The hero's ripple rings again, faint on teal, centred behind the ask. */}
+          <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-1/2 left-1/2 w-[880px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-current opacity-[0.14]">
+            <circle r="170" />
+            <circle r="250" opacity="0.8" />
+            <circle r="330" opacity="0.55" />
+          </svg>
+          <div className={`${wrap} relative flex flex-col items-center py-24 text-center md:py-32`}>
+            <h2 className="max-w-[18ch] text-[32px] leading-[38px] tracking-[-1px] text-balance md:text-[48px] md:leading-[54px] md:tracking-[-1.8px]">{t('cta.title')}</h2>
+            <p className="mt-4 max-w-[30rem] text-lg leading-7 text-balance text-on-teal/85">{t('cta.body')}</p>
+            <div className="mt-9 flex w-full justify-center text-left">
+              <EmailForm onTeal compact />
             </div>
-            <EmailForm onTeal />
           </div>
         </section>
       </main>
 
       <footer>
-        <div className={`${wrap} flex flex-col gap-8 py-12 md:flex-row md:items-start md:justify-between`}>
+        <div className={`${wrap} flex flex-col gap-8 pt-14 pb-10 md:flex-row md:items-start md:justify-between`}>
           <div>
-            <Logo />
+            <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-1.5 inline-flex rounded-sm p-1.5">
+              <Logo />
+            </Link>
             <p className="mt-3 text-ink-muted">{t('footer.tagline')}</p>
           </div>
-          <div className="flex flex-col gap-2 text-sm text-ink-muted md:items-end md:text-right">
+          <nav aria-label="Footer">
+            <ul className="-mx-2 flex flex-wrap gap-x-2 gap-y-1 md:justify-end">
+              {(['how', 'privacy', 'faq'] as const).map((k) => (
+                <li key={k}>
+                  <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                    <span>{t(`site.${k}`)}</span>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <Link href={`/${locale}/login`} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                  <span>{t('site.signIn')}</span>
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${other}`} hrefLang={other} aria-label={t('site.otherLocaleLabel')} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] font-medium text-teal">
+                  <span>{t('site.otherLocale')}</span>
+                </Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div className={`${wrap}`}>
+          <div className="flex flex-col gap-1 border-t border-line py-6 text-[13px] text-ink-muted md:flex-row md:items-center md:justify-between">
             <p className="font-medium text-ink">{t('footer.emergency')}</p>
             <a href="https://github.com/cypggs/safety-checkin" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-teal hover:underline">
               {t('footer.credit')}
             </a>
-            <Link href={`/${other}`} hrefLang={other} aria-label={t('site.otherLocaleLabel')} className="inline-flex min-h-11 items-center font-medium text-teal underline-offset-4 hover:underline">
-              {t('site.otherLocale')}
-            </Link>
           </div>
         </div>
       </footer>
