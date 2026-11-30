@@ -123,36 +123,38 @@ export function Landing({ locale }: { locale: string }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-b from-transparent to-surface" />
         </section>
 
-        {/* Why: centred two-tone heading, the 1-in-11 fact as eleven homes (one sending the signal), three gaps. */}
+        {/* Why: editorial split (heading left, the 1-in-11 stat card right), then the three gaps. */}
         <section className="relative overflow-hidden bg-surface">
-          <div className={`${wrap} ${section} flex flex-col items-center text-center`}>
-            <h2 className="max-w-[20ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">
-              {t.rich('why.title', { muted: (c) => <span className="text-ink-muted md:block">{c}</span> })}
-            </h2>
+          <div className={`${wrap} ${section} flex flex-col items-center`}>
+            <div className="grid w-full items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+              <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+                {t.rich('why.title', { muted: (c) => <span className="text-ink-muted">{c}</span> })}
+              </h2>
 
-            <div aria-hidden="true" className="mt-14 flex max-w-[330px] flex-wrap justify-center gap-2.5 sm:max-w-none sm:gap-3">
-              {Array.from({ length: 11 }, (_, i) => {
-                const lit = i === 5;
-                return (
-                  <span key={i} className={`relative flex size-11 items-center justify-center rounded-full sm:size-12 ${lit ? 'bg-teal text-on-teal shadow-raised' : 'border border-line bg-surface-raised text-ink-muted/50'}`}>
-                    {lit && (
-                      <>
-                        <span className="absolute -inset-2.5 rounded-full bg-teal-tint" />
-                        <span className="absolute -inset-2.5 rounded-full border border-teal/25" />
-                        <span className="absolute -inset-5 rounded-full border border-teal/15" />
-                        <span className="absolute inset-0 rounded-full bg-teal" />
-                      </>
-                    )}
-                    <Icon name="home" className="relative size-5" />
-                  </span>
-                );
-              })}
+              <figure className="rounded-[24px] border border-line bg-surface-raised p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <p className="text-[64px] leading-none tracking-[-2.8px] text-ink-muted md:text-[88px] md:tracking-[-3.8px]">
+                    {t.rich('why.stat', { em: (c) => <span className="text-teal">{c}</span> })}
+                  </p>
+                  <span className="mt-2 rounded-full border border-line px-2.5 py-1 font-mono text-[11px] font-medium text-ink-muted">PIDS</span>
+                </div>
+                {/* A street of eleven homes; one is a person living alone. */}
+                <div aria-hidden="true" className="mt-8 grid grid-cols-11 gap-1 sm:gap-1.5">
+                  {Array.from({ length: 11 }, (_, i) => (
+                    <span
+                      key={i}
+                      className={`flex h-12 items-center justify-center rounded-sm sm:h-16 ${i === 7 ? 'bg-teal text-on-teal' : 'bg-surface text-ink-muted/40'}`}
+                    >
+                      <Icon name="home" className="size-4 sm:size-5" />
+                    </span>
+                  ))}
+                </div>
+                <figcaption className="mt-6 flex flex-col gap-1.5 border-t border-line pt-5">
+                  <span className="text-[17px] leading-6">{t('why.statBody')}</span>
+                  <span className="text-[12px] text-ink-muted">{t('why.source')}</span>
+                </figcaption>
+              </figure>
             </div>
-            <p className="mt-12 text-[60px] leading-none tracking-[-2.6px] text-ink-muted md:text-[84px] md:tracking-[-3.6px]">
-              {t.rich('why.stat', { em: (c) => <span className="text-teal">{c}</span> })}
-            </p>
-            <p className="mt-4 max-w-[26rem] text-lg leading-7 text-balance">{t('why.statBody')}</p>
-            <p className="mt-2 text-[13px] text-ink-muted">{t('why.source')}</p>
 
             <div className="mt-24 flex w-full items-center gap-5">
               <span aria-hidden="true" className="h-px flex-1 bg-line" />
