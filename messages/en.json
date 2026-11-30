@@ -8,9 +8,7 @@
     "how": "How it works",
     "privacy": "Privacy",
     "faq": "FAQ",
-    "signIn": "Sign in",
-    "otherLocale": "Taglish",
-    "otherLocaleLabel": "Basahin sa Taglish"
+    "signIn": "Sign in"
   },
   "auth": {
     "emailLabel": "Email address",
@@ -220,7 +218,12 @@
   "footer": {
     "tagline": "Silence is the signal.",
     "emergency": "Not an emergency service. In an emergency, call 911.",
-    "credit": "Built on safety-checkin, MIT licence."
+    "credit": "Built on safety-checkin (MIT)",
+    "about": "A daily check-in for people who live alone in the Philippines. No location, ever.",
+    "emergencyShort": "In an emergency, call 911",
+    "product": "Product",
+    "language": "Language",
+    "project": "Project"
   },
   "setup": {
     "title": "First Time Setup",

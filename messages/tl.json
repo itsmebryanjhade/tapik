@@ -8,9 +8,7 @@
     "how": "Paano gumagana",
     "privacy": "Privacy",
     "faq": "FAQ",
-    "signIn": "Mag-sign in",
-    "otherLocale": "English",
-    "otherLocaleLabel": "Read in English"
+    "signIn": "Mag-sign in"
   },
   "auth": {
     "emailLabel": "Email address",
@@ -220,7 +218,12 @@
   "footer": {
     "tagline": "Silence is the signal.",
     "emergency": "Not an emergency service. In an emergency, call 911.",
-    "credit": "Built on safety-checkin, MIT licence."
+    "credit": "Built on safety-checkin (MIT)",
+    "about": "Daily check-in para sa mga nakatira mag-isa sa Pilipinas. Walang location, kahit kailan.",
+    "emergencyShort": "Sa emergency, tumawag sa 911",
+    "product": "Product",
+    "language": "Wika",
+    "project": "Proyekto"
   },
   "setup": {
     "title": "First Time Setup",

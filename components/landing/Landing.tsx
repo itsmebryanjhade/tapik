@@ -25,7 +25,6 @@ const ctaBand = {
 
 export function Landing({ locale }: { locale: string }) {
   const t = useTranslations();
-  const other = locale === 'tl' ? 'en' : 'tl';
 
   const steps = ['one', 'two', 'three'] as const;
   const faqs = ['free', 'contacts', 'busy', 'emergency', 'data'] as const;
@@ -349,41 +348,71 @@ export function Landing({ locale }: { locale: string }) {
       </main>
 
       <footer>
-        <div className={`${wrap} flex flex-col gap-8 pt-14 pb-10 md:flex-row md:items-start md:justify-between`}>
-          <div>
+        <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-12 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:gap-8 md:pt-20`}>
+          <div className="col-span-2 md:col-span-1">
             <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-1.5 inline-flex rounded-sm p-1.5">
               <Logo />
             </Link>
-            <p className="mt-3 text-ink-muted">{t('footer.tagline')}</p>
+            <p className="mt-4 max-w-[17rem] text-[15px] leading-[22px] text-ink-muted">{t('footer.about')}</p>
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-2.5 text-[13px] font-medium">
+              <Icon name="phone" className="size-4 text-alert" />
+              {t('footer.emergencyShort')}
+            </p>
           </div>
-          <nav aria-label="Footer">
-            <ul className="-mx-2 flex flex-wrap gap-x-2 gap-y-1 md:justify-end">
+
+          <nav aria-labelledby="footer-product">
+            <h2 id="footer-product" className="text-[13px] font-medium tracking-[0.2px] text-ink">{t('footer.product')}</h2>
+            <ul className="mt-3 flex flex-col">
               {(['how', 'privacy', 'faq'] as const).map((k) => (
                 <li key={k}>
-                  <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                  <a href={`#${k}`} className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
                     <span>{t(`site.${k}`)}</span>
                   </a>
                 </li>
               ))}
               <li>
-                <Link href={`/${locale}/login`} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                <Link href={`/${locale}/login`} className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
                   <span>{t('site.signIn')}</span>
-                </Link>
-              </li>
-              <li>
-                <Link href={`/${other}`} hrefLang={other} aria-label={t('site.otherLocaleLabel')} className="nav-link inline-flex min-h-11 items-center px-2 text-[15px] font-medium text-teal">
-                  <span>{t('site.otherLocale')}</span>
                 </Link>
               </li>
             </ul>
           </nav>
+
+          <nav aria-labelledby="footer-language">
+            <h2 id="footer-language" className="text-[13px] font-medium tracking-[0.2px] text-ink">{t('footer.language')}</h2>
+            <ul className="mt-3 flex flex-col">
+              {(['en', 'tl'] as const).map((l) => (
+                <li key={l}>
+                  <Link
+                    href={`/${l}`}
+                    hrefLang={l}
+                    aria-current={l === locale ? 'page' : undefined}
+                    className={`nav-link -mx-1 inline-flex min-h-11 items-center gap-2 px-1 text-[15px] transition-colors ${l === locale ? 'text-ink' : 'text-ink-muted hover:text-ink'}`}
+                  >
+                    <span>{l === 'en' ? 'English' : 'Taglish'}</span>
+                    {l === locale && <Icon name="check" className="size-4 text-teal" />}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-project">
+            <h2 id="footer-project" className="text-[13px] font-medium tracking-[0.2px] text-ink">{t('footer.project')}</h2>
+            <ul className="mt-3 flex flex-col">
+              <li>
+                <a href="https://github.com/cypggs/safety-checkin" className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                  <span>{t('footer.credit')}</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
-        <div className={`${wrap}`}>
-          <div className="flex flex-col gap-1 border-t border-line py-6 text-[13px] text-ink-muted md:flex-row md:items-center md:justify-between">
-            <p className="font-medium text-ink">{t('footer.emergency')}</p>
-            <a href="https://github.com/cypggs/safety-checkin" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-teal hover:underline">
-              {t('footer.credit')}
-            </a>
+
+        <div className={wrap}>
+          <div className="flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-muted md:flex-row md:items-center md:justify-between">
+            <p>&copy; 2026 Tapik. {t('footer.tagline')}</p>
+            <p>{t('footer.emergency')}</p>
           </div>
         </div>
       </footer>
