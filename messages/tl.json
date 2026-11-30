@@ -187,7 +187,7 @@
     }
   },
   "faq": {
-    "title": "Mga madalas itanong",
+    "title": "Mga madalas itanong. <muted>Maikling sagot.</muted>",
     "items": {
       "free": {
         "q": "Libre ba ito?",

@@ -187,7 +187,7 @@
     }
   },
   "faq": {
-    "title": "Questions people ask",
+    "title": "Questions people ask. <muted>Short answers.</muted>",
     "items": {
       "free": {
         "q": "Is it free?",

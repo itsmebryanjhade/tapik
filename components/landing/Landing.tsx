@@ -389,17 +389,22 @@ export function Landing({ locale }: { locale: string }) {
         {/* FAQ */}
         <section id="faq" className="bg-surface">
           <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
-            <h2 className={h2}>{t('faq.title')}</h2>
-            <div className="overflow-hidden rounded-lg border border-line bg-surface-raised">
+            <h2 className="max-w-[12ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+              {t.rich('faq.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
+            </h2>
+            <div className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
               {faqs.map((f, i) => (
                 <details key={f} open={i === 0} className="faq group border-b border-line last:border-0">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[17px] leading-6 font-medium tracking-[-0.2px] transition-colors hover:text-teal sm:px-6 [&::-webkit-details-marker]:hidden">
-                    {t(`faq.items.${f}.q`)}
+                    <span className="flex items-baseline gap-4">
+                      <span aria-hidden="true" className="w-5 flex-none font-mono text-[12px] font-medium text-teal">0{i + 1}</span>
+                      {t(`faq.items.${f}.q`)}
+                    </span>
                     <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full border border-line text-teal transition-[transform,background-color] duration-200 group-open:rotate-45 group-open:bg-teal-tint motion-reduce:transition-none">
                       <Icon name="plus" className="size-4" />
                     </span>
                   </summary>
-                  <p className="max-w-[36rem] px-5 pb-5 text-ink-muted sm:px-6">{t(`faq.items.${f}.a`)}</p>
+                  <p className="max-w-[36rem] pr-5 pb-5 pl-14 text-ink-muted sm:pr-6 sm:pl-15">{t(`faq.items.${f}.a`)}</p>
                 </details>
               ))}
             </div>
