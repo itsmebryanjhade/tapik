@@ -160,24 +160,29 @@
     }
   },
   "who": {
-    "title": "Who Tapik is for",
-    "nearbyLabel": "Nearby",
-    "familyLabel": "Family",
+    "title": "Who Tapik is for. <muted>Living alone, not on your own.</muted>",
+    "you": "You",
     "items": {
       "students": {
         "title": "Students in boarding houses",
-        "nearby": "Aling Rosa, landlady downstairs",
-        "family": "Mama, in Iloilo"
+        "nearbyName": "Aling Rosa",
+        "nearbyNote": "Landlady",
+        "familyName": "Mama",
+        "familyNote": "Iloilo"
       },
       "parents": {
         "title": "Parents with kids abroad",
-        "nearby": "Mang Ben, next door",
-        "family": "Ate Liza, in Dubai"
+        "nearbyName": "Mang Ben",
+        "nearbyNote": "Next door",
+        "familyName": "Ate Liza",
+        "familyNote": "Dubai"
       },
       "workers": {
         "title": "People living alone for work",
-        "nearby": "Mika, roommate",
-        "family": "Kuya, in Batangas"
+        "nearbyName": "Mika",
+        "nearbyNote": "Roommate",
+        "familyName": "Kuya",
+        "familyNote": "Batangas"
       }
     }
   },

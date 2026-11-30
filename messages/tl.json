@@ -160,24 +160,29 @@
     }
   },
   "who": {
-    "title": "Para kanino ang Tapik",
-    "nearbyLabel": "Malapit",
-    "familyLabel": "Pamilya",
+    "title": "Para kanino ang Tapik. <muted>Mag-isa, pero hindi nag-iisa.</muted>",
+    "you": "Ikaw",
     "items": {
       "students": {
         "title": "Mga estudyante sa boarding house",
-        "nearby": "Aling Rosa, landlady sa baba",
-        "family": "Mama, nasa Iloilo"
+        "nearbyName": "Aling Rosa",
+        "nearbyNote": "Landlady",
+        "familyName": "Mama",
+        "familyNote": "Iloilo"
       },
       "parents": {
         "title": "Mga magulang na may anak abroad",
-        "nearby": "Mang Ben, katabing bahay",
-        "family": "Ate Liza, nasa Dubai"
+        "nearbyName": "Mang Ben",
+        "nearbyNote": "Kapitbahay",
+        "familyName": "Ate Liza",
+        "familyNote": "Dubai"
       },
       "workers": {
         "title": "Mga nakatira mag-isa dahil sa trabaho",
-        "nearby": "Mika, roommate",
-        "family": "Kuya, nasa Batangas"
+        "nearbyName": "Mika",
+        "nearbyNote": "Roommate",
+        "familyName": "Kuya",
+        "familyNote": "Batangas"
       }
     }
   },

@@ -344,38 +344,46 @@ export function Landing({ locale }: { locale: string }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-paper" />
         </section>
 
-        {/* Who it's for */}
-        <section>
+        {/* Who it's for: two-tone heading; each persona card shows their own little ladder (you, nearby, family). */}
+        <section className="relative">
           <div className={`${wrap} ${section}`}>
-            <h2 className={h2}>{t('who.title')}</h2>
-            <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            <h2 className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+              {t.rich('who.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
+            </h2>
+            <ul className="mt-14 grid gap-4 md:grid-cols-3">
               {([
                 ['students', 'book'],
                 ['parents', 'plane'],
                 ['workers', 'briefcase'],
               ] as const).map(([k, icon]) => (
-                <li key={k} className="flex flex-col rounded-lg border border-line bg-surface-raised p-6">
-                  <span className="flex size-10 items-center justify-center rounded-sm bg-teal-tint text-teal">
-                    <Icon name={icon} />
-                  </span>
-                  <h3 className="mt-5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`who.items.${k}.title`)}</h3>
-                  <dl className="mt-6 flex flex-col gap-3 border-t border-line pt-5">
-                    {(['nearby', 'family'] as const).map((r) => (
-                      <div key={r} className="flex items-center gap-3">
-                        <span aria-hidden="true" className="flex size-8 flex-none items-center justify-center rounded-full bg-surface text-teal">
-                          <Icon name={r === 'nearby' ? 'home' : 'users'} className="size-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <dt className="text-[12px] text-ink-muted">{t(`who.${r}Label`)}</dt>
-                          <dd className="text-[15px] leading-5">{t(`who.items.${k}.${r}`)}</dd>
-                        </div>
-                      </div>
-                    ))}
-                  </dl>
+                <li key={k} className="rounded-lg border border-line bg-surface-raised p-2">
+                  <div className="relative flex h-44 items-center justify-center rounded-md bg-surface px-4">
+                    <span aria-hidden="true" className="absolute top-3 left-3 flex size-7 items-center justify-center rounded-full border border-line bg-surface-raised text-teal">
+                      <Icon name={icon} className="size-3.5" />
+                    </span>
+                    <ol className="flex w-full max-w-[300px] items-start justify-between">
+                      {([
+                        ['you', 'user', t('who.you'), null],
+                        ['nearby', 'home', t(`who.items.${k}.nearbyName`), t(`who.items.${k}.nearbyNote`)],
+                        ['family', 'users', t(`who.items.${k}.familyName`), t(`who.items.${k}.familyNote`)],
+                      ] as const).map(([role, ic, name, note], i) => (
+                        <li key={role} className="relative flex w-[33%] flex-col items-center text-center">
+                          {i > 0 && <span aria-hidden="true" className="absolute top-[22px] right-1/2 w-full border-t border-dashed border-line" />}
+                          <span aria-hidden="true" className={`relative z-10 flex size-11 items-center justify-center rounded-full ${role === 'you' ? 'bg-teal text-on-teal' : 'border border-line bg-surface-raised text-teal'}`}>
+                            <Icon name={ic} className="size-[18px]" />
+                          </span>
+                          <span className="mt-2 text-[13px] leading-4 font-medium">{name}</span>
+                          {note && <span className="mt-0.5 text-[11px] leading-4 text-ink-muted">{note}</span>}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <h3 className="px-4 pt-4 pb-3 text-[17px] leading-6 font-medium tracking-[-0.2px]">{t(`who.items.${k}.title`)}</h3>
                 </li>
               ))}
             </ul>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-surface" />
         </section>
 
         {/* FAQ */}
