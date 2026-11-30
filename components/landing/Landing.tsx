@@ -10,25 +10,12 @@ const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
-// Brand grounds: deep teal gradients from the glossy app icon with a faint tap-yellow glow (owner's call; the only
-// gradients outside the icon). Tokens are pinned to light values inside them so text, the form and the phone demo
-// read the same in both themes.
-const lightTokens = {
+// Final CTA band: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
+// gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
+const ctaBand = {
   '--paper': '#f7f9f8', '--surface': '#ebf0ee', '--surface-raised': '#ffffff', '--line': '#d5e2df',
   '--ink': '#0b2a2e', '--ink-muted': '#4a6a6d', '--teal': '#06525c', '--on-teal': '#f7f9f8', '--teal-tint': '#e3eeec',
-  '--tap': '#f2b705', colorScheme: 'light',
-};
-const heroBand = {
-  ...lightTokens,
-  background: [
-    'radial-gradient(38% 55% at 74% 46%, rgba(108, 192, 201, 0.32), transparent 70%)',
-    'radial-gradient(30% 45% at 92% 4%, rgba(242, 183, 5, 0.12), transparent 70%)',
-    'radial-gradient(60% 90% at 8% 0%, #1a8a92 0%, transparent 60%)',
-    'linear-gradient(170deg, #0a6872 0%, #06525c 40%, #043a41 100%)',
-  ].join(', '),
-} as React.CSSProperties;
-const ctaBand = {
-  ...lightTokens,
+  colorScheme: 'light',
   background: [
     'radial-gradient(40% 70% at 85% 0%, rgba(242, 183, 5, 0.14), transparent 70%)',
     'radial-gradient(55% 100% at 15% 0%, #1a8a92 0%, transparent 65%)',
@@ -72,29 +59,49 @@ export function Landing({ locale }: { locale: string }) {
       </header>
 
       <main id="main">
-        {/* Hero: full-screen brand gradient, one line of copy, the working demo. */}
-        <section style={heroBand} className="relative overflow-hidden text-on-teal">
-          <div className={`${wrap} grid min-h-[calc(100svh-72px)] items-center gap-14 py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:py-12`}>
-            <div className="enter relative z-10">
-              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-on-teal/90">
-                <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
-                {t('hero.eyebrow')}
-              </p>
-              <h1 className="mt-7 max-w-[460px] text-[42px] leading-[46px] tracking-[-1.5px] text-balance sm:text-[56px] sm:leading-[60px] sm:tracking-[-2.2px] lg:text-[64px] lg:leading-[68px] lg:tracking-[-2.6px]">
-                {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
-              </h1>
-              <p className="mt-6 max-w-[24rem] text-lg leading-7 text-on-teal/80">{t('hero.body')}</p>
-              <div className="mt-10">
-                <EmailForm onTeal compact />
-              </div>
+        {/* Hero: centred copy on paper, the working app rising from the section's bottom edge. */}
+        <section className="relative overflow-hidden border-b border-line">
+          <div className={`${wrap} flex flex-col items-center pt-14 text-center md:pt-20`}>
+            <p className="enter inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
+              {t('hero.eyebrow')}
+            </p>
+            <h1 className="enter mt-7 max-w-[16ch] text-[42px] leading-[46px] tracking-[-1.6px] text-balance sm:text-[60px] sm:leading-[62px] sm:tracking-[-2.4px] lg:text-[76px] lg:leading-[78px] lg:tracking-[-3.2px]">
+              {t.rich('hero.title', { nb: (c) => <span className="whitespace-nowrap">{c}</span> })}
+            </h1>
+            <p className="enter mt-6 max-w-[26rem] text-lg leading-7 text-balance text-ink-muted">{t('hero.body')}</p>
+            <div className="enter mt-9 flex w-full justify-center text-left">
+              <EmailForm compact />
             </div>
-            <div className="enter enter-2 relative flex justify-center">
-              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-[42%] left-1/2 w-[760px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-white lg:w-[900px]">
-                <circle r="210" strokeOpacity="0.14" />
-                <circle r="280" strokeOpacity="0.09" />
-                <circle r="350" strokeOpacity="0.05" />
+
+            <div className="enter enter-2 relative mt-16 h-[440px] w-full sm:h-[520px]">
+              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-[300px] left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-line sm:w-[1100px]">
+                <circle r="200" />
+                <circle r="275" strokeOpacity="0.7" />
+                <circle r="350" strokeOpacity="0.4" />
               </svg>
-              <div className="relative">
+
+              {/* Two story cards beside the phone (desktop only). */}
+              <div aria-hidden="true" className="absolute top-24 right-[calc(50%+190px)] hidden w-[262px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
+                <span className="flex size-8 flex-none items-center justify-center rounded-full bg-alert-tint text-alert">
+                  <Icon name="bell" className="size-4" />
+                </span>
+                <span>
+                  <span className="block text-[13px] font-medium">{t('hero.cards.alertTitle')}</span>
+                  <span className="mt-0.5 block text-[12px] text-ink-muted">{t('hero.cards.alertBody')}</span>
+                </span>
+              </div>
+              <div aria-hidden="true" className="absolute top-60 left-[calc(50%+190px)] hidden w-[220px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
+                <span className="flex size-8 flex-none items-center justify-center rounded-full bg-teal-tint text-teal">
+                  <Icon name="mapOff" className="size-4" />
+                </span>
+                <span>
+                  <span className="block text-[13px] font-medium">{t('hero.cards.privacyTitle')}</span>
+                  <span className="mt-0.5 block text-[12px] text-ink-muted">{t('hero.cards.privacyBody')}</span>
+                </span>
+              </div>
+
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 text-left">
                 <PhoneDemo />
               </div>
             </div>

@@ -37,7 +37,13 @@
   "hero": {
     "eyebrow": "Silence is the signal.",
     "title": "A daily <nb>check-in</nb> for people who live alone.",
-    "body": "One tap a day. If you go quiet, the people nearest you find out."
+    "body": "One tap a day. If you go quiet, the people nearest you find out.",
+    "cards": {
+      "alertTitle": "Missed check-in",
+      "alertBody": "Aling Rosa alerted at 10:30 AM",
+      "privacyTitle": "Status only",
+      "privacyBody": "Never your location"
+    }
   },
   "phone": {
     "label": "Tapik home screen. Try the check-in button.",
