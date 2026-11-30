@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Icon } from './Icon';
+import { CHECKIN_EVENT } from './HeroRipples';
 
 // The Tapik home screen as a working demo: the countdown ticks, "Okay ako" checks in, then it resets.
 // Matches docs/design-system/components (CheckInButton, StatusBanner, LadderStep).
@@ -34,6 +35,7 @@ export function PhoneDemo() {
     if (done) return;
     setRipple((r) => r + 1);
     setDone(true);
+    window.dispatchEvent(new Event(CHECKIN_EVENT));
   }
 
   const streak = done ? 13 : 12;

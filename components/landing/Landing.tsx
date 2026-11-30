@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { EmailForm } from './EmailForm';
+import { HeroRipples } from './HeroRipples';
 import { Icon } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
@@ -75,11 +76,7 @@ export function Landing({ locale }: { locale: string }) {
             </div>
 
             <div className="enter enter-2 relative mt-16 h-[440px] w-full sm:h-[520px]">
-              <svg aria-hidden="true" viewBox="-400 -400 800 800" className="pointer-events-none absolute top-[300px] left-1/2 w-[900px] max-w-none -translate-x-1/2 -translate-y-1/2 fill-none stroke-line sm:w-[1100px]">
-                <circle r="200" />
-                <circle r="275" strokeOpacity="0.7" />
-                <circle r="350" strokeOpacity="0.4" />
-              </svg>
+              <HeroRipples />
 
               {/* Two story cards beside the phone (desktop only). */}
               <div aria-hidden="true" className="absolute top-24 right-[calc(50%+190px)] hidden w-[262px] items-start gap-3 rounded-md border border-line bg-surface-raised p-3.5 text-left shadow-raised lg:flex">
