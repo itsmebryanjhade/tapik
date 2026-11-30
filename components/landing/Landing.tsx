@@ -158,28 +158,69 @@ export function Landing({ locale }: { locale: string }) {
 
         {/* How it works */}
         <section id="how">
-          <div className={`${wrap} ${section} grid gap-12 lg:grid-cols-2 lg:gap-16`}>
-            <div>
-              <h2 className={h2}>{t('how.title')}</h2>
-              <ol className="mt-10 flex flex-col gap-8">
-                {steps.map((s, i) => (
-                  <li key={s} className="grid grid-cols-[40px_1fr] gap-4">
-                    <span className="flex size-10 items-center justify-center rounded-full border border-line bg-surface-raised font-mono text-[15px] font-medium text-teal">{i + 1}</span>
-                    <div>
-                      <h3 className="text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`how.steps.${s}.title`)}</h3>
-                      <p className="mt-2 text-ink-muted">{t(`how.steps.${s}.body`)}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="rounded-lg bg-surface p-4 sm:p-6">
-              <h3 className="mb-5 text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('how.ladderTitle')}</h3>
-              <LadderReveal label={t('how.ladderTitle')}>
-                <Step tone="alert" title={t('how.ladder.you')} time="10:00 AM" sub={t('how.ladder.youSub')} />
-                <Step tone="alert" title={t('how.ladder.rosa')} time="10:30 AM" sub={t('how.ladder.rosaSub')} msg={t('how.ladder.rosaMsg')} />
-                <Step tone="alert" title={t('how.ladder.mama')} time="11:00 AM" sub={t('how.ladder.mamaSub')} />
-                <Step tone="safe" title={t('how.ladder.safe')} time="11:12 AM" sub={t('how.ladder.safeSub')} />
+          <div className={`${wrap} ${section}`}>
+            <h2 className={h2}>{t('how.title')}</h2>
+            <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
+              {steps.map((s, i) => (
+                <li key={s}>
+                  <div aria-hidden="true" className="flex h-44 items-center justify-center rounded-md border border-line bg-surface px-5">
+                    {i === 0 && (
+                      <div className="w-full max-w-[240px] rounded-md border border-line bg-surface-raised p-3.5">
+                        <p className="text-[12px] font-medium text-ink-muted">{t('how.ui.deadline')}</p>
+                        <p className="mt-1 flex h-9 items-center justify-between rounded-sm border border-line bg-paper px-3 font-mono text-[14px] font-medium">
+                          10:00 AM
+                          <svg viewBox="0 0 24 24" className="size-4 fill-none stroke-current text-ink-muted" strokeWidth={1.75}><path d="m6 9 6 6 6-6" /></svg>
+                        </p>
+                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                          {(['rosa', 'mama'] as const).map((c) => (
+                            <span key={c} className="inline-flex items-center gap-1.5 rounded-full bg-teal-tint py-1 pr-2.5 pl-1 text-[12px] text-teal">
+                              <span className="flex size-5 items-center justify-center rounded-full bg-surface-raised text-[10px] font-medium">{t(`phone.${c}Initial`)}</span>
+                              {t(`phone.${c}`)}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {i === 1 && (
+                      <div className="flex flex-col items-center gap-3">
+                        <span className="flex size-24 flex-col items-center justify-center rounded-full bg-teal text-on-teal shadow-raised ring-8 ring-teal-tint">
+                          <b className="text-[17px] leading-5 font-medium tracking-[-0.3px]">{t('phone.button')}</b>
+                        </span>
+                        <span className="flex items-center gap-1.5 text-[12px] text-ink-muted">
+                          <span className="size-2 rounded-full bg-tap" />
+                          {t('phone.streak', { count: 12 })}
+                        </span>
+                      </div>
+                    )}
+                    {i === 2 && (
+                      <div className="flex w-full max-w-[260px] items-start gap-2.5 rounded-md bg-alert-tint px-3.5 py-3 text-[13px] leading-[18px] text-alert">
+                        <Icon name="bell" className="mt-px size-[18px]" />
+                        <span>
+                          <strong className="font-medium">{t('how.ui.alertStrong')}</strong> {t('how.ui.alert')}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="mt-5 font-mono text-[13px] font-medium text-teal">0{i + 1}</p>
+                  <h3 className="mt-1.5 text-lg leading-[26px] font-medium tracking-[-0.2px]">{t(`how.steps.${s}.title`)}</h3>
+                  <p className="mt-2 text-ink-muted">{t(`how.steps.${s}.body`)}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-16 rounded-lg bg-surface p-4 sm:p-6 lg:p-8">
+              <h3 className="text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('how.ladderTitle')}</h3>
+              <LadderReveal className="relative mt-5 lg:mt-7">
+                {/* Desktop track: alert from step 1 to 3, safe from 3 to 4; node centres sit 6px into each column. */}
+                <span aria-hidden="true" className="absolute top-[5px] right-[calc((100%-48px)/4-6px)] left-1.5 hidden h-0.5 bg-line lg:block" />
+                <span aria-hidden="true" className="ladder-fill absolute top-[5px] left-1.5 hidden h-0.5 w-[calc(2*((100%-48px)/4+16px))] bg-alert lg:block" />
+                <span aria-hidden="true" className="ladder-fill ladder-fill-2 absolute top-[5px] left-[calc(6px+2*((100%-48px)/4+16px))] hidden h-0.5 w-[calc((100%-48px)/4+16px)] bg-safe lg:block" />
+                <ol aria-label={t('how.ladderTitle')} className="relative flex flex-col gap-3 pl-8 before:absolute before:top-6 before:bottom-6 before:left-[7px] before:w-0.5 before:bg-line lg:grid lg:grid-cols-4 lg:items-start lg:gap-4 lg:pl-0 lg:before:hidden">
+                  <Step tone="alert" title={t('how.ladder.you')} time="10:00 AM" sub={t('how.ladder.youSub')} />
+                  <Step tone="alert" title={t('how.ladder.rosa')} time="10:30 AM" sub={t('how.ladder.rosaSub')} msg={t('how.ladder.rosaMsg')} />
+                  <Step tone="alert" title={t('how.ladder.mama')} time="11:00 AM" sub={t('how.ladder.mamaSub')} />
+                  <Step tone="safe" title={t('how.ladder.safe')} time="11:12 AM" sub={t('how.ladder.safeSub')} />
+                </ol>
               </LadderReveal>
             </div>
           </div>
@@ -298,17 +339,20 @@ export function Landing({ locale }: { locale: string }) {
 function Step({ tone, title, time, sub, msg }: { tone: 'alert' | 'safe'; title: string; time: string; sub: string; msg?: string }) {
   const safe = tone === 'safe';
   return (
-    <li className={`relative rounded-md px-4 py-3.5 ${safe ? 'bg-safe-tint text-safe' : 'bg-alert-tint text-alert'}`}>
-      <span className={`absolute top-5 -left-[30px] size-3 rounded-full ring-4 ring-surface ${safe ? 'bg-safe' : 'bg-alert'}`} />
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="flex items-center gap-2 text-lg leading-[26px] font-medium tracking-[-0.2px]">
-          <Icon name={safe ? 'check' : 'bell'} />
-          <span className={safe ? '' : 'text-ink'}>{title}</span>
-        </span>
-        <span className="font-mono text-[13px] font-medium">{time}</span>
+    <li className="relative">
+      <span className={`absolute top-5 -left-[30px] size-3 rounded-full ring-4 ring-surface lg:top-0 lg:left-0 ${safe ? 'bg-safe' : 'bg-alert'}`} />
+      <p className={`absolute top-0 left-4 hidden h-3 items-center bg-surface px-2 font-mono text-[13px] font-medium lg:flex ${safe ? 'text-safe' : 'text-alert'}`}>{time}</p>
+      <div className={`rounded-md px-4 py-3.5 lg:mt-5 ${safe ? 'bg-safe-tint text-safe' : 'bg-alert-tint text-alert'}`}>
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="flex items-center gap-2 text-lg leading-[26px] font-medium tracking-[-0.2px]">
+            <Icon name={safe ? 'check' : 'bell'} />
+            <span className={safe ? '' : 'text-ink'}>{title}</span>
+          </span>
+          <span className="font-mono text-[13px] font-medium lg:hidden">{time}</span>
+        </div>
+        <p className="mt-0.5 text-sm">{sub}</p>
+        {msg && <p className="mt-2.5 rounded-sm bg-surface-raised px-3 py-2.5 text-sm text-ink">{msg}</p>}
       </div>
-      <p className="mt-0.5 text-sm">{sub}</p>
-      {msg && <p className="mt-2.5 rounded-sm bg-surface-raised px-3 py-2.5 text-sm text-ink">{msg}</p>}
     </li>
   );
 }

@@ -3,8 +3,8 @@
 import { useEffect, useRef } from 'react';
 
 // Plays the ladder once when it scrolls into view. Without JS, or under reduced motion, it rests fully visible.
-export function LadderReveal({ children, label }: { children: React.ReactNode; label: string }) {
-  const ref = useRef<HTMLOListElement>(null);
+export function LadderReveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -23,8 +23,8 @@ export function LadderReveal({ children, label }: { children: React.ReactNode; l
   }, []);
 
   return (
-    <ol ref={ref} aria-label={label} className="ladder relative flex flex-col gap-3 pl-8 before:absolute before:top-6 before:bottom-6 before:left-[7px] before:w-0.5 before:bg-line">
+    <div ref={ref} className={`ladder ${className}`}>
       {children}
-    </ol>
+    </div>
   );
 }

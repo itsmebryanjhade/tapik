@@ -101,11 +101,16 @@ body {
 .ladder[data-played] li:nth-child(2) { transition-delay: 500ms; }
 .ladder[data-played] li:nth-child(3) { transition-delay: 1000ms; }
 .ladder[data-played] li:nth-child(4) { transition-delay: 1700ms; }
+/* Desktop track fills along with the steps: alert to step 3, then safe to step 4. */
+.ladder-fill { transform-origin: left; }
+.ladder[data-armed] .ladder-fill { transform: scaleX(0); transition: transform 1000ms ease-in-out; }
+.ladder[data-armed] .ladder-fill-2 { transition-duration: 600ms; transition-delay: 1100ms; }
+.ladder[data-armed][data-played] .ladder-fill { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .enter { animation: none; }
-  .ladder[data-armed] li { opacity: 1; transform: none; transition: none; }
+  .ladder[data-armed] li, .ladder[data-armed] .ladder-fill { opacity: 1; transform: none; transition: none; }
 }
 
 /* Header: the hairline appears once the page scrolls (scroll-driven, no JS; static line where unsupported). */

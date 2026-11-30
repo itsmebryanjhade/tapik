@@ -127,6 +127,11 @@
       "mamaSub": "Na-alert ang pamilya",
       "safe": "Safe",
       "safeSub": "Nag-check in si Juan nang 11:12 AM. Nasabihan na ang lahat na okay siya."
+    },
+    "ui": {
+      "deadline": "Daily deadline",
+      "alertStrong": "Hindi nakapag-check in.",
+      "alert": "Na-alert si Aling Rosa nang 10:30 AM."
     }
   },
   "privacy": {

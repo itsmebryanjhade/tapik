@@ -127,6 +127,11 @@
       "mamaSub": "Family alerted",
       "safe": "Safe",
       "safeSub": "Juan checked in at 11:12 AM. Everyone was told he's okay."
+    },
+    "ui": {
+      "deadline": "Daily deadline",
+      "alertStrong": "Missed check-in.",
+      "alert": "Aling Rosa was alerted at 10:30 AM."
     }
   },
   "privacy": {
