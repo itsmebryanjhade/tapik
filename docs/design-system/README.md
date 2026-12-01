@@ -52,12 +52,12 @@ Tapik is a daily check-in for people who live alone in the Philippines. One tap 
 
 ## Logo
 
-- **The idea:** the "i" in tapik is a person standing, and its dot is the `tap`, resting on the person's right shoulder and sending one quiet ripple. The mark and the name tell the same story.
+- **The idea:** the mark is a person standing, with the `tap` resting just off their right shoulder and sending one quiet ripple, on a softly lit teal tile. The wordmark keeps a plain i dot; the yellow tap lives only in the mark.
 - **Three tiers, one family:**
   - `tapik-icon-glossy.webp` (lit, dimensional) only where platforms show app icons: the phone home screen, app stores, the PWA install prompt, and as a hero image on marketing pages.
-  - Flat `tapik-icon.svg`, `tapik-wordmark.svg` and the lockups everywhere else: inside the app, emails, the README, documents.
+  - Vector `tapik-icon.svg` (lit tile, crisp at any size), `tapik-wordmark.svg` and the lockups everywhere else: inside the app, emails, the README, documents. The site header draws the same mark in `components/landing/Logo.tsx`.
   - `tapik-favicon.svg` (no ripple, heavier shapes) at 32px and below; `tapik-icon-maskable.svg` for Android adaptive icons.
-- **Gloss stays in the icon.** Never bring gradients, gloss or glow into the interface; the UI is flat teal on paper.
-- **Lockups:** `tapik-lockup-horizontal.svg` by default (headers, emails); `tapik-lockup-stacked.svg` where width is tight (splash, sign-in); `tapik-lockup-horizontal-dark.svg` on dark grounds. The wordmark is outlined Onest Medium with the `tap` dot on the i's shoulder; never retype it in a font.
+- **Depth stays in the mark.** The tile's light-to-deep teal and the warm tap are the mark's own; the interface stays teal on paper (the landing page's final call to action is the one deliberate gradient band).
+- **Lockups:** `tapik-lockup-horizontal.svg` by default (headers, emails); `tapik-lockup-stacked.svg` where width is tight (splash, sign-in); `tapik-lockup-horizontal-dark.svg` on dark grounds (transparent, light letters). The wordmark is outlined Onest Medium with a plain i dot in the letter colour; never retype it in a font. Regenerate the kit with `docs/brand/tools/build-logo.mjs`.
 - **Clear space:** a quarter of the icon's height on every side. Minimum size: lockup 96px wide, icon 24px (use the favicon below that).
-- **Don't** recolour the mark, outline it, add effects to the flat version, separate the dot from the i, or place the dark-ink wordmark on `teal`. One-colour use (stamps, single-ink print): `tapik-mark-mono.svg` in `teal`.
+- **Don't** recolour the mark, outline it, add effects to the flat version, move the tap off the shoulder, or place the dark-ink wordmark on `teal`. One-colour use (stamps, single-ink print): `tapik-mark-mono.svg` in `teal`.
