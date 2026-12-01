@@ -34,7 +34,7 @@
       "checkedBody": "Nobody will be alerted today.",
       "streak": "12-day streak"
     },
-    "codeLabel": "Or enter the 6-digit code from the email",
+    "codeLabel": "Or enter the code from the email",
     "codeSubmit": "Sign in",
     "codeVerifying": "Signing in…",
     "codeWrong": "That code didn't work. Check the latest email or send a new one.",

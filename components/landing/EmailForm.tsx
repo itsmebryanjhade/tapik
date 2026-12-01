@@ -23,7 +23,8 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
   const [code, setCode] = useState('');
   const [codeState, setCodeState] = useState<CodeState>('idle');
 
-  // One email carries both the link and the 6-digit code (when the Supabase template includes {{ .Token }}).
+  // One email carries both the link and the sign-in code when the Supabase template includes {{ .Token }}.
+  // The code is 6 to 10 digits, depending on the project's OTP length setting.
   function sendLink(address: string) {
     return createBrowserSupabase().auth.signInWithOtp({
       email: address,
@@ -35,7 +36,7 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
   // whose cookies are separate from Safari's (where the magic link would open).
   async function verifyCode(e: React.FormEvent) {
     e.preventDefault();
-    if (!/^\d{6}$/.test(code)) {
+    if (!/^\d{6,10}$/.test(code)) {
       setCodeState('wrong');
       return;
     }
@@ -109,10 +110,10 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
               inputMode="numeric"
               autoComplete="one-time-code"
               pattern="[0-9]*"
-              maxLength={6}
+              maxLength={10}
               value={code}
               onChange={(e) => {
-                setCode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                setCode(e.target.value.replace(/\D/g, '').slice(0, 10));
                 if (bad) setCodeState('idle');
               }}
               placeholder="123456"
