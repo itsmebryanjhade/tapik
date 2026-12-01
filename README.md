@@ -1,179 +1,96 @@
-# Still Kicking
+# Tapik
 
-A minimalist web application for people who live alone to check in daily and alert emergency contacts if inactive for 2+ days.
+> Silence is the signal.
 
+Tapik is a daily check-in PWA for people who live alone in the Philippines (boarding-house students, older Filipinos, OFW families far away). Tap once a day. If you go quiet past your own deadline, the people you trust are emailed step by step, nearest person first. No location is ever collected.
 
+## Why it is different from "Are You Dead?"
 
-## Features
+| | "Are You Dead?" | Tapik |
+|---|---|---|
+| When it alerts | After 2 missed days (~48h) | After the user's own daily deadline, within an hour |
+| Who | All contacts at once | Ladder: reminder to self, nearby contact, family |
+| First alerted | Family (often far) | Nearest person (landlord, roommate, neighbor) |
+| False alarms | No pause | Busy / Traveling mode |
+| Location | n/a | Never collected |
+| Market | China | Philippines |
 
-- **Daily Check-in System**: Simple one-button check-in interface
-- **No-Login Authentication**: Device fingerprint-based authentication (no passwords)
-- **Automatic Alerts**: Email notifications to emergency contacts after 2 days of inactivity
-- **Bilingual Support**: Full Chinese (中文) and English interface
-- **Privacy-Focused**: Client-side encryption, minimal data collection
-- **Check-in History**: View your last 30 days of check-ins
-- **Streak Tracking**: Track consecutive days of check-ins
+## How the ladder works
 
-## Tech Stack
-
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Database**: Supabase (PostgreSQL)
-- **i18n**: next-intl
-- **Email**: Resend
-- **Deployment**: Vercel
-- **Authentication**: FingerprintJS (device fingerprinting)
-- **Encryption**: crypto-js (AES-256)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm
-- Supabase account
-- Resend account (for email notifications)
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone https://github.com/yourusername/still-kicking.git
-cd still-kicking
+```mermaid
+sequenceDiagram
+    participant U as You
+    participant T as Tapik (cron, every 5 min)
+    participant C1 as Contact 1 (nearby)
+    participant C2 as Contact 2 (family)
+    U->>T: no check-in by deadline
+    T->>U: Step 1: reminder email
+    Note over T: step 1 sent + 30 min
+    T->>C1: Step 2: alert email
+    Note over T: step 2 sent + 30 min
+    T->>C2: Step 3: alert email
+    U->>T: checks in
+    T->>C1: Safe email
+    T->>C2: Safe email
 ```
 
-2. Install dependencies:
+Follow-ups repeat on each later daily deadline while the silence is unresolved. Checking in sends a "safe" email to every contact who was alerted.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Phone[Phone PWA] --> Next[Next.js on Vercel]
+    Next --> DB[(Supabase: Auth, Postgres, RLS)]
+    Cron[pg_cron + pg_net] -->|POST /api/cron/escalate| Next
+    Next -->|emails| Resend
+    Resend --> Contacts[You and your contacts]
+```
+
+- `lib/time/deadline.ts`: pure deadline math. `lib/escalation/plan.ts`: pure planner. `run.ts`: runner with idempotent claims and leases. `supabase-store.ts`: Supabase store.
+- `POST /api/cron/escalate` runs every 5 minutes from pg_cron + pg_net, authenticated with `Authorization: Bearer <CRON_SECRET>`.
+- Limits (rolling 24h per account): 5 heads-up emails, 9 test emails; a global valve stops heads-ups and tests at 90 logged sends per UTC day. Alerts and safe emails are never refused.
+- Contacts can remove themselves at `/optout/[token]` (needs a button press). Every contact email says "Not an emergency service. In an emergency, call 911."
+- RLS on all tables; contacts are written only by the service role.
+
+## Tech stack
+
+Next.js 16 (App Router), TypeScript, Tailwind v4, Supabase (Auth, Postgres, Vault, pg_cron, pg_net), Resend, next-intl (English + Taglish), Vitest, Vercel.
+
+## Local setup
+
 ```bash
+cp .env.local.example .env.local   # fill in the seven variables
+# run supabase/migrations/0001_tapik_schema.sql in the Supabase SQL editor
+# (0002 needs the Vault secrets below and a deployed APP_URL, so do it at deploy time)
 npm install
-```
-
-3. Set up environment variables:
-```bash
-cp .env.local.example .env.local
-```
-
-Edit `.env.local` with your credentials:
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
-NEXT_PUBLIC_ENCRYPTION_KEY=your_encryption_key
-RESEND_API_KEY=your_resend_api_key
-CRON_SECRET=your_cron_secret
-```
-
-4. Set up the database:
-   - Go to your Supabase project
-   - Open the SQL Editor
-   - Run the SQL script from `database.sql`
-
-5. Run the development server:
-```bash
 npm run dev
+npm test
 ```
 
-6. Open [http://localhost:3000](http://localhost:3000)
+Env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `EMAIL_FROM` (`Tapik <alerts@tapik.sanx.dev>`), `CRON_SECRET`, `APP_URL`.
 
-## Database Schema
+## Owner deployment checklist
 
-The application uses three main tables:
+- [ ] Resend: add domain `tapik.sanx.dev`, add its DNS records in the `sanx.dev` zone, verify.
+- [ ] Supabase Auth SMTP: custom SMTP via Resend (host `smtp.resend.com`, port `465`, user `resend`, password = Resend API key), sender `alerts@tapik.sanx.dev`.
+- [ ] Supabase Auth URLs: Site URL `https://tapik.sanx.dev`; Redirect URLs `http://localhost:3000/**` and `https://tapik.sanx.dev/**`.
+- [ ] Supabase Magic Link email template includes `{{ .Token }}` (the app accepts 6-10 digit codes).
+- [ ] Vercel: add the seven env vars (`APP_URL=https://tapik.sanx.dev` in production); add custom domain `tapik.sanx.dev`; deploy.
+- [ ] Supabase Vault: create secrets `app_url` (`https://tapik.sanx.dev`, no trailing slash) and `cron_secret` (same value as the `CRON_SECRET` env var).
+- [ ] Run `supabase/migrations/0002_tapik_cron.sql` (re-runnable).
+- [ ] End-to-end on the deployed app: sign in on a phone; set the deadline 5 minutes ahead; don't check in; receive step 1, then step 2 at contact 1 about 30 min later, step 3 at contact 2 about 30 min after that; check in; both contacts receive the safe email; "Test my ladder" sends three `[TEST]` emails to you only.
 
-- **users**: Stores user information (encrypted name, emergency email, device fingerprint)
-- **checkins**: Records every check-in event with timestamps
-- **alerts**: Tracks all alerts sent to emergency contacts
+## Screenshots to capture after deploy
 
-See `database.sql` for the complete schema.
+- [ ] Landing page (en and tl)
+- [ ] Home with the check-in button
+- [ ] Settings with contacts and deadline
+- [ ] A step 2 alert email and a safe email
+- [ ] Opt-out page
 
-## API Routes
+## Credits
 
-- `POST /api/setup` - Initial user setup
-- `GET /api/user` - Fetch user by device fingerprint
-- `PUT /api/user` - Update user information
-- `DELETE /api/user` - Delete user account
-- `POST /api/checkin` - Record a check-in
-- `GET /api/checkin` - Get check-in history
-- `GET /api/cron/check-inactive` - Daily cron job to check inactive users
+Built on the open-source [safety-checkin](https://github.com/cypggs/safety-checkin) project (MIT), rebranded and rebuilt as Tapik. MIT licensed.
 
-## Deployment
-
-### Deploy to Vercel
-
-1. Push your code to GitHub
-
-2. Import the project in Vercel
-
-3. Add environment variables in Vercel dashboard
-
-4. Deploy!
-
-The cron job is automatically configured via `vercel.json` to run daily at 9:00 AM UTC.
-
-## How It Works
-
-### User Flow
-
-1. **First Visit**: User fills in their name and emergency contact email
-2. **Daily Use**: User clicks the large check-in button once per day
-3. **Monitoring**: System tracks last check-in timestamp
-4. **Alert Trigger**: If no check-in for 2+ days, email is sent to emergency contact
-5. **Settings**: User can update contact info or view check-in history
-
-### Security & Privacy
-
-- **No Registration**: No email/password required
-- **Device Fingerprinting**: Unique device ID for authentication
-- **Client-Side Encryption**: Sensitive data encrypted before sending to server
-- **Minimal Data**: Only collects name, emergency email, and check-in timestamps
-- **No Tracking**: No analytics, no third-party tracking
-
-### Cron Job
-
-A Vercel Cron job runs daily at 9:00 AM UTC:
-1. Queries all users who haven't checked in for 2+ days
-2. Filters out users who were alerted in the last 24 hours (prevents spam)
-3. Sends email alerts to emergency contacts
-4. Logs all alerts in the database
-
-## Customization
-
-### Change Grace Period
-
-Edit the default grace period in `database.sql`:
-```sql
-grace_period_days INTEGER DEFAULT 2
-```
-
-### Customize Email Template
-
-Edit the email content in `app/api/cron/check-inactive/route.ts`:
-```typescript
-const emailContent = {
-  subject: 'Your custom subject',
-  html: 'Your custom HTML content',
-};
-```
-
-### Add More Languages
-
-1. Create a new message file: `messages/[locale].json`
-2. Add the locale to `i18n.ts`:
-```typescript
-export const locales = ['zh', 'en', 'your-locale'] as const;
-```
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-## License
-
-MIT License - feel free to use this project for any purpose.
-
-## Acknowledgments
-
-- Built on the open-source [safety-checkin](https://github.com/cypggs/safety-checkin) project (MIT), rebranded and adapted as Still Kicking.
-- Made for older Filipinos living alone, students in boarding houses, and anyone whose family is far away.
-
----
-
-**Note**: Still Kicking is not an emergency service. In an emergency, call 911.
+Tapik is not an emergency service. In an emergency, call 911.
