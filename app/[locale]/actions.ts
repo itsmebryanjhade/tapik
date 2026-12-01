@@ -1,5 +1,6 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { getTranslations } from 'next-intl/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { createServerSupabase } from '@/lib/supabase/server';
@@ -15,6 +16,8 @@ export async function toggleBusy(on: boolean): Promise<{ ok: boolean }> {
   if (!user) return { ok: false };
   const { error } = await supabase.from('profiles')
     .update({ busy: on, busy_changed_at: new Date().toISOString() }).eq('id', user.id);
+  // Refresh home in the same response, so the button only unlocks once the page shows the new state.
+  if (!error) revalidatePath('/[locale]', 'page');
   return { ok: !error };
 }
 
@@ -43,12 +46,15 @@ export async function testLadder(routeLocale: string): Promise<TestResult> {
       locale: profile?.locale ?? loc, userName: profile?.name ?? 'You', appUrl, test: true,
       contactName: c(1) ?? 'Your contact', c1Name: c(1) ?? 'Your nearby contact', since: '10:00 AM',
     };
+    // Sent in order so they land 1, 2, 3; each successful send is logged against the limit.
+    let sentCount = 0;
     for (const kind of ['step1', 'step2', 'step3'] as const) {
       const sent = await notify('email', { to: user.email, ...render(kind, ctx) });
-      if (!sent.ok) return { ok: false, error: t('sendFailed') };
-      await logEmail(db, user.id, 'test');
+      if (!sent.ok) break;
+      sentCount++;
     }
-    return { ok: true };
+    await Promise.all(Array.from({ length: sentCount }, () => logEmail(db, user.id, 'test')));
+    return sentCount === 3 ? { ok: true } : { ok: false, error: t('sendFailed') };
   } catch (e) {
     console.error('testLadder failed', e instanceof Error ? e.message : e);
     return { ok: false, error: t('generic') };

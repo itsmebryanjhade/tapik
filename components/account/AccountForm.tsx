@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useActionState } from 'react';
+import { startTransition, useActionState, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { SaveResult } from '@/lib/account';
 
@@ -38,13 +38,22 @@ export function AccountForm({ action, defaults, submitLabel }: {
   const t = useTranslations('setup');
   const ts = useTranslations('settings');
   const locale = useLocale();
-  const [state, run, pending] = useActionState((_: SaveResult | null, form: FormData) => action(form), null);
+  // Save is only offered once something changed; a successful save makes the form clean again.
+  const [dirty, setDirty] = useState(false);
+  const [state, run, pending] = useActionState(async (_: SaveResult | null, form: FormData) => {
+    const res = await action(form);
+    if (res.ok) setDirty(false);
+    return res;
+  }, null);
 
   return (
     // onSubmit instead of action={run}: React resets uncontrolled fields after a form action, which would wipe input on an error.
     <form
+      onInput={() => setDirty(true)}
+      onChange={() => setDirty(true)}
       onSubmit={(e) => {
         e.preventDefault();
+        if (pending || !dirty) return;
         const data = new FormData(e.currentTarget);
         startTransition(() => run(data));
       }}
@@ -116,11 +125,11 @@ export function AccountForm({ action, defaults, submitLabel }: {
       </section>
 
       <div>
-        <button type="submit" disabled={pending} className="mt-2 h-13 w-full rounded-full bg-teal px-6 text-[15px] font-medium text-on-teal transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px disabled:opacity-70">
+        <button type="submit" disabled={pending || !dirty} className="mt-2 h-13 w-full rounded-full bg-teal px-6 text-[15px] font-medium text-on-teal transition-[opacity,transform] duration-150 hover:opacity-90 enabled:active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50">
           {pending ? t('saving') : submitLabel}
         </button>
         <p role="status" aria-live="polite" className={`mt-3 min-h-5 text-sm ${state && !state.ok ? 'text-alert' : 'text-safe'}`}>
-          {state ? (state.ok ? ts('saved') : state.error) : null}
+          {state && !(dirty && state.ok) ? (state.ok ? ts('saved') : state.error) : null}
         </p>
       </div>
     </form>

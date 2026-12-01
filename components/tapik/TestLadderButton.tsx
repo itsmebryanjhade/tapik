@@ -11,6 +11,7 @@ export function TestLadderButton() {
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
 
   function run() {
+    if (pending) return;
     setResult(null);
     startTransition(async () => {
       try {
@@ -29,7 +30,7 @@ export function TestLadderButton() {
         onClick={run}
         disabled={pending}
         aria-busy={pending}
-        className="h-12 w-full rounded-full border border-line bg-paper px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint active:translate-y-px"
+        className="h-12 w-full rounded-full border border-line bg-paper px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint enabled:active:translate-y-px disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? t('testing') : t('test')}
       </button>
