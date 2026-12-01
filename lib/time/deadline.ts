@@ -50,5 +50,5 @@ export function streak(checkins: Date[], deadline: string, tz: string, now: Date
 }
 
 export function formatTime(d: Date, tz: string): string {
-  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d);
+  return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d).replace(/[  ]/g, ' '); // some ICU builds emit a narrow nbsp before AM/PM
 }

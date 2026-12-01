@@ -33,4 +33,5 @@ test('streak counts consecutive satisfied deadlines', () => {
 });
 test('formatTime', () => {
   expect(formatTime(new Date('2026-12-01T02:00:00Z'), M)).toBe('10:00 AM');
+  expect(formatTime(new Date('2026-12-01T02:00:00Z'), M)).not.toContain(' ');
 });
