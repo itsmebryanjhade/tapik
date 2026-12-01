@@ -1,12 +1,22 @@
 import { expect, test } from 'vitest';
 import { safeNext } from '@/lib/safe-next';
+import { localePath } from '@/lib/locale-path';
 
 test('safeNext', () => {
+  expect(safeNext('/')).toBe('/');
   expect(safeNext('/tl')).toBe('/tl');
-  expect(safeNext('/en/login')).toBe('/en/login');
-  expect(safeNext(null)).toBe('/en');
-  expect(safeNext('https://evil.example')).toBe('/en');
-  expect(safeNext('//evil.example/en')).toBe('/en');
-  expect(safeNext('/english')).toBe('/en');
-  expect(safeNext('/api/user')).toBe('/en');
+  expect(safeNext('/settings')).toBe('/settings');
+  expect(safeNext('/tl/login?x=1')).toBe('/tl/login?x=1');
+  expect(safeNext(null)).toBe('/');
+  expect(safeNext('https://evil.example')).toBe('/');
+  expect(safeNext('//evil.example')).toBe('/');
+  expect(safeNext('/english')).toBe('/');
+  expect(safeNext('/api/user')).toBe('/');
+});
+
+test('localePath', () => {
+  expect(localePath('en')).toBe('/');
+  expect(localePath('en', '/settings')).toBe('/settings');
+  expect(localePath('tl')).toBe('/tl');
+  expect(localePath('tl', '/login')).toBe('/tl/login');
 });

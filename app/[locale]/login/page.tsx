@@ -7,6 +7,7 @@ import { Icon } from '@/components/landing/Icon';
 import { ctaBand } from '@/components/landing/Landing';
 import { Logo } from '@/components/landing/Logo';
 import { ThemeToggle } from '@/components/landing/ThemeToggle';
+import { localePath } from '@/lib/locale-path';
 
 export default async function LoginPage({
   params,
@@ -20,7 +21,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
-  if (user) redirect(`/${locale}`);
+  if (user) redirect(localePath(locale));
 
   const t = await getTranslations();
   return (
@@ -28,7 +29,7 @@ export default async function LoginPage({
       {/* Form column on paper. */}
       <div className="flex flex-col px-6 py-6 sm:px-10 lg:px-16">
         <div className="flex items-center justify-between">
-          <Link href={`/${locale}`} aria-label={t('auth.back')} className="-m-2 rounded-full p-2">
+          <Link href={localePath(locale)} aria-label={t('auth.back')} className="-m-2 rounded-full p-2">
             <Logo className="h-[30px] w-auto" />
           </Link>
           <ThemeToggle />
@@ -41,7 +42,7 @@ export default async function LoginPage({
             </h1>
             <p className="mt-5 mb-10 text-lg leading-7 text-ink-muted">{t('auth.loginBody')}</p>
             <EmailForm cta="send" initialError={error === 'link' ? 'errorLink' : undefined} />
-            <Link href={`/${locale}`} className="nav-link mt-10 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-teal">
+            <Link href={localePath(locale)} className="nav-link mt-10 inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-teal">
               <span aria-hidden="true">&larr;</span>
               <span>{t('auth.back')}</span>
             </Link>

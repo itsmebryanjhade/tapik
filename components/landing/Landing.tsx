@@ -9,6 +9,7 @@ import { InstallSection } from './InstallSection';
 import { PhoneDemo } from './PhoneDemo';
 import { ScrollReveal } from './ScrollReveal';
 import { ThemeToggle } from './ThemeToggle';
+import { localePath } from '@/lib/locale-path';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
 const section = 'py-20 md:py-28';
@@ -53,7 +54,7 @@ export function Landing({ locale }: { locale: string }) {
             aria-label="Main"
             className="grid h-[60px] grid-cols-[1fr_auto] items-center rounded-full border border-line bg-paper/75 pr-2 pl-5 shadow-[0_10px_30px_-14px_rgba(11,42,46,0.22)] backdrop-blur-xl md:grid-cols-[1fr_auto_1fr]"
           >
-            <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-2 flex items-center justify-self-start rounded-full p-2">
+            <Link href={localePath(locale)} aria-label={t('site.home')} className="-m-2 flex items-center justify-self-start rounded-full p-2">
               <Logo className="h-[30px] w-auto" />
             </Link>
             <ul className="hidden items-center md:flex">
@@ -67,7 +68,7 @@ export function Landing({ locale }: { locale: string }) {
             </ul>
             <div className="flex items-center gap-1 justify-self-end">
               <ThemeToggle />
-              <Link href={`/${locale}/login`} className="inline-flex h-11 items-center rounded-full bg-teal px-5 text-[15px] font-medium text-on-teal transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px">
+              <Link href={localePath(locale, '/login')} className="inline-flex h-11 items-center rounded-full bg-teal px-5 text-[15px] font-medium text-on-teal transition-[opacity,transform] duration-150 hover:opacity-90 active:translate-y-px">
                 {t('site.signIn')}
               </Link>
             </div>
@@ -443,7 +444,7 @@ export function Landing({ locale }: { locale: string }) {
       <footer>
         <div className={`${wrap} grid grid-cols-2 gap-x-6 gap-y-10 pt-16 pb-12 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:gap-8 md:pt-20`}>
           <div className="col-span-2 md:col-span-1">
-            <Link href={`/${locale}`} aria-label={t('site.home')} className="-m-1.5 inline-flex rounded-sm p-1.5">
+            <Link href={localePath(locale)} aria-label={t('site.home')} className="-m-1.5 inline-flex rounded-sm p-1.5">
               <Logo />
             </Link>
             <p className="mt-4 max-w-[17rem] text-[15px] leading-[22px] text-ink-muted">{t('footer.about')}</p>
@@ -464,7 +465,7 @@ export function Landing({ locale }: { locale: string }) {
                 </li>
               ))}
               <li>
-                <Link href={`/${locale}/login`} className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
+                <Link href={localePath(locale, '/login')} className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
                   <span>{t('site.signIn')}</span>
                 </Link>
               </li>
@@ -477,7 +478,7 @@ export function Landing({ locale }: { locale: string }) {
               {(['en', 'tl'] as const).map((l) => (
                 <li key={l}>
                   <Link
-                    href={`/${l}`}
+                    href={localePath(l)}
                     hrefLang={l}
                     aria-current={l === locale ? 'page' : undefined}
                     className={`nav-link -mx-1 inline-flex min-h-11 items-center gap-2 px-1 text-[15px] transition-colors ${l === locale ? 'text-ink' : 'text-ink-muted hover:text-ink'}`}

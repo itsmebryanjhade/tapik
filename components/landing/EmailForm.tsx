@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { createBrowserSupabase } from '@/lib/supabase/browser';
+import { localePath } from '@/lib/locale-path';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 type ErrorKey = 'errorInvalid' | 'errorRate' | 'errorGeneric' | 'errorLink';
@@ -28,7 +29,7 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
   function sendLink(address: string) {
     return createBrowserSupabase().auth.signInWithOtp({
       email: address,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/${locale}` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${localePath(locale)}` },
     });
   }
 
@@ -43,7 +44,7 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
     setCodeState('verifying');
     const { error } = await createBrowserSupabase().auth.verifyOtp({ email, token: code, type: 'email' });
     if (!error) {
-      router.replace(`/${locale}`);
+      router.replace(localePath(locale));
       router.refresh();
       return;
     }

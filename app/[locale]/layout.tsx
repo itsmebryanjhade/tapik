@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: 'website',
       images: [{ url: '/brand/tapik-icon-glossy.webp', alt: 'Tapik' }],
     },
-    icons: { apple: '/icons/apple-touch-icon.png' },
+    icons: { icon: { url: '/brand/tapik-icon-glossy.png', type: 'image/png' }, apple: '/icons/apple-touch-icon.png' },
     twitter: { card: 'summary', title: 'Tapik', description: t('description'), images: ['/brand/tapik-icon-glossy.webp'] },
   };
 }

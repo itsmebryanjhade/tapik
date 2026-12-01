@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerSupabase } from '@/lib/supabase/server';
 import { safeNext } from '@/lib/safe-next';
+import { localePath } from '@/lib/locale-path';
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
@@ -13,6 +14,5 @@ export async function GET(request: NextRequest) {
     if (!error) return NextResponse.redirect(`${origin}${next}`);
   }
 
-  const locale = next.slice(1, 3);
-  return NextResponse.redirect(`${origin}/${locale}/login?error=link`);
+  return NextResponse.redirect(`${origin}${localePath(next.startsWith('/tl') ? 'tl' : 'en', '/login')}?error=link`);
 }

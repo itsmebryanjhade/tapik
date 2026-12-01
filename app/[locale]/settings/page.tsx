@@ -9,6 +9,7 @@ import type { ContactRow, ProfileRow } from '@/lib/db/types';
 import { createServerSupabase, getUserOrRedirect } from '@/lib/supabase/server';
 import { deadlineOn, formatTime, localDate } from '@/lib/time/deadline';
 import { saveSettings, signOut } from './actions';
+import { localePath } from '@/lib/locale-path';
 
 const status = (c: ContactRow): ContactStatus => (c.opted_out ? 'optedOut' : c.introduced_at ? 'introduced' : 'waiting');
 
@@ -21,7 +22,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
     supabase.from('profiles').select('*').eq('id', user.id).maybeSingle<ProfileRow>(),
     supabase.from('contacts').select('*').eq('user_id', user.id).order('tier').returns<ContactRow[]>(),
   ]);
-  if (!profile) redirect(`/${locale}/setup`);
+  if (!profile) redirect(localePath(locale, '/setup'));
 
   const t = await getTranslations('settings');
   const deadline = profile.deadline.slice(0, 5);
@@ -36,7 +37,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         <Logo />
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Link href={`/${locale}`} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+          <Link href={localePath(locale)} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
           <span aria-hidden="true">&larr;</span>
           <span>{t('back')}</span>
         </Link>

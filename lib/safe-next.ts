@@ -1,4 +1,4 @@
-// Only same-site locale paths; anything else (absolute URLs, //host, /api) falls back to /en.
+// Only same-site app pages, optionally under /tl; anything else (absolute URLs, //host, /api) falls back to /.
 export function safeNext(next: string | null): string {
-  return next && /^\/(en|tl)(\/|$|\?|#)/.test(next) ? next : '/en';
+  return next && /^\/(?:tl(?:\/|(?=[?#]|$)))?(?:login|settings|setup)?(?:[?#]|$)/.test(next) ? next : '/';
 }

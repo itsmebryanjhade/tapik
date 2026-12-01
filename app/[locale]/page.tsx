@@ -15,6 +15,7 @@ import { Ladder } from '@/components/tapik/Ladder';
 import { History } from '@/components/tapik/History';
 import type { AlertRow, CheckinRow, ContactRow, ProfileRow, SilenceRow } from '@/lib/db/types';
 import { countdownTarget, formatTime, isDone, isSatisfied, localDate, nextDeadline, streak } from '@/lib/time/deadline';
+import { localePath } from '@/lib/locale-path';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -34,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       .order('at', { ascending: false }).returns<Pick<CheckinRow, 'at'>[]>(),
     supabase.from('silences').select('*').eq('user_id', user.id).order('started_at', { ascending: false }).limit(1).maybeSingle<SilenceRow>(),
   ]);
-  if (!profile) redirect(`/${locale}/setup`);
+  if (!profile) redirect(localePath(locale, '/setup'));
 
   const tz = profile.timezone;
   const deadline = profile.deadline.slice(0, 5);
@@ -88,7 +89,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Logo />
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Link href={`/${locale}/settings`} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+          <Link href={localePath(locale, '/settings')} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
           <Icon name="user" />
           <span>{t('settings')}</span>
         </Link>

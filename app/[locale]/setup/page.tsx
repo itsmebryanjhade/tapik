@@ -5,6 +5,7 @@ import { Logo } from '@/components/landing/Logo';
 import { ThemeToggle } from '@/components/landing/ThemeToggle';
 import { createServerSupabase, getUserOrRedirect } from '@/lib/supabase/server';
 import { saveSetup } from './actions';
+import { localePath } from '@/lib/locale-path';
 
 export default async function SetupPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -12,7 +13,7 @@ export default async function SetupPage({ params }: { params: Promise<{ locale: 
   const user = await getUserOrRedirect(locale);
   const supabase = await createServerSupabase();
   const { data: profile } = await supabase.from('profiles').select('id').eq('id', user.id).maybeSingle();
-  if (profile) redirect(`/${locale}/settings`);
+  if (profile) redirect(localePath(locale, '/settings'));
 
   const t = await getTranslations('setup');
   const steps = [

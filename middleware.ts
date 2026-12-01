@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 import { locales, defaultLocale } from './i18n';
 import { supabaseUrl, supabaseAnonKey } from './lib/supabase/env';
 
-const intl = createIntlMiddleware({ locales, defaultLocale, localePrefix: 'always' });
+const intl = createIntlMiddleware({ locales, defaultLocale, localePrefix: 'as-needed', localeDetection: false });
 
 export default async function middleware(request: NextRequest) {
   const response = intl(request);
@@ -27,5 +27,6 @@ export default async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/', '/(en|tl)/:path*'],
+  // Every page route; API, auth callback, opt-out, Next internals and files are left alone.
+  matcher: ['/((?!api|auth|optout|_next|_vercel|.*\\..*).*)'],
 };

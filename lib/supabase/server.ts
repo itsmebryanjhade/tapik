@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { supabaseUrl, supabaseAnonKey } from './env';
+import { localePath } from '@/lib/locale-path';
 
 export async function createServerSupabase() {
   const cookieStore = await cookies();
@@ -23,6 +24,6 @@ export async function createServerSupabase() {
 export async function getUserOrRedirect(locale: string): Promise<User> {
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/${locale}/login`);
+  if (!user) redirect(localePath(locale, '/login'));
   return user;
 }
