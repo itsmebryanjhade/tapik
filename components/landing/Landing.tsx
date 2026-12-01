@@ -6,6 +6,7 @@ import { Icon } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
 import { PhoneDemo } from './PhoneDemo';
+import { ScrollReveal } from './ScrollReveal';
 import { ThemeToggle } from './ThemeToggle';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
@@ -72,6 +73,7 @@ export function Landing({ locale }: { locale: string }) {
           </nav>
         </div>
       </header>
+      <ScrollReveal />
 
       <main id="main">
         {/* Hero: centred copy on paper, the working app rising from the section's bottom edge. */}
@@ -133,11 +135,11 @@ export function Landing({ locale }: { locale: string }) {
         <section className="relative overflow-hidden bg-section">
           <div className={`${wrap} ${section} flex flex-col items-center`}>
             <div className="grid w-full items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
-              <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+              <h2 data-reveal className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
                 {t.rich('why.title', { muted: (c) => <span className="text-ink-muted">{c}</span> })}
               </h2>
 
-              <figure className="rounded-[24px] border border-line bg-surface-raised p-6 sm:p-8">
+              <figure data-reveal className="rounded-[24px] border border-line bg-surface-raised p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[64px] leading-none tracking-[-2.8px] text-ink-muted md:text-[88px] md:tracking-[-3.8px]">
                     {t.rich('why.stat', { em: (c) => <span className="text-teal">{c}</span> })}
@@ -162,12 +164,12 @@ export function Landing({ locale }: { locale: string }) {
               </figure>
             </div>
 
-            <div className="mt-24 flex w-full items-center gap-5">
+            <div data-reveal className="mt-24 flex w-full items-center gap-5">
               <span aria-hidden="true" className="h-px flex-1 bg-line" />
               <h3 className="text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('why.toolsTitle')}</h3>
               <span aria-hidden="true" className="h-px flex-1 bg-line" />
             </div>
-            <ul className="mt-6 grid w-full gap-4 text-left md:grid-cols-3">
+            <ul data-reveal-group className="mt-6 grid w-full gap-4 text-left md:grid-cols-3">
               {([
                 ['reply', 'message'],
                 ['tracking', 'pin'],
@@ -223,10 +225,10 @@ export function Landing({ locale }: { locale: string }) {
         {/* How it works */}
         <section id="how" className="relative">
           <div className={`${wrap} ${section}`}>
-            <h2 className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+            <h2 data-reveal className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
               {t.rich('how.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
             </h2>
-            <ol className="mt-14 grid gap-4 md:grid-cols-3">
+            <ol data-reveal-group className="mt-14 grid gap-4 md:grid-cols-3">
               {steps.map((s, i) => (
                 <li key={s} className="rounded-lg border border-line bg-surface-raised p-2">
                   <div aria-hidden="true" className="relative flex h-44 items-center justify-center rounded-md bg-surface px-5">
@@ -273,7 +275,7 @@ export function Landing({ locale }: { locale: string }) {
               ))}
             </ol>
 
-            <div className="mt-4 rounded-[24px] border border-line bg-surface p-4 sm:p-6 lg:p-8">
+            <div data-reveal className="mt-4 rounded-[24px] border border-line bg-surface p-4 sm:p-6 lg:p-8">
               <h3 className="text-[13px] font-medium tracking-[0.2px] text-ink-muted">{t('how.ladderTitle')}</h3>
               <LadderReveal className="relative mt-5 lg:mt-7">
                 {/* Desktop track: alert from step 1 to 3, safe from 3 to 4; node centres sit 6px into each column. */}
@@ -296,10 +298,10 @@ export function Landing({ locale }: { locale: string }) {
         <section id="privacy" className="relative bg-section">
           <div className={`${wrap} ${section} grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16`}>
             <div>
-              <h2 className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+              <h2 data-reveal className="max-w-[14ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
                 {t.rich('privacy.title', { muted: (c) => <span className="text-ink-muted">{c}</span> })}
               </h2>
-              <ul className="mt-10 border-t border-line">
+              <ul data-reveal-group className="mt-10 border-t border-line">
                 {([
                   ['location', 'mapOff'],
                   ['status', 'check'],
@@ -317,7 +319,7 @@ export function Landing({ locale }: { locale: string }) {
             </div>
 
             {/* The alert email a contact receives: status only, never a location. Decorative. */}
-            <div aria-hidden="true" className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
+            <div data-reveal aria-hidden="true" className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
               <div className="flex items-center gap-1.5 border-b border-line px-4 py-3">
                 <span className="size-2.5 rounded-full bg-line" />
                 <span className="size-2.5 rounded-full bg-line" />
@@ -353,10 +355,10 @@ export function Landing({ locale }: { locale: string }) {
         {/* Who it's for: two-tone heading; each persona card shows their own little ladder (you, nearby, family). */}
         <section className="relative">
           <div className={`${wrap} ${section}`}>
-            <h2 className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+            <h2 data-reveal className="mx-auto max-w-[20ch] text-center text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
               {t.rich('who.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
             </h2>
-            <ul className="mt-14 grid gap-4 md:grid-cols-3">
+            <ul data-reveal-group className="mt-14 grid gap-4 md:grid-cols-3">
               {([
                 ['students', 'book'],
                 ['parents', 'plane'],
@@ -395,10 +397,10 @@ export function Landing({ locale }: { locale: string }) {
         {/* FAQ */}
         <section id="faq" className="bg-section">
           <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
-            <h2 className="max-w-[12ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
+            <h2 data-reveal className="max-w-[12ch] text-[36px] leading-[42px] tracking-[-1.3px] text-balance md:text-[56px] md:leading-[62px] md:tracking-[-2.2px]">
               {t.rich('faq.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })}
             </h2>
-            <div className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
+            <div data-reveal className="overflow-hidden rounded-[24px] border border-line bg-surface-raised">
               {faqs.map((f, i) => (
                 <details key={f} open={i === 0} className="faq group border-b border-line last:border-0">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-[17px] leading-6 font-medium tracking-[-0.2px] transition-colors hover:text-teal sm:px-6 [&::-webkit-details-marker]:hidden">
@@ -419,7 +421,7 @@ export function Landing({ locale }: { locale: string }) {
 
         {/* Final CTA: full-bleed band on the brand gradient (owner's call; the one gradient outside the icon). */}
         <section style={ctaBand} className="text-on-teal">
-          <div className={`${wrap} flex flex-col items-center py-24 text-center md:py-32`}>
+          <div data-reveal-group className={`${wrap} flex flex-col items-center py-24 text-center md:py-32`}>
             <h2 className="max-w-[16ch] text-[34px] leading-[40px] tracking-[-1.2px] text-balance md:text-[52px] md:leading-[58px] md:tracking-[-2px]">{t('cta.title')}</h2>
             <p className="mt-4 max-w-[28rem] text-lg leading-7 text-balance text-on-teal/80">{t('cta.body')}</p>
             <div className="mt-10 flex w-full justify-center text-left">
