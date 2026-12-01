@@ -22,7 +22,7 @@ const heroDots = {
 
 // Final CTA band: deep teal gradient from the glossy app icon with a faint tap-yellow glow (owner's call; the one
 // gradient outside the icon). Tokens are pinned to light values so the text and form stay light-on-dark in both themes.
-const ctaBand = {
+export const ctaBand = {
   '--paper': '#f7f9f8', '--surface': '#ebf0ee', '--surface-raised': '#ffffff', '--line': '#d5e2df',
   '--ink': '#0b2a2e', '--ink-muted': '#4a6a6d', '--teal': '#06525c', '--on-teal': '#f7f9f8', '--teal-tint': '#e3eeec',
   colorScheme: 'light',
@@ -41,7 +41,7 @@ export function Landing({ locale }: { locale: string }) {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-sm focus:bg-teal focus:px-4 focus:py-3 focus:text-on-teal">
+      <a href="#main" className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-50 focus-visible:rounded-sm focus-visible:bg-teal focus-visible:px-4 focus-visible:py-3 focus-visible:text-on-teal">
         {t('site.skip')}
       </a>
 

@@ -26,8 +26,8 @@
     "errorRate": "Masyadong maraming sign-in link ang na-send sa maikling oras. Maghintay ng ilang minuto, tapos subukan ulit.",
     "errorGeneric": "Hindi na-send ang link. I-check ang connection mo at subukan ulit.",
     "errorLink": "Expired na o nagamit na ang sign-in link na iyon. Ilagay ang email mo para sa bago.",
-    "loginTitle": "Mag-sign in sa Tapik",
-    "loginBody": "Ilagay ang email mo at magse-send kami ng link. Bago ka rito? Ang parehong link ang gagawa ng account mo.",
+    "loginTitle": "Mag-sign in sa Tapik. <muted>Walang password.</muted>",
+    "loginBody": "Magse-send kami ng link sa email mo. Bago ka rito? Ang parehong link ang gagawa ng account mo.",
     "back": "Bumalik sa Tapik"
   },
   "home": {

@@ -26,8 +26,8 @@
     "errorRate": "Too many sign-in links were sent in a short time. Wait a few minutes, then try again.",
     "errorGeneric": "The link couldn't be sent. Check your connection and try again.",
     "errorLink": "That sign-in link expired or was already used. Enter your email for a new one.",
-    "loginTitle": "Sign in to Tapik",
-    "loginBody": "Enter your email and we'll send you a link. New here? The same link creates your account.",
+    "loginTitle": "Sign in to Tapik. <muted>No password needed.</muted>",
+    "loginBody": "We'll email you a link. New here? The same link creates your account.",
     "back": "Back to Tapik"
   },
   "home": {
