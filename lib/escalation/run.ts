@@ -16,6 +16,8 @@ export interface EscalationStore {
   unsentAlerts(claimedBefore: Date): Promise<Array<AlertKey & { alertId: string }>>;
   /** The contact as of now, or null unless introduced and not opted out. */
   currentContact(userId: string, recipient: 'c1' | 'c2'): Promise<ContactRecipient | null>;
+  /** Take an unsent row for retry: reset its claim time to now if still unsent and claimed before `claimedBefore`. False if another run got it. */
+  leaseAlert(alertId: string, claimedBefore: Date, now: Date): Promise<boolean>;
   /** Delete an unsent claim so it neither blocks the ladder nor gets retried. */
   releaseAlert(alertId: string): Promise<void>;
   markSent(alertId: string, at: Date): Promise<void>;
@@ -70,10 +72,12 @@ export async function runEscalation(store: EscalationStore, now: Date, send: typ
     try { await fn(); } catch (e) { failed++; console.error('escalation failed for', userId, e); }
   }
 
-  for (const a of await store.unsentAlerts(new Date(now.getTime() - RETRY_AFTER))) {
+  const claimedBefore = new Date(now.getTime() - RETRY_AFTER);
+  for (const a of await store.unsentAlerts(claimedBefore)) {
     const l = users.get(a.userId);
     const silence = l?.state.openSilence;
     if (!l || l.state.busy || silence?.id !== a.silenceId) continue;
+    if (!(await store.leaseAlert(a.alertId, claimedBefore, now))) continue; // an overlapping run is retrying it
     await guarded(a.userId, () => deliver(l, silence.missedDeadlineAt, a.alertId, a.kind, a.day, a.recipient));
   }
 

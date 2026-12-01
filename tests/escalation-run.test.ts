@@ -66,6 +66,12 @@ class MemStore implements EscalationStore {
     const c = this.contacts.find((x) => x.tier === (r === 'c1' ? 1 : 2));
     return c && c.introduced && !c.optedOut ? { name: c.name, email: c.email, optOutToken: c.optOutToken } : null;
   }
+  async leaseAlert(alertId: string, claimedBefore: Date, now: Date) {
+    await tick();
+    const a = this.alerts.find((x) => x.id === alertId && !x.sentAt && x.createdAt < claimedBefore);
+    if (a) a.createdAt = now;
+    return !!a;
+  }
   async releaseAlert(alertId: string) {
     await tick();
     this.alerts = this.alerts.filter((a) => a.id !== alertId || a.sentAt);
@@ -174,14 +180,28 @@ test('no alerts after the user checks in', async () => {
   expect(n.sent).toEqual([]);
 });
 
-test('contact who opted out before a retry is not emailed and does not block the ladder', async () => {
+for (const [why, block] of [
+  ['opted out', (c: Contact) => { c.optedOut = true; }],
+  ['is no longer introduced', (c: Contact) => { c.introduced = false; }],
+] as const) {
+  test(`contact who ${why} before a retry is not emailed and does not block the ladder`, async () => {
+    const store = new MemStore();
+    const n = fakeNotify((m) => m.to === 'ana@x.test');
+    await runEscalation(store, plus(D, 1), n.send);  // step1
+    expect(await runEscalation(store, plus(D, 31), n.send)).toEqual({ sent: 0, failed: 1 }); // step2 to Ana fails
+    block(store.contacts[0]);
+    expect(await runEscalation(store, plus(D, 36), n.send)).toEqual({ sent: 1, failed: 0 }); // step2 released; step3 goes to Ben
+    expect(n.sent.map((m) => m.to)).toEqual(['lola@x.test', 'ben@x.test']);
+    expect(store.alerts.some((a) => a.kind === 'step2')).toBe(false);
+    expect(n.sent[1].text).not.toContain('Ana has been alerted');
+  });
+}
+
+test('two concurrent runs retry a failed alert only once', async () => {
   const store = new MemStore();
-  const n = fakeNotify((m) => m.to === 'ana@x.test');
-  await runEscalation(store, plus(D, 1), n.send);  // step1
-  expect(await runEscalation(store, plus(D, 31), n.send)).toEqual({ sent: 0, failed: 1 }); // step2 to Ana fails
-  store.contacts[0].optedOut = true;
-  expect(await runEscalation(store, plus(D, 36), n.send)).toEqual({ sent: 1, failed: 0 }); // step2 released; step3 goes to Ben
-  expect(n.sent.map((m) => m.to)).toEqual(['lola@x.test', 'ben@x.test']);
-  expect(store.alerts.some((a) => a.kind === 'step2')).toBe(false);
-  expect(n.sent[1].text).not.toContain('Ana has been alerted');
+  const n = fakeNotify((_m, i) => i === 0);
+  await runEscalation(store, plus(D, 1), n.send); // step1 fails
+  const r = await Promise.all([runEscalation(store, plus(D, 7), n.send), runEscalation(store, plus(D, 7), n.send)]);
+  expect(r[0].sent + r[1].sent).toBe(1);
+  expect(n.sent).toHaveLength(1);
 });

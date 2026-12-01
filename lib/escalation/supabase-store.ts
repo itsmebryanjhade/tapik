@@ -10,22 +10,33 @@ const ok = <T>({ data, error }: { data: T | null; error: { message: string } | n
 const toContact = (c: Pick<ContactRow, 'name' | 'email' | 'opt_out_token'>): ContactRecipient =>
   ({ name: c.name, email: c.email, optOutToken: c.opt_out_token });
 
-// shortcut: loads every profile each run (PostgREST caps a select at its max-rows, 1000 by default);
-// page or filter to users with a due deadline once there are more users than that.
+// Pages past PostgREST's max-rows cap (1000 by default) so no row is silently dropped;
+// a missing check-in would mean a false alarm. `query` must be ordered for stable paging.
+const PAGE = 1000;
+async function all<T>(query: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; ; from += PAGE) {
+    const page = ok(await query(from, from + PAGE - 1));
+    rows.push(...page);
+    if (page.length < PAGE) return rows;
+  }
+}
+
+// shortcut: loads every profile each run; filter to users with a due deadline once that gets slow.
 export class SupabaseEscalationStore implements EscalationStore {
   constructor(private db: SupabaseClient = createAdminClient()) {}
 
   async loadStates(now: Date): Promise<LoadedState[]> {
     const since = new Date(now.getTime() - 48 * 3600_000).toISOString();
     const [profiles, contacts, checkins, silences] = await Promise.all([
-      this.db.from('profiles').select('*').then(ok<ProfileRow[]>),
-      this.db.from('contacts').select('*').then(ok<ContactRow[]>),
-      this.db.from('checkins').select('user_id, at').gte('at', since).then(ok<Pick<CheckinRow, 'user_id' | 'at'>[]>),
-      this.db.from('silences').select('*').is('resolved_at', null).then(ok<SilenceRow[]>),
+      all<ProfileRow>((a, b) => this.db.from('profiles').select('*').order('id').range(a, b)),
+      all<ContactRow>((a, b) => this.db.from('contacts').select('*').order('id').range(a, b)),
+      all<Pick<CheckinRow, 'user_id' | 'at'>>((a, b) => this.db.from('checkins').select('user_id, at').gte('at', since).order('id').range(a, b)),
+      all<SilenceRow>((a, b) => this.db.from('silences').select('*').is('resolved_at', null).order('id').range(a, b)),
     ]);
-    const alerts = silences.length
-      ? ok<AlertRow[]>(await this.db.from('alerts').select('*').in('silence_id', silences.map((s) => s.id)))
-      : [];
+    // Joined on open silences instead of `.in(ids)`, which would overflow the URL with many silences.
+    const alerts = await all<AlertRow>((a, b) => this.db.from('alerts').select('*, silences!inner(resolved_at)')
+      .is('silences.resolved_at', null).order('id').range(a, b));
     const emails = await this.userEmails();
 
     return profiles.filter((p) => emails.has(p.id)).map((p) => {
@@ -79,8 +90,9 @@ export class SupabaseEscalationStore implements EscalationStore {
   }
 
   async unsentAlerts(claimedBefore: Date) {
-    const rows = ok<AlertRow[]>(await this.db.from('alerts').select('*')
-      .is('sent_at', null).lt('created_at', claimedBefore.toISOString()));
+    const rows = await all<AlertRow>((a, b) => this.db.from('alerts').select('*, silences!inner(resolved_at)')
+      .is('sent_at', null).lt('created_at', claimedBefore.toISOString()).is('silences.resolved_at', null)
+      .order('id').range(a, b));
     return rows.map((r) => ({ alertId: r.id, silenceId: r.silence_id, userId: r.user_id, kind: r.kind, day: r.day, recipient: r.recipient }));
   }
 
@@ -89,6 +101,12 @@ export class SupabaseEscalationStore implements EscalationStore {
       .select('name, email, opt_out_token').eq('user_id', userId).eq('tier', recipient === 'c1' ? 1 : 2)
       .eq('opted_out', false).not('introduced_at', 'is', null).maybeSingle());
     return row && toContact(row);
+  }
+
+  async leaseAlert(alertId: string, claimedBefore: Date, now: Date) {
+    const rows = ok<{ id: string }[]>(await this.db.from('alerts').update({ created_at: now.toISOString() })
+      .eq('id', alertId).is('sent_at', null).lt('created_at', claimedBefore.toISOString()).select('id'));
+    return rows.length > 0;
   }
 
   async releaseAlert(alertId: string) {
