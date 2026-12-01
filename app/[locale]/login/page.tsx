@@ -21,7 +21,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
   const supabase = await createServerSupabase();
   const { data: { user } } = await supabase.auth.getUser();
-  if (user) redirect(localePath(locale));
+  if (user) redirect(localePath(locale, '/home'));
 
   const t = await getTranslations();
   return (

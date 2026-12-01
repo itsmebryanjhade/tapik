@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { locales, type Locale } from '@/i18n';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Onest, JetBrains_Mono } from 'next/font/google';
 import { RegisterSW } from '@/components/tapik/RegisterSW';
 import { SmoothScroll } from '@/components/SmoothScroll';
@@ -10,6 +10,10 @@ import '../globals.css';
 
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'], weight: ['400', '500'] });
 const mono = JetBrains_Mono({ variable: '--font-jetbrains', subsets: ['latin'], weight: ['500'] });
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -49,6 +53,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   // Only real locales render; anything else (e.g. /robots.txt before a file existed) is a 404, not the landing page.
   if (!locales.includes(locale as Locale)) notFound();
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (

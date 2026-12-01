@@ -6,6 +6,8 @@ test('safeNext', () => {
   expect(safeNext('/')).toBe('/');
   expect(safeNext('/tl')).toBe('/tl');
   expect(safeNext('/settings')).toBe('/settings');
+  expect(safeNext('/home')).toBe('/home');
+  expect(safeNext('/tl/home')).toBe('/tl/home');
   expect(safeNext('/tl/login?x=1')).toBe('/tl/login?x=1');
   expect(safeNext(null)).toBe('/');
   expect(safeNext('https://evil.example')).toBe('/');

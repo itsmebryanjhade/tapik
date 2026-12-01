@@ -17,7 +17,7 @@ export async function toggleBusy(on: boolean): Promise<{ ok: boolean }> {
   const { error } = await supabase.from('profiles')
     .update({ busy: on, busy_changed_at: new Date().toISOString() }).eq('id', user.id);
   // Refresh home in the same response, so the button only unlocks once the page shows the new state.
-  if (!error) revalidatePath('/[locale]', 'page');
+  if (!error) revalidatePath('/[locale]/home', 'page');
   return { ok: !error };
 }
 

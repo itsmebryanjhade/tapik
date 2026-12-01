@@ -37,7 +37,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
         <Logo />
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Link href={localePath(locale)} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+          <Link href={localePath(locale, '/home')} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
           <span aria-hidden="true">&larr;</span>
           <span>{t('back')}</span>
         </Link>

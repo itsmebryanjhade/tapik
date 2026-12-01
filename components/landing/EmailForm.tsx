@@ -29,7 +29,7 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
   function sendLink(address: string) {
     return createBrowserSupabase().auth.signInWithOtp({
       email: address,
-      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${localePath(locale)}` },
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${localePath(locale, '/home')}` },
     });
   }
 
@@ -44,7 +44,7 @@ export function EmailForm({ cta = 'start', onTeal = false, compact = false, init
     setCodeState('verifying');
     const { error } = await createBrowserSupabase().auth.verifyOtp({ email, token: code, type: 'email' });
     if (!error) {
-      router.replace(localePath(locale));
+      router.replace(localePath(locale, '/home'));
       router.refresh();
       return;
     }
