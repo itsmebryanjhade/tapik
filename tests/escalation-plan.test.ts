@@ -1,3 +1,4 @@
+process.env.TZ = 'UTC';
 import { expect, test } from 'vitest';
 import { deadlineOn } from '@/lib/time/deadline';
 import { planEscalation } from '@/lib/escalation/plan';
@@ -144,6 +145,15 @@ test('day-3 follow-up only after day-3 deadline', () => {
   expect(planEscalation(s, at('09:59', '2026-12-03'))).toEqual([]);
   expect(planEscalation(s, at('10:00', '2026-12-03'))).toEqual([
     send('followup', 3, 'user'), send('followup', 3, 'c1'), send('followup', 3, 'c2'),
+  ]);
+});
+
+test('deadline edited to a later time today while a silence is open → no follow-up', () => {
+  const s = base({ deadline: '10:15', deadlineChangedAt: plus(D, 10), openSilence: open(), alerts: ladderDone });
+  expect(planEscalation(s, plus(D, 20))).toEqual([]);
+  expect(planEscalation(s, at('10:14', '2026-12-02'))).toEqual([]);
+  expect(planEscalation(s, at('10:15', '2026-12-02'))).toEqual([
+    send('followup', 2, 'user'), send('followup', 2, 'c1'), send('followup', 2, 'c2'),
   ]);
 });
 

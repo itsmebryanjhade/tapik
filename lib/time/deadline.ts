@@ -3,11 +3,11 @@ import { TZDate } from '@date-fns/tz';
 const DAY = 24 * 60 * 60 * 1000;
 
 /** 'YYYY-MM-DD' of `d` on the wall clock in `tz`. */
-function localDate(d: Date, tz: string): string {
+export function localDate(d: Date, tz: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
 
-function shiftDate(localDay: string, days: number): string {
+export function shiftDate(localDay: string, days: number): string {
   return new Date(Date.parse(`${localDay}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10);
 }
 

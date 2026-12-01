@@ -1,4 +1,4 @@
-import { mostRecentDeadline, nextDeadline } from '@/lib/time/deadline';
+import { deadlineOn, localDate, mostRecentDeadline, shiftDate } from '@/lib/time/deadline';
 import type { Action, AlertKind, Recipient, UserState } from './types';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -47,8 +47,10 @@ export function planEscalation(s: UserState, now: Date): Action[] {
   }
 
   // Follow-up day N is due at the (N-1)th deadline after the missed one.
+  // Count calendar days, so a deadline edited mid-silence can't make "Day 2" fire the same day.
+  const missedDay = localDate(s.openSilence.missedDeadlineAt, s.timezone);
   let day = 1;
-  for (let d = nextDeadline(s.openSilence.missedDeadlineAt, s.deadline, s.timezone); d <= now; d = nextDeadline(d, s.deadline, s.timezone)) day++;
+  while (deadlineOn(shiftDate(missedDay, day), s.deadline, s.timezone) <= now) day++;
   if (day >= 2) {
     for (const r of ['user', 'c1', 'c2'] as Recipient[]) {
       if (eligible(s, r) && !find('followup', day, r)) actions.push({ type: 'send', kind: 'followup', day, recipient: r });
