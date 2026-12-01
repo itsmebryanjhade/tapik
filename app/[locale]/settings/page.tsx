@@ -27,7 +27,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ local
   const time = formatTime(deadlineOn(localDate(new Date(), profile.timezone), deadline, profile.timezone), profile.timezone);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-[440px] flex-col px-4 pt-12 pb-16">
+    <main className="mx-auto flex min-h-screen max-w-[640px] flex-col px-4 pt-12 pb-16">
       <div className="flex items-center justify-between">
         <Logo />
         <Link href={`/${locale}`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-teal">

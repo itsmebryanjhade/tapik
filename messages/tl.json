@@ -327,7 +327,24 @@
       "dailyValve": "Hindi na makakapag-send ang Tapik ng heads-up emails today. Naka-save na ang changes mo. I-save ulit bukas para ma-send ang heads-up.",
       "sendFailed": "Naka-save, pero hindi na-send ang heads-up email kay {name}. Hindi siya ia-alert hangga’t hindi ito nase-send. I-save ulit para subukan.",
       "generic": "May nangyaring mali. Subukan ulit."
-    }
+    },
+    "eyebrow": "Mga isang minuto lang",
+    "sections": {
+      "you": "Tungkol sa iyo",
+      "ladder": "Sino ang ia-alert",
+      "prefs": "Language ng email"
+    },
+    "ladder": {
+      "title": "Kapag tahimik ka",
+      "you": "Ikaw muna ang ire-remind",
+      "youWhen": "Pag lumampas ang oras mo",
+      "c1": "Ia-alert si Contact 1",
+      "c1When": "Pagkalipas ng 30 min",
+      "c2": "Ia-alert si Contact 2",
+      "c2When": "30 min pagkatapos"
+    },
+    "c1when": "Unang ia-alert, 30 min pagkatapos ng reminder mo",
+    "c2when": "Ia-alert 30 min pagkatapos ni Contact 1"
   },
   "checkin": {
     "button": "Check In",

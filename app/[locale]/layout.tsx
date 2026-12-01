@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { Onest, JetBrains_Mono } from 'next/font/google';
 import { RegisterSW } from '@/components/tapik/RegisterSW';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import '../globals.css';
 
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'], weight: ['400', '500'] });
@@ -55,6 +56,7 @@ export default async function LocaleLayout({
       <body className="min-h-screen bg-paper text-ink antialiased">
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
         <RegisterSW />
+        <SmoothScroll />
       </body>
     </html>
   );

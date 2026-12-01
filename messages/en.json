@@ -327,7 +327,24 @@
       "dailyValve": "Tapik can't send more heads-up emails today. Your changes are saved. Save again tomorrow to send the heads-up.",
       "sendFailed": "Saved, but the heads-up email to {name} didn't go through. They won't be alerted until it does. Save again to retry.",
       "generic": "Something went wrong. Please try again."
-    }
+    },
+    "eyebrow": "Takes about a minute",
+    "sections": {
+      "you": "About you",
+      "ladder": "Who we alert",
+      "prefs": "Email language"
+    },
+    "ladder": {
+      "title": "If you go quiet",
+      "you": "You get a reminder",
+      "youWhen": "When your time passes",
+      "c1": "Contact 1 is alerted",
+      "c1When": "30 min later",
+      "c2": "Contact 2 is alerted",
+      "c2When": "30 min after that"
+    },
+    "c1when": "Alerted first, 30 min after your reminder",
+    "c2when": "Alerted 30 min after Contact 1"
   },
   "checkin": {
     "button": "Check In",
