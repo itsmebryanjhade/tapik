@@ -144,16 +144,14 @@ export class SupabaseResolveStore implements ResolveStore {
   }
 
   async loadRecipients(userId: string) {
-    const [profile, contacts, user] = await Promise.all([
+    const [profile, contacts] = await Promise.all([
       this.db.from('profiles').select('name, locale, timezone').eq('id', userId).single(),
-      this.db.from('contacts').select('*').eq('user_id', userId).eq('opted_out', false),
-      this.db.auth.admin.getUserById(userId),
+      this.db.from('contacts').select('*').eq('user_id', userId).eq('opted_out', false).not('introduced_at', 'is', null),
     ]);
     const p = ok<Pick<ProfileRow, 'name' | 'locale' | 'timezone'>>(profile);
     const rows = ok<ContactRow[]>(contacts);
-    if (user.error) throw new Error(user.error.message);
     const c = (tier: 1 | 2) => { const x = rows.find((m) => m.tier === tier); return x && toContact(x); };
-    return { userName: p.name, locale: p.locale, timezone: p.timezone, recipients: { user: user.data.user.email ?? '', c1: c(1), c2: c(2) } };
+    return { userName: p.name, locale: p.locale, timezone: p.timezone, recipients: { user: '' /* safe emails never go to the user */, c1: c(1), c2: c(2) } };
   }
 
   async logEmail(userId: string, kind: 'safe') {

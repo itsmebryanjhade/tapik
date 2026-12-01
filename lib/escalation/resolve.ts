@@ -9,7 +9,7 @@ export interface ResolveStore {
   sentContactRecipients(silenceId: string): Promise<Array<'c1' | 'c2'>>;
   /** Atomic: true only for the caller that set resolved_at. */
   resolve(silenceId: string, at: Date): Promise<boolean>;
-  /** Contacts that have opted out are omitted. */
+  /** Contacts that opted out or were never introduced are omitted; recipients.user is unused here. */
   loadRecipients(userId: string): Promise<{ userName: string; locale: 'en' | 'tl'; timezone: string; recipients: Recipients }>;
   logEmail(userId: string, kind: 'safe'): Promise<void>;
 }
