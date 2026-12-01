@@ -96,3 +96,7 @@ create policy checkins_delete on checkins for delete to authenticated using (use
 create policy silences_select on silences for select to authenticated using (user_id = (select auth.uid()));
 create policy alerts_select on alerts for select to authenticated using (user_id = (select auth.uid()));
 create policy email_log_select on email_log for select to authenticated using (user_id = (select auth.uid()));
+
+-- opted_out / opt_out_token / introduced_at are written only by the service role.
+revoke insert, update on public.contacts from anon, authenticated;
+grant insert (user_id, tier, name, email), update (tier, name, email) on public.contacts to authenticated;
