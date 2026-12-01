@@ -33,7 +33,13 @@
       "checkedTitle": "Checked in · 8:46 AM",
       "checkedBody": "Nobody will be alerted today.",
       "streak": "12-day streak"
-    }
+    },
+    "codeLabel": "Or enter the 6-digit code from the email",
+    "codeSubmit": "Sign in",
+    "codeVerifying": "Signing in…",
+    "codeWrong": "That code didn't work. Check the latest email or send a new one.",
+    "codeResend": "Send a new code",
+    "codeResent": "New code sent. Use the code in the newest email."
   },
   "home": {
     "signedInAs": "You're signed in as {email}",

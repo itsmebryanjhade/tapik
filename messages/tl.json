@@ -33,7 +33,13 @@
       "checkedTitle": "Naka-check in · 8:46 AM",
       "checkedBody": "Walang ia-alert today.",
       "streak": "12-day streak"
-    }
+    },
+    "codeLabel": "O ilagay ang 6-digit code mula sa email",
+    "codeSubmit": "Mag-sign in",
+    "codeVerifying": "Nagsa-sign in…",
+    "codeWrong": "Hindi gumana ang code na iyon. Tingnan ang pinakabagong email o mag-send ng bago.",
+    "codeResend": "Mag-send ng bagong code",
+    "codeResent": "Na-send na ang bagong code. Gamitin ang code sa pinakabagong email."
   },
   "home": {
     "signedInAs": "Naka-sign in ka bilang {email}",
