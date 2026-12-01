@@ -238,20 +238,45 @@
     "project": "Proyekto"
   },
   "setup": {
-    "title": "First Time Setup",
-    "subtitle": "Please fill in your basic information",
+    "title": "I-set up ang Tapik",
+    "body": "Pumili ng oras ng daily check-in mo at dalawang tao na ia-alert kapag tahimik ka. Bawat isa ay makakatanggap ng maikling heads-up email pag nag-save ka.",
     "name": {
-      "label": "Your Name",
-      "placeholder": "Enter your name"
+      "label": "Pangalan mo",
+      "help": "Ito ang pangalang makikita ng contacts mo sa email."
     },
-    "emergencyEmail": {
-      "label": "Emergency Contact Email",
-      "placeholder": "example@email.com",
-      "help": "If you don't check in for 2 consecutive days, we'll send an alert to this email"
+    "deadline": {
+      "label": "Mag-check in bago mag",
+      "help": "Isang tap lang araw-araw bago ang oras na ito."
     },
-    "submit": "Get Started",
-    "processing": "Setting up...",
-    "error": "Setup failed, please try again"
+    "c1": {
+      "title": "Contact 1 · Malapit",
+      "help": "Taong malapit sa iyo na pwedeng sumilip, gaya ng kapitbahay o landlady."
+    },
+    "c2": {
+      "title": "Contact 2 · Pamilya",
+      "help": "Pamilya o close friend, kahit malayo sila."
+    },
+    "contactName": "Pangalan",
+    "contactEmail": "Email",
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "tl": "Taglish"
+    },
+    "save": "I-save at i-send ang heads-ups",
+    "saving": "Sine-save…",
+    "emergency": "Hindi po ito emergency service. Kung may emergency, tumawag po sa 911.",
+    "errors": {
+      "missing": "Pakisagutan ang lahat ng field.",
+      "time": "Pumili ng oras ng check-in.",
+      "email": "May contact email na mukhang hindi email address.",
+      "sameEmail": "Dalawang magkaibang tao ang ilagay sa contacts mo.",
+      "blocked": "Humiling ang taong ito na hindi na makatanggap ng Tapik emails mula sa iyo.",
+      "accountLimit": "Limang beses mo nang pinalitan ang contacts today. Subukan ulit bukas.",
+      "dailyValve": "Hindi na makakapag-send ang Tapik ng heads-up emails today. Naka-save na ang changes mo. I-save ulit bukas para ma-send ang heads-up.",
+      "sendFailed": "Naka-save, pero hindi na-send ang heads-up email kay {name}. Hindi siya ia-alert hangga’t hindi ito nase-send. I-save ulit para subukan.",
+      "generic": "May nangyaring mali. Subukan ulit."
+    }
   },
   "checkin": {
     "button": "Check In",
@@ -268,28 +293,18 @@
   },
   "settings": {
     "title": "Settings",
-    "name": {
-      "label": "Name",
-      "placeholder": "Enter your name"
-    },
-    "emergencyEmail": {
-      "label": "Emergency Contact Email",
-      "placeholder": "example@email.com"
-    },
-    "history": {
-      "title": "Check-in History",
-      "empty": "No check-in records yet",
-      "last30days": "Last 30 days"
-    },
-    "privacy": "Privacy Policy",
-    "save": "Save",
-    "saving": "Saving...",
-    "saved": "Saved successfully",
-    "error": "Save failed",
-    "deleteAccount": "Delete Account",
-    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
-    "cancel": "Cancel",
-    "delete": "Delete"
+    "back": "Home",
+    "deadlineNow": "Nagche-check in ka bago mag {time} araw-araw.",
+    "save": "I-save ang changes",
+    "saved": "Naka-save na.",
+    "signOut": "Mag-sign out",
+    "status": {
+      "introduced": "Na-send na ang heads-up",
+      "waiting": "Hinihintay ang heads-up",
+      "waitingHelp": "Hindi siya ia-alert hangga’t hindi nase-send ang heads-up email niya. I-save ulit para subukan.",
+      "optedOut": "Nag-opt out",
+      "optedOutHelp": "Humiling ang taong ito na hindi na makatanggap ng Tapik emails mula sa iyo. Magdagdag ng iba."
+    }
   },
   "nav": {
     "home": "Home",
@@ -306,5 +321,13 @@
     "retry": "Retry",
     "back": "Back",
     "close": "Close"
+  },
+  "optout": {
+    "title": "Itigil na po ba ang Tapik emails mula kay {userName}?",
+    "body": "Hindi na po kayo makakatanggap ng alerts kapag hindi nag-check in si {userName}.",
+    "confirm": "Alisin po ako",
+    "done": "Hindi na po kayo makakatanggap ng Tapik emails mula kay {userName}.",
+    "invalid": "Hindi na po valid ang link na ito.",
+    "emergency": "Hindi po ito emergency service. Kung may emergency, tumawag po sa 911."
   }
 }

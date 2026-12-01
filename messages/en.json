@@ -238,20 +238,45 @@
     "project": "Project"
   },
   "setup": {
-    "title": "First Time Setup",
-    "subtitle": "Please fill in your basic information",
+    "title": "Set up Tapik",
+    "body": "Pick your daily check-in time and two people to alert if you go quiet. Each one gets a short heads-up email when you save.",
     "name": {
-      "label": "Your Name",
-      "placeholder": "Enter your name"
+      "label": "Your name",
+      "help": "Your contacts see this name in emails."
     },
-    "emergencyEmail": {
-      "label": "Emergency Contact Email",
-      "placeholder": "example@email.com",
-      "help": "If you don't check in for 2 consecutive days, we'll send an alert to this email"
+    "deadline": {
+      "label": "Check in by",
+      "help": "Tap once a day before this time."
     },
-    "submit": "Get Started",
-    "processing": "Setting up...",
-    "error": "Setup failed, please try again"
+    "c1": {
+      "title": "Contact 1 · Nearby",
+      "help": "Someone close by who can look in on you, like a neighbor or your landlady."
+    },
+    "c2": {
+      "title": "Contact 2 · Family",
+      "help": "Family or a close friend, even if they live far away."
+    },
+    "contactName": "Name",
+    "contactEmail": "Email",
+    "language": {
+      "label": "Language",
+      "en": "English",
+      "tl": "Taglish"
+    },
+    "save": "Save and send heads-ups",
+    "saving": "Saving…",
+    "emergency": "Not an emergency service. In an emergency, call 911.",
+    "errors": {
+      "missing": "Please fill in every field.",
+      "time": "Pick a check-in time.",
+      "email": "One of the contact emails doesn't look like an email address.",
+      "sameEmail": "Use two different people for your contacts.",
+      "blocked": "This person asked not to get Tapik emails from you.",
+      "accountLimit": "You've changed contacts 5 times today. Try again tomorrow.",
+      "dailyValve": "Tapik can't send more heads-up emails today. Your changes are saved. Save again tomorrow to send the heads-up.",
+      "sendFailed": "Saved, but the heads-up email to {name} didn't go through. They won't be alerted until it does. Save again to retry.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "checkin": {
     "button": "Check In",
@@ -268,28 +293,18 @@
   },
   "settings": {
     "title": "Settings",
-    "name": {
-      "label": "Name",
-      "placeholder": "Enter your name"
-    },
-    "emergencyEmail": {
-      "label": "Emergency Contact Email",
-      "placeholder": "example@email.com"
-    },
-    "history": {
-      "title": "Check-in History",
-      "empty": "No check-in records yet",
-      "last30days": "Last 30 days"
-    },
-    "privacy": "Privacy Policy",
-    "save": "Save",
-    "saving": "Saving...",
-    "saved": "Saved successfully",
-    "error": "Save failed",
-    "deleteAccount": "Delete Account",
-    "deleteConfirm": "Are you sure you want to delete your account? This action cannot be undone.",
-    "cancel": "Cancel",
-    "delete": "Delete"
+    "back": "Home",
+    "deadlineNow": "You check in by {time} each day.",
+    "save": "Save changes",
+    "saved": "Saved.",
+    "signOut": "Sign out",
+    "status": {
+      "introduced": "Heads-up sent",
+      "waiting": "Waiting for heads-up",
+      "waitingHelp": "They won't be alerted until their heads-up email goes out. Save again to retry.",
+      "optedOut": "Opted out",
+      "optedOutHelp": "This person asked not to get Tapik emails from you. Add someone else."
+    }
   },
   "nav": {
     "home": "Home",
@@ -306,5 +321,13 @@
     "retry": "Retry",
     "back": "Back",
     "close": "Close"
+  },
+  "optout": {
+    "title": "Stop Tapik emails from {userName}?",
+    "body": "You won't get alerts if {userName} misses a check-in.",
+    "confirm": "Remove me",
+    "done": "You won't get Tapik emails from {userName} again.",
+    "invalid": "This link isn't valid anymore.",
+    "emergency": "Not an emergency service. In an emergency, call 911."
   }
 }
