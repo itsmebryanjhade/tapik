@@ -329,5 +329,11 @@
     "done": "Hindi na po kayo makakatanggap ng Tapik emails mula kay {userName}.",
     "invalid": "Hindi na po valid ang link na ito.",
     "emergency": "Hindi po ito emergency service. Kung may emergency, tumawag po sa 911."
+  },
+  "testLadder": {
+    "accountLimit": "Naka-3 test ka na ngayong araw. Subukan ulit bukas.",
+    "dailyValve": "Hindi na makakapag-send ng test emails ang Tapik ngayon. Subukan ulit bukas.",
+    "sendFailed": "Hindi nag-go through ang test emails. Subukan ulit.",
+    "generic": "May nangyaring mali. Subukan ulit."
   }
 }

@@ -329,5 +329,11 @@
     "done": "You won't get Tapik emails from {userName} again.",
     "invalid": "This link isn't valid anymore.",
     "emergency": "Not an emergency service. In an emergency, call 911."
+  },
+  "testLadder": {
+    "accountLimit": "You've run the test 3 times today. Try again tomorrow.",
+    "dailyValve": "Tapik can't send more test emails today. Try again tomorrow.",
+    "sendFailed": "The test emails didn't go through. Please try again.",
+    "generic": "Something went wrong. Please try again."
   }
 }

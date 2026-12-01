@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { AlertRow, CheckinRow, ContactRow, ProfileRow, SilenceRow } from '@/lib/db/types';
+import type { ResolveStore } from './resolve';
 import type { AlertKey, ContactRecipient, EscalationStore, LoadedState } from './run';
 
 const ok = <T>({ data, error }: { data: T | null; error: { message: string } | null }): T => {
@@ -118,6 +119,44 @@ export class SupabaseEscalationStore implements EscalationStore {
   }
 
   async logEmail(userId: string, kind: 'alert' | 'safe' | 'headsup' | 'test') {
+    ok(await this.db.from('email_log').insert({ user_id: userId, kind }));
+  }
+}
+
+export class SupabaseResolveStore implements ResolveStore {
+  constructor(private db: SupabaseClient = createAdminClient()) {}
+
+  async openSilence(userId: string) {
+    return ok<{ id: string } | null>(await this.db.from('silences').select('id')
+      .eq('user_id', userId).is('resolved_at', null).maybeSingle());
+  }
+
+  async sentContactRecipients(silenceId: string) {
+    const rows = ok<{ recipient: 'c1' | 'c2' }[]>(await this.db.from('alerts').select('recipient')
+      .eq('silence_id', silenceId).in('recipient', ['c1', 'c2']).not('sent_at', 'is', null));
+    return [...new Set(rows.map((r) => r.recipient))];
+  }
+
+  async resolve(silenceId: string, at: Date) {
+    const rows = ok<{ id: string }[]>(await this.db.from('silences').update({ resolved_at: at.toISOString() })
+      .eq('id', silenceId).is('resolved_at', null).select('id'));
+    return rows.length > 0;
+  }
+
+  async loadRecipients(userId: string) {
+    const [profile, contacts, user] = await Promise.all([
+      this.db.from('profiles').select('name, locale, timezone').eq('id', userId).single(),
+      this.db.from('contacts').select('*').eq('user_id', userId).eq('opted_out', false),
+      this.db.auth.admin.getUserById(userId),
+    ]);
+    const p = ok<Pick<ProfileRow, 'name' | 'locale' | 'timezone'>>(profile);
+    const rows = ok<ContactRow[]>(contacts);
+    if (user.error) throw new Error(user.error.message);
+    const c = (tier: 1 | 2) => { const x = rows.find((m) => m.tier === tier); return x && toContact(x); };
+    return { userName: p.name, locale: p.locale, timezone: p.timezone, recipients: { user: user.data.user.email ?? '', c1: c(1), c2: c(2) } };
+  }
+
+  async logEmail(userId: string, kind: 'safe') {
     ok(await this.db.from('email_log').insert({ user_id: userId, kind }));
   }
 }
