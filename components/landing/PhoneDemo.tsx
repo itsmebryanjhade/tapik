@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Icon } from './Icon';
 import { CHECKIN_EVENT } from './HeroRipples';
 
 // The Tapik home screen as a working demo: the countdown ticks, "Okay ako" checks in, then it resets.
-// Matches docs/design-system/components (CheckInButton, StatusBanner, LadderStep).
+// Mirrors the real home screen (app/[locale]/page.tsx) at phone width; keep the two in step.
 const START = 1 * 3600 + 13 * 60 + 42; // seconds to the 10:00 AM deadline at the demo's 8:46 AM
 const RESET_AFTER = 6000;
 
@@ -39,7 +40,6 @@ export function PhoneDemo() {
   }
 
   const streak = done ? 13 : 12;
-  const week = t('week').split(' ');
 
   return (
     <figure aria-label={t('label')} className="relative mx-auto w-[312px] max-w-full select-none">
@@ -56,84 +56,84 @@ export function PhoneDemo() {
             </span>
           </div>
 
-          {/* Greeting */}
-          <div className="mt-7 flex items-start justify-between">
-            <div>
-              <p className="text-[13px] text-ink-muted">{t('day')}</p>
-              <p className="text-[26px] leading-[30px] tracking-[-0.8px]">{t('greeting')}</p>
-            </div>
-            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full border border-line bg-surface-raised text-teal">
-              <Icon name="user" className="size-[18px]" />
+          {/* Header pill, as on home */}
+          <div aria-hidden="true" className="mt-3 flex h-10 items-center justify-between rounded-full border border-line bg-paper pr-1.5 pl-3">
+            <span className="flex items-center gap-1.5 text-[15px] font-medium tracking-[-0.3px]">
+              <Image src="/brand/tapik-icon-glossy.png" alt="" width={20} height={20} className="size-5 rounded-[6px]" />
+              tapik
+            </span>
+            <span className="flex items-center gap-1 rounded-full px-2 text-[11px] font-medium text-teal">
+              <Icon name="user" className="size-3.5" />
+              {t('settings')}
             </span>
           </div>
 
+          {/* Date pill + greeting */}
+          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-raised py-1 pr-2.5 pl-2 text-[10px] font-medium text-ink-muted">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-tap" />
+            {t('day')}
+          </p>
+          <p className="mt-3 text-[24px] leading-[30px] tracking-[-0.8px] whitespace-nowrap">
+            {t('greeting')} <span className="text-ink-muted">{t('greetingName')}</span>
+          </p>
+
           {/* Status banner */}
-          <div aria-live="polite" className="mt-4 flex min-h-[60px] items-start gap-2.5 rounded-md bg-teal-tint px-3.5 py-3 text-[13px] leading-[18px] text-teal">
-            <Icon name={done ? 'check' : 'clock'} className="mt-px size-[18px]" />
+          <div aria-live="polite" className="mt-4 flex items-start gap-2 rounded-[14px] bg-teal-tint px-3 py-2.5 text-[12px] leading-[17px] text-teal">
+            <Icon name={done ? 'check' : 'clock'} className="mt-px size-4 flex-none" />
             <span>
               <strong className="font-medium">{done ? t('bannerDoneStrong') : t('bannerWaitStrong')}</strong> {done ? t('bannerDone') : t('bannerWait')}
             </span>
           </div>
 
-          {/* Check-in button */}
-          <div className="relative mt-7 flex justify-center">
-            {!done && <span aria-hidden="true" className="due-pulse absolute top-1/2 left-1/2 size-[164px] rounded-full bg-teal-tint" />}
-            {ripple > 0 && <span key={ripple} aria-hidden="true" className="tap-ripple absolute top-1/2 left-1/2 size-[164px] rounded-full border-2 border-tap" />}
-            <button
-              type="button"
-              onClick={checkIn}
-              aria-pressed={done}
-              className={`relative flex size-[164px] flex-col items-center justify-center gap-1 rounded-full transition-[transform,background-color] duration-[180ms] ease-[cubic-bezier(.3,1.4,.6,1)] active:scale-[.96] motion-reduce:transition-none ${
-                done ? 'cursor-default border border-line bg-surface-raised text-teal' : 'bg-teal text-on-teal shadow-raised ring-[10px] ring-teal-tint hover:scale-[1.02]'
-              }`}
-            >
-              <b className="text-[26px] leading-8 font-medium tracking-[-0.6px]">{done ? t('buttonDone') : t('button')}</b>
-              <span className="text-[12px] opacity-85">{done ? t('time') : t('buttonSub')}</span>
-            </button>
+          {/* Check-in card */}
+          <div className="mt-3 overflow-hidden rounded-[20px] border border-line bg-surface-raised">
+            <div className="relative flex justify-center px-4 pt-7 pb-6">
+              {!done && <span aria-hidden="true" className="due-pulse absolute top-1/2 left-1/2 size-[132px] rounded-full bg-teal-tint" />}
+              {ripple > 0 && <span key={ripple} aria-hidden="true" className="tap-ripple absolute top-1/2 left-1/2 size-[132px] rounded-full border-2 border-tap" />}
+              <button
+                type="button"
+                onClick={checkIn}
+                disabled={done}
+                aria-pressed={done}
+                className={`relative flex size-[132px] flex-col items-center justify-center gap-0.5 rounded-full transition-[transform,background-color] duration-[180ms] ease-[cubic-bezier(.3,1.4,.6,1)] enabled:active:scale-[.96] motion-reduce:transition-none ${
+                  done ? 'border border-line bg-surface-raised text-teal' : 'bg-teal text-on-teal shadow-raised ring-8 ring-teal-tint hover:scale-[1.02]'
+                }`}
+              >
+                <b className="text-[22px] leading-7 font-medium tracking-[-0.5px]">{done ? t('buttonDone') : t('button')}</b>
+                <span className="text-[11px] opacity-85">{done ? t('time') : t('buttonSub')}</span>
+              </button>
+            </div>
+            <div className="grid grid-cols-2 divide-x divide-line border-t border-line text-[10px] text-ink-muted">
+              <p className="flex flex-col gap-0.5 px-3 py-2.5">
+                {done ? t('next') : t('due')}
+                <span className="font-mono text-[12px] font-medium text-ink tabular-nums" suppressHydrationWarning>{done ? fmt(START + 23 * 3600) : fmt(left)}</span>
+              </p>
+              <p className="flex flex-col gap-0.5 px-3 py-2.5">
+                {t('streakLabel')}
+                <span className="flex items-center gap-1.5 text-[12px] font-medium text-ink">
+                  <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
+                  {t('streak', { count: streak })}
+                </span>
+              </p>
+            </div>
           </div>
 
-          {/* Countdown + streak */}
-          <p className="mt-6 text-center text-[12px] text-ink-muted">
-            {done ? (
-              t('doneNext')
-            ) : (
-              <>
-                {t('due')} <span className="font-mono text-[14px] font-medium text-ink tabular-nums" suppressHydrationWarning>{fmt(left)}</span>
-              </>
-            )}
-          </p>
-          <div className="mt-4 flex items-center justify-between gap-2 rounded-md bg-surface px-3 py-2.5">
-            <span className="flex items-center gap-1.5 text-[12px] whitespace-nowrap text-ink-muted">
-              <span className="size-2 rounded-full bg-tap" />
-              {t('streak', { count: streak })}
-            </span>
-            <span aria-hidden="true" className="flex gap-[3px]">
-              {week.map((d, i) => {
-                const today = i === week.length - 1;
-                const filled = !today || done;
-                return (
-                  <span key={i} className={`flex size-4 items-center justify-center rounded-full text-[8px] font-medium transition-colors ${filled ? 'bg-teal text-on-teal' : 'border border-dashed border-teal text-teal'}`}>
-                    {d}
-                  </span>
-                );
-              })}
-            </span>
-          </div>
-
-          {/* Ladder preview */}
-          <div className="mt-3 rounded-md border border-line bg-surface-raised px-3.5 py-3">
-            <p className="text-[12px] font-medium text-ink-muted">{t('ladderTitle')}</p>
-            <ul className="mt-2 flex flex-col gap-2">
-              {(['rosa', 'mama'] as const).map((c) => (
-                <li key={c} className="flex items-center gap-2.5 text-[13px]">
-                  <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-full bg-teal-tint text-[11px] font-medium text-teal">{t(`${c}Initial`)}</span>
-                  <span className="flex-1">
+          {/* Ladder card */}
+          <div className="mt-3 rounded-[20px] border border-line bg-surface-raised p-3.5">
+            <p className="flex items-center gap-2 text-[13px] font-medium">
+              <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-full bg-paper text-teal ring-1 ring-line"><Icon name="bell" className="size-3" /></span>
+              {t('ladderTitle')}
+            </p>
+            <ol className="mt-3 flex flex-col gap-2">
+              {(['you', 'rosa', 'mama'] as const).map((c, i) => (
+                <li key={c} className="flex items-center gap-2.5 text-[12px]">
+                  <span aria-hidden="true" className="flex size-6 flex-none items-center justify-center rounded-full border border-line bg-surface-raised font-mono text-[9px] font-medium text-ink-muted">0{i + 1}</span>
+                  <span>
                     {t(c)} <span className="text-ink-muted">· {t(`${c}Role`)}</span>
                   </span>
-                  <span className={`font-mono text-[11px] font-medium ${done ? 'text-ink-muted line-through' : 'text-ink'}`}>{t(`${c}Time`)}</span>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </div>
       </div>

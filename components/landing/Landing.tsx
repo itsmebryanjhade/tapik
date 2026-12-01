@@ -5,6 +5,7 @@ import { HeroRipples } from './HeroRipples';
 import { Icon } from './Icon';
 import { LadderReveal } from './LadderReveal';
 import { Logo } from './Logo';
+import { InstallSection } from './InstallSection';
 import { PhoneDemo } from './PhoneDemo';
 import { ScrollReveal } from './ScrollReveal';
 import { ThemeToggle } from './ThemeToggle';
@@ -56,7 +57,7 @@ export function Landing({ locale }: { locale: string }) {
               <Logo className="h-[30px] w-auto" />
             </Link>
             <ul className="hidden items-center md:flex">
-              {(['how', 'privacy', 'faq'] as const).map((k) => (
+              {(['how', 'privacy', 'install', 'faq'] as const).map((k) => (
                 <li key={k}>
                   <a href={`#${k}`} className="nav-link inline-flex min-h-11 items-center rounded-full px-4 text-[15px] text-ink-muted transition-colors duration-150 hover:text-ink">
                     <span>{t(`site.${k}`)}</span>
@@ -120,7 +121,8 @@ export function Landing({ locale }: { locale: string }) {
                 </span>
               </div>
 
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 text-left">
+              {/* Clipped to the hero's height so the phone ends in the bottom fade, whatever its screen holds. */}
+              <div className="absolute top-0 left-1/2 h-full -translate-x-1/2 overflow-hidden px-10 text-left">
                 <div className="hero-rise">
                   <PhoneDemo />
                 </div>
@@ -394,6 +396,13 @@ export function Landing({ locale }: { locale: string }) {
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-section" />
         </section>
 
+        {/* Install: the app on your home screen, with steps for every device. */}
+        <section id="install" className="relative">
+          <div className={`${wrap} ${section}`}>
+            <InstallSection title={t.rich('install.title', { muted: (c) => <span className="block text-ink-muted">{c}</span> })} />
+          </div>
+        </section>
+
         {/* FAQ */}
         <section id="faq" className="bg-section">
           <div className={`${wrap} ${section} grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16`}>
@@ -447,7 +456,7 @@ export function Landing({ locale }: { locale: string }) {
           <nav aria-labelledby="footer-product">
             <h2 id="footer-product" className="text-[13px] font-medium tracking-[0.2px] text-ink">{t('footer.product')}</h2>
             <ul className="mt-3 flex flex-col">
-              {(['how', 'privacy', 'faq'] as const).map((k) => (
+              {(['how', 'privacy', 'install', 'faq'] as const).map((k) => (
                 <li key={k}>
                   <a href={`#${k}`} className="nav-link -mx-1 inline-flex min-h-11 items-center px-1 text-[15px] text-ink-muted transition-colors hover:text-ink">
                     <span>{t(`site.${k}`)}</span>

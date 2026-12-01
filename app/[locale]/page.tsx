@@ -40,6 +40,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const today = localDate(now, tz);
   const checkins = (checkinRows ?? []).map((r) => new Date(r.at));
   const latest = checkins[0];
+  // History shows one row per day: that day's first check-in (older data may hold repeat taps).
+  const perDay = [...new Map(checkins.map((c) => [localDate(c, tz), c])).values()];
   // Done: the upcoming deadline is covered, or a check-in made today covered the one that just passed (see isDone).
   const doneToday = !!latest && isDone(now, deadline, tz, checkins);
 
@@ -123,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="flex flex-col gap-6">
           <Ladder contacts={contacts ?? []} silence={shown} alerts={alerts} deadlineTime={formatTime(upcoming, tz)} tz={tz} />
           <BusyToggle busy={profile.busy} />
-          <History checkins={checkins.slice(0, 7)} tz={tz} />
+          <History checkins={perDay.slice(0, 7)} tz={tz} />
           <p className="flex items-center gap-2 px-1 text-[13px] leading-5 text-ink-muted">
             <Icon name="phone" />
             {t('emergency')}

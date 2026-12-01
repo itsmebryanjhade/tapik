@@ -9,7 +9,8 @@
     "privacy": "Privacy",
     "faq": "FAQ",
     "signIn": "Mag-sign in",
-    "theme": "Palitan ang light o dark mode"
+    "theme": "Palitan ang light o dark mode",
+    "install": "I-install"
   },
   "auth": {
     "emailLabel": "Email address",
@@ -122,19 +123,22 @@
     "buttonDone": "Checked in",
     "due": "Due in",
     "doneNext": "Susunod: bukas bago mag-10:00 AM",
-    "streak": "{count}-day streak",
-    "week": "H B S L L M M",
+    "streak": "{count} araw",
     "ladderTitle": "Kapag tahimik ka",
     "rosa": "Aling Rosa",
-    "rosaInitial": "R",
     "rosaRole": "malapit",
-    "rosaTime": "10:30 AM",
     "mama": "Mama",
-    "mamaInitial": "M",
     "mamaRole": "pamilya",
-    "mamaTime": "11:00 AM",
-    "day": "Miyerkules",
-    "greeting": "Magandang umaga"
+    "day": "Miyerkules, Disyembre 3",
+    "greeting": "Magandang umaga,",
+    "greetingName": "Juan",
+    "streakLabel": "Streak",
+    "you": "Ikaw",
+    "youRole": "reminder",
+    "settings": "Settings",
+    "rosaInitial": "R",
+    "mamaInitial": "M",
+    "next": "Susunod na check-in in"
   },
   "why": {
     "title": "Kapag mag-isa ka, <muted>baka ilang araw bago may makapansin.</muted>",
@@ -374,7 +378,9 @@
       "waitingHelp": "Hindi siya ia-alert hangga’t hindi nase-send ang heads-up email niya. I-save ulit para subukan.",
       "optedOut": "Nag-opt out",
       "optedOutHelp": "Humiling ang taong ito na hindi na makatanggap ng Tapik emails mula sa iyo. Magdagdag ng iba."
-    }
+    },
+    "account": "Account mo",
+    "signedInAs": "Naka-sign in bilang"
   },
   "nav": {
     "home": "Home",
@@ -405,5 +411,69 @@
     "dailyValve": "Hindi na makakapag-send ng test emails ang Tapik ngayon. Subukan ulit bukas.",
     "sendFailed": "Hindi nag-go through ang test emails. Subukan ulit.",
     "generic": "May nangyaring mali. Subukan ulit."
+  },
+  "install": {
+    "eyebrow": "Parang app talaga",
+    "title": "Ilagay ang Tapik sa home screen mo. <muted>Hindi na kailangan ng app store.</muted>",
+    "body": "I-install ang Tapik sa ilang tap lang. Bubukas ito nang full screen na may sariling icon, kaya isang tap lang lagi ang daily check-in mo.",
+    "button": "I-install ang Tapik",
+    "howTo": "Paano i-install",
+    "installed": "Naka-install na ang Tapik sa device na ito.",
+    "free": "Libre · Walang app store · Kusang nag-a-update",
+    "devicesLabel": "Piliin ang device mo",
+    "devices": {
+      "ios": "iPhone at iPad",
+      "android": "Android",
+      "desktop": "Computer"
+    },
+    "steps": {
+      "ios": {
+        "1": {
+          "title": "Buksan ang Tapik sa Safari",
+          "body": "Pwede rin sa ibang browser sa iPhone, pero mas maayos sa Safari."
+        },
+        "2": {
+          "title": "I-tap ang Share button",
+          "body": "Yung square na may arrow, sa baba ng screen."
+        },
+        "3": {
+          "title": "I-tap ang “Add to Home Screen”",
+          "body": "Mag-scroll pababa kung wala, tapos i-tap ang Add."
+        }
+      },
+      "android": {
+        "1": {
+          "title": "Buksan ang Tapik sa Chrome",
+          "body": "Ganito rin sa Samsung Internet at Edge."
+        },
+        "2": {
+          "title": "I-tap ang menu",
+          "body": "Yung tatlong tuldok sa taas, sa kanan."
+        },
+        "3": {
+          "title": "I-tap ang “Add to Home screen”",
+          "body": "Pwedeng “Install app” ang nakalagay. Tapos i-tap ang Install."
+        }
+      },
+      "desktop": {
+        "1": {
+          "title": "Buksan ang Tapik sa Chrome o Edge",
+          "body": "Sa Mac, pwede rin ang Safari."
+        },
+        "2": {
+          "title": "I-click ang install icon",
+          "body": "Nasa dulo ng address bar sa kanan. O buksan ang menu at piliin ang “Install Tapik”."
+        },
+        "3": {
+          "title": "I-click ang Install",
+          "body": "Sa Safari sa Mac, piliin ang File, tapos Add to Dock."
+        }
+      }
+    },
+    "ui": {
+      "ios": "Add to Home Screen",
+      "android": "Add to Home screen",
+      "desktop": "Install"
+    }
   }
 }

@@ -9,7 +9,8 @@
     "privacy": "Privacy",
     "faq": "FAQ",
     "signIn": "Sign in",
-    "theme": "Switch light or dark mode"
+    "theme": "Switch light or dark mode",
+    "install": "Install"
   },
   "auth": {
     "emailLabel": "Email address",
@@ -122,19 +123,22 @@
     "buttonDone": "Checked in",
     "due": "Due in",
     "doneNext": "Next check-in: tomorrow before 10:00 AM",
-    "streak": "{count}-day streak",
-    "week": "T F S S M T W",
-    "ladderTitle": "If you're quiet",
+    "streak": "{count} days",
+    "ladderTitle": "If you go quiet",
     "rosa": "Aling Rosa",
-    "rosaInitial": "R",
     "rosaRole": "nearby",
-    "rosaTime": "10:30 AM",
     "mama": "Mama",
-    "mamaInitial": "M",
     "mamaRole": "family",
-    "mamaTime": "11:00 AM",
-    "day": "Wednesday",
-    "greeting": "Good morning"
+    "day": "Wednesday, December 3",
+    "greeting": "Good morning,",
+    "greetingName": "Juan",
+    "streakLabel": "Streak",
+    "you": "You",
+    "youRole": "reminder",
+    "settings": "Settings",
+    "rosaInitial": "R",
+    "mamaInitial": "M",
+    "next": "Next check-in in"
   },
   "why": {
     "title": "When you live alone, <muted>nobody may notice for days.</muted>",
@@ -374,7 +378,9 @@
       "waitingHelp": "They won't be alerted until their heads-up email goes out. Save again to retry.",
       "optedOut": "Opted out",
       "optedOutHelp": "This person asked not to get Tapik emails from you. Add someone else."
-    }
+    },
+    "account": "Your account",
+    "signedInAs": "Signed in as"
   },
   "nav": {
     "home": "Home",
@@ -405,5 +411,69 @@
     "dailyValve": "Tapik can't send more test emails today. Try again tomorrow.",
     "sendFailed": "The test emails didn't go through. Please try again.",
     "generic": "Something went wrong. Please try again."
+  },
+  "install": {
+    "eyebrow": "Works like an app",
+    "title": "Put Tapik on your home screen. <muted>No app store needed.</muted>",
+    "body": "Install Tapik in a few taps. It opens full screen with its own icon, so your daily check-in is always one tap away.",
+    "button": "Install Tapik",
+    "howTo": "See how to install",
+    "installed": "Tapik is installed on this device.",
+    "free": "Free · No app store · Updates on its own",
+    "devicesLabel": "Choose your device",
+    "devices": {
+      "ios": "iPhone & iPad",
+      "android": "Android",
+      "desktop": "Computer"
+    },
+    "steps": {
+      "ios": {
+        "1": {
+          "title": "Open Tapik in Safari",
+          "body": "Other browsers on iPhone can install too, but Safari works best."
+        },
+        "2": {
+          "title": "Tap the Share button",
+          "body": "The square with an arrow, at the bottom of the screen."
+        },
+        "3": {
+          "title": "Tap “Add to Home Screen”",
+          "body": "Scroll down if you don’t see it, then tap Add."
+        }
+      },
+      "android": {
+        "1": {
+          "title": "Open Tapik in Chrome",
+          "body": "Samsung Internet and Edge work the same way."
+        },
+        "2": {
+          "title": "Tap the menu",
+          "body": "The three dots at the top right."
+        },
+        "3": {
+          "title": "Tap “Add to Home screen”",
+          "body": "It may say “Install app”. Then tap Install."
+        }
+      },
+      "desktop": {
+        "1": {
+          "title": "Open Tapik in Chrome or Edge",
+          "body": "On a Mac, Safari works too."
+        },
+        "2": {
+          "title": "Click the install icon",
+          "body": "At the right end of the address bar. Or open the menu and choose “Install Tapik”."
+        },
+        "3": {
+          "title": "Click Install",
+          "body": "On Safari for Mac, choose File, then Add to Dock."
+        }
+      }
+    },
+    "ui": {
+      "ios": "Add to Home Screen",
+      "android": "Add to Home screen",
+      "desktop": "Install"
+    }
   }
 }
