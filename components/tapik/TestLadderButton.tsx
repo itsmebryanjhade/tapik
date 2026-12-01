@@ -23,13 +23,13 @@ export function TestLadderButton() {
   }
 
   return (
-    <div className="mt-3">
+    <div className="mt-5">
       <button
         type="button"
         onClick={run}
         disabled={pending}
         aria-busy={pending}
-        className="h-12 w-full rounded-sm border border-line bg-surface-raised px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint active:translate-y-px"
+        className="h-12 w-full rounded-full border border-line bg-paper px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint active:translate-y-px"
       >
         {pending ? t('testing') : t('test')}
       </button>

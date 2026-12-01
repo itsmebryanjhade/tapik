@@ -42,9 +42,9 @@
     "codeResent": "Na-send na ang bagong code. Gamitin ang code sa pinakabagong email."
   },
   "home": {
-    "morning": "Magandang umaga, {name}",
-    "afternoon": "Magandang hapon, {name}",
-    "evening": "Magandang gabi, {name}",
+    "morning": "Magandang umaga, <muted>{name}</muted>",
+    "afternoon": "Magandang hapon, <muted>{name}</muted>",
+    "evening": "Magandang gabi, <muted>{name}</muted>",
     "settings": "Settings",
     "waitStrong": "Hinihintay ka today.",
     "wait": "Mag-check in bago mag-{time}.",
@@ -95,7 +95,9 @@
     "historyTitle": "Huling 7 check-ins",
     "historyEmpty": "Wala pang check-in. Ang unang tap mo ang simula ng streak.",
     "emergency": "Hindi ito emergency service. Kapag emergency, tumawag sa 911.",
-    "testFailed": "Hindi natuloy ang test. I-check ang connection mo at subukan ulit."
+    "testFailed": "Hindi natuloy ang test. I-check ang connection mo at subukan ulit.",
+    "streakLabel": "Streak",
+    "streakDays": "{count, plural, =0 {Wala pa} one {1 araw} other {# araw}}"
   },
   "hero": {
     "eyebrow": "Silence is the signal.",

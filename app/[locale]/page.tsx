@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { createServerSupabase } from '@/lib/supabase/server';
+import { HeroRipples } from '@/components/landing/HeroRipples';
 import { Landing } from '@/components/landing/Landing';
 import { Logo } from '@/components/landing/Logo';
 import { Icon } from '@/components/landing/Icon';
@@ -56,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const t = await getTranslations('home');
   const hour = Number(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hourCycle: 'h23', timeZone: tz }).format(now));
-  const greeting = t(hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening', { name: profile.name });
+  const greeting = t.rich(hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening', { name: profile.name, muted: (c) => <span className="block text-ink-muted">{c}</span> });
 
   let banner: { state: BannerState; strong: string; text: string };
   if (profile.busy) {
@@ -75,42 +76,60 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     banner = { state: 'waiting', strong: t('waitStrong'), text: t('wait', { time: formatTime(target, tz) }) };
   }
 
+  const dateLabel = new Intl.DateTimeFormat(locale === 'tl' ? 'fil-PH' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: tz }).format(now);
+  const card = 'rounded-[24px] border border-line bg-surface-raised';
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-[440px] flex-col px-4 pt-6 pb-16">
-      <header className="flex items-center justify-between">
+    <main className="mx-auto min-h-screen w-full max-w-[1120px] px-4 pt-4 pb-16 sm:px-6 lg:px-8">
+      <header className="sticky top-3 z-20 flex h-[60px] items-center justify-between rounded-full border border-line bg-paper/75 pr-2 pl-5 shadow-[0_10px_30px_-14px_rgba(11,42,46,0.22)] backdrop-blur-xl">
         <Logo />
-        <Link href={`/${locale}/settings`} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-medium text-teal">
+        <Link href={`/${locale}/settings`} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
           <Icon name="user" />
           <span>{t('settings')}</span>
         </Link>
       </header>
 
-      <h1 className="mt-12 text-[40px] leading-[44px] tracking-[-1.4px] break-words">{greeting}</h1>
-      <div className="mt-6">
-        <StatusBanner {...banner} />
-      </div>
+      <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+          <div>
+            <p className="enter inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-tap" />
+              {dateLabel}
+            </p>
+            <h1 className="enter mt-5 text-[40px] leading-[44px] tracking-[-1.4px] break-words text-balance md:text-[52px] md:leading-[56px] md:tracking-[-2px]">{greeting}</h1>
+          </div>
+          <StatusBanner {...banner} />
 
-      <div className="mt-8 flex flex-col items-center gap-3">
-        <CheckInButton doneAt={doneToday ? formatTime(latest, tz) : null} />
-        <div className="mt-5 flex flex-col items-center gap-2">
-          <Countdown target={target.toISOString()} label={doneToday ? t('next') : t('due')} />
-          <p className="flex items-center gap-1.5 text-[13px] text-ink-muted">
-            <span aria-hidden="true" className="size-2.5 rounded-full bg-tap" />
-            {t('streak', { count: streakDays })}
+          <section aria-label={t('button')} className={`${card} overflow-hidden`}>
+            <div className="relative flex justify-center overflow-hidden px-6 pt-14 pb-12">
+              <HeroRipples className="top-1/2" />
+              <CheckInButton doneAt={doneToday ? formatTime(latest, tz) : null} />
+            </div>
+            <div className="grid grid-cols-2 divide-x divide-line border-t border-line">
+              <div className="px-5 py-4">
+                <Countdown target={target.toISOString()} label={doneToday ? t('next') : t('due')} />
+              </div>
+              <div className="px-5 py-4">
+                <p className="text-[12px] text-ink-muted">{t('streakLabel')}</p>
+                <p className="mt-1 flex items-center gap-2 text-[15px] font-medium">
+                  <span aria-hidden="true" className="size-2.5 rounded-full bg-tap" />
+                  {t('streakDays', { count: streakDays })}
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <Ladder contacts={contacts ?? []} silence={shown} alerts={alerts} deadlineTime={formatTime(upcoming, tz)} tz={tz} />
+          <BusyToggle busy={profile.busy} />
+          <History checkins={checkins.slice(0, 7)} tz={tz} />
+          <p className="flex items-center gap-2 px-1 text-[13px] leading-5 text-ink-muted">
+            <Icon name="phone" />
+            {t('emergency')}
           </p>
         </div>
       </div>
-
-      <div className="mt-8 flex flex-col gap-6">
-        <BusyToggle busy={profile.busy} />
-        <Ladder contacts={contacts ?? []} silence={shown} alerts={alerts} deadlineTime={formatTime(upcoming, tz)} tz={tz} />
-        <History checkins={checkins.slice(0, 7)} tz={tz} />
-      </div>
-
-      <p className="mt-10 flex items-center gap-2 text-[14px] leading-5 text-ink-muted">
-        <Icon name="phone" />
-        {t('emergency')}
-      </p>
     </main>
   );
 }

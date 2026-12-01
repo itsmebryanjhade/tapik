@@ -29,8 +29,8 @@ export function Countdown({ target, label }: { target: string; label: string }) 
   }, [end, router]);
 
   return (
-    <p className="text-[13px] text-ink-muted">
-      {label}{' '}
+    <p className="flex flex-col gap-1 text-[12px] text-ink-muted">
+      {label}
       {/* Ticks every second, so not announced; the banner carries the state for screen readers. */}
       <span role="timer" aria-live="off" className="font-mono text-[15px] leading-5 font-medium text-ink tabular-nums" suppressHydrationWarning>
         {fmt(left)}

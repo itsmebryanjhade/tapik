@@ -8,11 +8,11 @@ type Look = 'waiting' | 'fired' | 'safe';
 interface Step { key: string; heading: string; sub: string; time?: string; look: Look }
 
 const card: Record<Look, string> = {
-  waiting: 'border-line bg-surface-raised',
+  waiting: 'border-line bg-paper',
   fired: 'border-transparent bg-alert-tint',
   safe: 'border-transparent bg-safe-tint',
 };
-const dot: Record<Look, string> = { waiting: 'bg-line', fired: 'bg-alert', safe: 'bg-safe' };
+const dot: Record<Look, string> = { waiting: 'border border-line bg-surface-raised text-ink-muted', fired: 'bg-alert text-paper', safe: 'bg-safe text-paper' };
 const subTone: Record<Look, string> = { waiting: 'text-ink-muted', fired: 'text-alert', safe: 'text-safe' };
 
 /**
@@ -45,14 +45,19 @@ export function Ladder({ contacts, silence, alerts, deadlineTime, tz }: {
   }
 
   return (
-    <section aria-labelledby="ladder-title">
-      <h2 id="ladder-title" className="text-[18px] leading-[26px] font-medium tracking-[-0.2px]">{t('ladderTitle')}</h2>
-      <ol className="relative mt-3 flex flex-col gap-3 pl-6 before:absolute before:top-5 before:bottom-5 before:left-[7px] before:w-0.5 before:bg-line">
-        {steps.map((s) => (
-          <li key={s.key} className={`relative rounded-md border px-4 py-3.5 ${card[s.look]}`}>
-            <span aria-hidden="true" className={`absolute top-5 -left-[22px] size-3 rounded-full ring-4 ring-paper ${dot[s.look]}`} />
+    <section aria-labelledby="ladder-title" className="rounded-[24px] border border-line bg-surface-raised p-5 sm:p-6">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex size-9 flex-none items-center justify-center rounded-full bg-paper text-teal ring-1 ring-line"><Icon name="bell" className="size-[18px]" /></span>
+        <h2 id="ladder-title" className="text-[17px] leading-6 font-medium tracking-[-0.2px]">{t('ladderTitle')}</h2>
+      </div>
+      <ol className="relative mt-5 flex flex-col gap-3 pl-11 before:absolute before:top-6 before:bottom-6 before:left-[13px] before:w-px before:bg-line">
+        {steps.map((s, i) => (
+          <li key={s.key} className={`relative rounded-[16px] border px-4 py-3.5 ${card[s.look]}`}>
+            <span aria-hidden="true" className={`absolute top-3.5 -left-11 flex size-7 items-center justify-center rounded-full font-mono text-[11px] font-medium ring-4 ring-surface-raised ${dot[s.look]}`}>
+              {s.look === 'safe' ? <Icon name="check" className="size-3.5" /> : String(i + 1).padStart(2, '0')}
+            </span>
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="text-[18px] leading-[26px] font-medium tracking-[-0.2px] break-words">{s.heading}</h3>
+              <h3 className="text-[15px] leading-6 font-medium tracking-[-0.2px] break-words">{s.heading}</h3>
               {s.time && <span className={`font-mono text-[13px] font-medium ${subTone[s.look]}`}>{s.time}</span>}
             </div>
             <p className={`mt-0.5 flex items-center gap-1 text-[14px] leading-5 ${subTone[s.look]}`}>

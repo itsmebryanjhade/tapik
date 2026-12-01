@@ -1,5 +1,6 @@
 'use client';
 
+import { CHECKIN_EVENT } from '@/components/landing/HeroRipples';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -17,6 +18,7 @@ export function CheckInButton({ doneAt }: { doneAt: string | null }) {
     setRipple((r) => r + 1);
     setError(false);
     navigator.vibrate?.(60);
+    window.dispatchEvent(new Event(CHECKIN_EVENT));
     startTransition(async () => {
       try {
         const res = await fetch('/api/checkin', { method: 'POST' });
@@ -30,7 +32,7 @@ export function CheckInButton({ doneAt }: { doneAt: string | null }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative">
+      <div className="relative z-10">
         {!done && !pending && <span aria-hidden="true" className="due-pulse absolute top-1/2 left-1/2 size-[176px] rounded-full bg-teal-tint" />}
         {ripple > 0 && <span key={ripple} aria-hidden="true" className="tap-ripple absolute top-1/2 left-1/2 size-[176px] rounded-full border-2 border-tap" />}
         {/* Disabled only while a request is in flight; once done, tapping again records another check-in. */}

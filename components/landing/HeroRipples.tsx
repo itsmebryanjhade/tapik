@@ -8,7 +8,7 @@ export const CHECKIN_EVENT = 'tapik:checkin';
 // whole hero when someone taps "Okay ako" in the demo. Under reduced motion the rings rest in place.
 // The hero's entrance (phone rise, cards, fade) is defined here too. Keyframes live here, not in globals.css,
 // so the hero carries its own motion.
-export function HeroRipples() {
+export function HeroRipples({ className = 'top-[312px]' }: { className?: string }) {
   const [bursts, setBursts] = useState<number[]>([]);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export function HeroRipples() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="hero-ripples pointer-events-none absolute top-[312px] left-1/2 size-0">
+    <div aria-hidden="true" className={`hero-ripples pointer-events-none absolute left-1/2 size-0 ${className}`}>
       <style>{`
         @keyframes hero-wave { 0% { transform: translate(-50%, -50%) scale(.32); opacity: 0; } 12% { opacity: .9; } 100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; } }
         @keyframes hero-burst { from { transform: translate(-50%, -50%) scale(.3); opacity: 1; } to { transform: translate(-50%, -50%) scale(3.2); opacity: 0; } }

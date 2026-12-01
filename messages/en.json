@@ -42,9 +42,9 @@
     "codeResent": "New code sent. Use the code in the newest email."
   },
   "home": {
-    "morning": "Good morning, {name}",
-    "afternoon": "Good afternoon, {name}",
-    "evening": "Good evening, {name}",
+    "morning": "Good morning, <muted>{name}</muted>",
+    "afternoon": "Good afternoon, <muted>{name}</muted>",
+    "evening": "Good evening, <muted>{name}</muted>",
     "settings": "Settings",
     "waitStrong": "Waiting for today.",
     "wait": "Check in before {time}.",
@@ -95,7 +95,9 @@
     "historyTitle": "Last 7 check-ins",
     "historyEmpty": "No check-ins yet. Your first tap starts the streak.",
     "emergency": "Not an emergency service. In an emergency, call 911.",
-    "testFailed": "The test didn't go through. Check your connection and try again."
+    "testFailed": "The test didn't go through. Check your connection and try again.",
+    "streakLabel": "Streak",
+    "streakDays": "{count, plural, =0 {Not yet} one {1 day} other {# days}}"
   },
   "hero": {
     "eyebrow": "Silence is the signal.",
