@@ -9,7 +9,6 @@ import { PhoneDemo } from './PhoneDemo';
 import { ThemeToggle } from './ThemeToggle';
 
 const wrap = 'mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8';
-const h2 = 'text-[28px] leading-[34px] tracking-[-0.8px] md:text-[40px] md:leading-[46px] md:tracking-[-1.4px]';
 const section = 'py-20 md:py-28';
 
 // Hero texture: a fine dot grid in the line colour, fading out from behind the headline.

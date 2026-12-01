@@ -28,7 +28,12 @@
     "errorLink": "Expired na o nagamit na ang sign-in link na iyon. Ilagay ang email mo para sa bago.",
     "loginTitle": "Mag-sign in sa Tapik. <muted>Walang password.</muted>",
     "loginBody": "Magse-send kami ng link sa email mo. Bago ka rito? Ang parehong link ang gagawa ng account mo.",
-    "back": "Bumalik sa Tapik"
+    "back": "Bumalik sa Tapik",
+    "panel": {
+      "checkedTitle": "Naka-check in · 8:46 AM",
+      "checkedBody": "Walang ia-alert today.",
+      "streak": "12-day streak"
+    }
   },
   "home": {
     "signedInAs": "Naka-sign in ka bilang {email}",

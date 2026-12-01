@@ -28,7 +28,12 @@
     "errorLink": "That sign-in link expired or was already used. Enter your email for a new one.",
     "loginTitle": "Sign in to Tapik. <muted>No password needed.</muted>",
     "loginBody": "We'll email you a link. New here? The same link creates your account.",
-    "back": "Back to Tapik"
+    "back": "Back to Tapik",
+    "panel": {
+      "checkedTitle": "Checked in · 8:46 AM",
+      "checkedBody": "Nobody will be alerted today.",
+      "streak": "12-day streak"
+    }
   },
   "home": {
     "signedInAs": "You're signed in as {email}",
