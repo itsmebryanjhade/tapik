@@ -1,6 +1,6 @@
 process.env.TZ = 'UTC';
 import { expect, test } from 'vitest';
-import { deadlineOn, mostRecentDeadline, isSatisfied, nextDueDeadline, streak, formatTime } from '@/lib/time/deadline';
+import { deadlineOn, mostRecentDeadline, isSatisfied, nextDueDeadline, streak, formatTime, countdownTarget } from '@/lib/time/deadline';
 
 const M = 'Asia/Manila';
 test('deadlineOn is Manila wall time', () => {
@@ -34,4 +34,15 @@ test('streak counts consecutive satisfied deadlines', () => {
 test('formatTime', () => {
   expect(formatTime(new Date('2026-12-01T02:00:00Z'), M)).toBe('10:00 AM');
   expect(formatTime(new Date('2026-12-01T02:00:00Z'), M)).not.toContain(' ');
+});
+
+test('countdownTarget: due today before deadline, capped at tomorrow after a late check-in', () => {
+  const at = (iso: string) => new Date(iso);
+  // 8 AM Manila, no check-in: today's 10 AM.
+  expect(countdownTarget(at('2026-12-01T00:00:00Z'), '10:00', M, []).toISOString()).toBe('2026-12-01T02:00:00.000Z');
+  // Checked in 11 AM Manila (after the deadline), now 11:05 AM: tomorrow's 10 AM, under 24h away.
+  const now = at('2026-12-01T03:05:00Z');
+  const t = countdownTarget(now, '10:00', M, [at('2026-12-01T03:00:00Z')]);
+  expect(t.toISOString()).toBe('2026-12-02T02:00:00.000Z');
+  expect(t.getTime() - now.getTime()).toBeLessThan(24 * 3600 * 1000);
 });

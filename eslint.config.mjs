@@ -12,11 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Legacy fingerprint-auth code, replaced by build plan Tasks 7-9; lint it again once rewritten.
-    "app/[[]locale]/settings/**",
-    "app/[[]locale]/setup/**",
-    "app/api/**",
-    "lib/utils.ts",
   ]),
 ]);
 

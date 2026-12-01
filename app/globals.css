@@ -26,6 +26,14 @@
   --radius-md: 14px;
   --radius-lg: 22px;
   --radius-full: 999px;
+  /* Spacing tokens; Tailwind's 4px scale lines up (space-3 = p-3 = 12px). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
   color-scheme: light;
 }
 

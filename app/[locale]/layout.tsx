@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
 import { Onest, JetBrains_Mono } from 'next/font/google';
+import { RegisterSW } from '@/components/tapik/RegisterSW';
 import '../globals.css';
 
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'], weight: ['400', '500'] });
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       type: 'website',
       images: [{ url: '/brand/tapik-icon-glossy.webp', alt: 'Tapik' }],
     },
+    icons: { apple: '/icons/apple-touch-icon.png' },
     twitter: { card: 'summary', title: 'Tapik', description: t('description'), images: ['/brand/tapik-icon-glossy.webp'] },
   };
 }
@@ -31,10 +33,7 @@ const themeScript = `try{var t=localStorage.getItem('tapik-theme');if(t!=='light
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f9f8' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c1c1e' },
-  ],
+  themeColor: '#06525c',
 };
 
 export default async function LocaleLayout({
@@ -55,6 +54,7 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-screen bg-paper text-ink antialiased">
         <NextIntlClientProvider messages={messages}>{children}</NextIntlClientProvider>
+        <RegisterSW />
       </body>
     </html>
   );
