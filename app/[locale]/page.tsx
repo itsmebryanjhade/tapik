@@ -5,6 +5,7 @@ import { createServerSupabase } from '@/lib/supabase/server';
 import { HeroRipples } from '@/components/landing/HeroRipples';
 import { Landing } from '@/components/landing/Landing';
 import { Logo } from '@/components/landing/Logo';
+import { ThemeToggle } from '@/components/landing/ThemeToggle';
 import { Icon } from '@/components/landing/Icon';
 import { StatusBanner, type BannerState } from '@/components/tapik/StatusBanner';
 import { CheckInButton } from '@/components/tapik/CheckInButton';
@@ -85,10 +86,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <main className="mx-auto min-h-screen w-full max-w-[1120px] px-4 pt-4 pb-16 sm:px-6 lg:px-8">
       <header className="sticky top-3 z-20 flex h-[60px] items-center justify-between rounded-full border border-line bg-paper/75 pr-2 pl-5 shadow-[0_10px_30px_-14px_rgba(11,42,46,0.22)] backdrop-blur-xl">
         <Logo />
-        <Link href={`/${locale}/settings`} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <Link href={`/${locale}/settings`} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint">
           <Icon name="user" />
           <span>{t('settings')}</span>
         </Link>
+        </div>
       </header>
 
       <div className="mt-10 grid gap-6 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">

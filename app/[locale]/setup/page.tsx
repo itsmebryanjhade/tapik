@@ -2,6 +2,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AccountForm } from '@/components/account/AccountForm';
 import { Logo } from '@/components/landing/Logo';
+import { ThemeToggle } from '@/components/landing/ThemeToggle';
 import { createServerSupabase, getUserOrRedirect } from '@/lib/supabase/server';
 import { saveSetup } from './actions';
 
@@ -22,7 +23,10 @@ export default async function SetupPage({ params }: { params: Promise<{ locale: 
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1120px] px-4 pt-8 pb-16 sm:px-6 lg:px-8 lg:pt-10">
-      <Logo />
+      <div className="flex items-center justify-between">
+        <Logo />
+        <ThemeToggle />
+      </div>
       <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <aside className="lg:sticky lg:top-10 lg:self-start">
           <p className="enter inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-raised py-1.5 pr-3.5 pl-3 text-[13px] font-medium text-ink-muted">
