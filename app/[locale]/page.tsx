@@ -39,7 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const today = localDate(now, tz);
   const checkins = (checkinRows ?? []).map((r) => new Date(r.at));
   const latest = checkins[0];
-  // Done = the upcoming deadline is already covered (its window, not the calendar day); latest is then the covering check-in.
+  // Done: the upcoming deadline is covered, or a check-in made today covered the one that just passed (see isDone).
   const doneToday = !!latest && isDone(now, deadline, tz, checkins);
 
   // The ladder shows the open silence, or one resolved today (with its safe row); otherwise only waiting steps.

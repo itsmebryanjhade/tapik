@@ -53,9 +53,13 @@ export function formatTime(d: Date, tz: string): string {
   return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d).replace(/[  ]/g, ' '); // some ICU builds emit a narrow nbsp before AM/PM
 }
 
-/** Home is "done" when the upcoming deadline is already covered by a check-in in its window. */
+/** Home is "done" when the upcoming deadline is already covered, or when the deadline that just passed
+ *  was covered by a check-in made today (local), so a morning check-in stays done for the rest of the day. */
 export function isDone(now: Date, deadline: string, tz: string, checkins: Date[]): boolean {
-  return isSatisfied(nextDeadline(now, deadline, tz), checkins);
+  if (isSatisfied(nextDeadline(now, deadline, tz), checkins)) return true;
+  const d = mostRecentDeadline(now, deadline, tz);
+  const today = localDate(now, tz);
+  return checkins.some((c) => c > new Date(d.getTime() - DAY) && c <= d && localDate(c, tz) === today);
 }
 
 /** What the home countdown counts to: the next unmet deadline, but no later than the deadline on the day

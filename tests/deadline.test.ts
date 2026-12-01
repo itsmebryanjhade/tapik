@@ -57,3 +57,15 @@ test('11 PM check-in, then past midnight: still done, countdown to that morning\
   // Once Dec 2 10 AM passes, it is due again for Dec 3.
   expect(isDone(new Date('2026-12-02T02:30:00Z'), '10:00', M, [ci])).toBe(false);
 });
+
+test('9 AM check-in stays done for the rest of that day, then is due after midnight', () => {
+  const ci = new Date('2026-12-01T01:00:00Z'); // 9 AM Dec 1 Manila
+  for (const iso of ['2026-12-01T02:01:00Z', '2026-12-01T15:30:00Z']) { // 10:01 AM and 11:30 PM
+    const now = new Date(iso);
+    expect(isDone(now, '10:00', M, [ci])).toBe(true);
+    const t = countdownTarget(now, '10:00', M, [ci]);
+    expect(t.toISOString()).toBe('2026-12-02T02:00:00.000Z');
+    expect(t.getTime() - now.getTime()).toBeLessThanOrEqual(24 * 3600 * 1000);
+  }
+  expect(isDone(new Date('2026-12-01T16:30:00Z'), '10:00', M, [ci])).toBe(false); // 12:30 AM Dec 2
+});
