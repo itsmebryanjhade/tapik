@@ -36,3 +36,18 @@ test('subject mentions Tapik, never Still Kicking', () => {
       expect(r.subject + r.text + r.html).not.toMatch(/still kicking/i);
     }
 });
+test('tl headsup uses po and kayo', () => {
+  const r = render('headsup', { ...base, locale: 'tl' });
+  expect(r.text).toContain('po');
+  expect(r.text).toContain('kayo');
+});
+test('step3 omits the alerted sentence without c1Name', () => {
+  expect(render('step3', { ...base, c1Name: undefined }).text).not.toContain('alerted');
+  expect(render('step3', { ...base, locale: 'tl', c1Name: undefined }).text).not.toContain('Na-alert');
+});
+test('followup to the user has app link and no opt-out', () => {
+  const r = render('followup', { ...base, contactName: undefined });
+  expect(r.text).not.toContain('optout');
+  expect(r.text).not.toContain('911');
+  expect(r.text).toContain(base.appUrl);
+});

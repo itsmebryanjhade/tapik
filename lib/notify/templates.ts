@@ -9,7 +9,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 const E911 = {
   en: 'Not an emergency service. In an emergency, call 911.',
-  tl: 'Hindi po ito emergency service. Sa emergency, tumawag sa 911.',
+  tl: 'Hindi po ito emergency service. Kung may emergency, tumawag po sa 911.',
 };
 const REMOVE = { en: 'Remove me from these emails', tl: 'Alisin po ako sa mga email na ito' };
 const OPEN = { en: 'Open Tapik', tl: 'Buksan ang Tapik' };
@@ -26,7 +26,7 @@ export function render(kind: TemplateKind, ctx: TemplateCtx): { subject: string;
       subject = en ? `${u} added you as a contact on Tapik` : `Idinagdag ka ni ${u} bilang contact sa Tapik`;
       body = en
         ? `${u} added you as their ${tierLabel} contact on Tapik. You'll only hear from us if they miss a daily check-in.`
-        : `Idinagdag ka ni ${u} bilang ${tierLabel === 'family' ? 'family' : 'nearby'} contact sa Tapik. Mag-e-email lang kami po kapag hindi sila nag-check in.`;
+        : `Idinagdag po kayo ni ${u} bilang ${tierLabel === 'family' ? 'family' : 'nearby'} contact sa Tapik. Mag-e-email lang po kami kapag hindi nag-check in si ${u} sa araw-araw niyang check-in.`;
       break;
     case 'step1':
       subject = en ? 'Are you okay? Check in on Tapik' : 'Okay ka lang ba? Mag-check in sa Tapik';
@@ -45,7 +45,7 @@ export function render(kind: TemplateKind, ctx: TemplateCtx): { subject: string;
       body = (en
         ? `Hi ${c}, ${u} hasn't checked in since ${since}. You're the closest to them. Could you please look in on them?`
         : `Hi ${c}, si ${u} po ay hindi pa nag-check in since ${since}. Kayo po ang pinakamalapit. Pwede po bang pakisilip siya?`)
-        + (en ? ` ${c1Name} has been alerted too.` : ` Na-alert na rin po si ${c1Name}.`);
+        + (!c1Name ? '' : en ? ` ${c1Name} has been alerted too.` : ` Na-alert na rin po si ${c1Name}.`);
       break;
     case 'followup':
       subject = en ? `Tapik: ${u} still hasn't checked in` : `Tapik: hindi pa rin nag-check in si ${u}`;
