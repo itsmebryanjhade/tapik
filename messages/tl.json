@@ -1,6 +1,11 @@
 {
   "meta": {
-    "description": "Daily check-in para sa mga nakatira mag-isa. Isang tap lang kada araw. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan."
+    "description": "Daily check-in para sa mga nakatira mag-isa. Isang tap lang kada araw. Kapag tahimik ka, ire-remind ka muna ng Tapik, tapos ang taong pinakamalapit sa'yo, tapos ang pamilya mo. Walang location, kahit kailan.",
+    "title": "Tapik · Daily check-in para sa mga nakatira mag-isa",
+    "ogLine1": "Daily check-in para sa",
+    "ogLine2": "mga nakatira mag-isa.",
+    "ogFoot": "Isang tap kada araw · Pinakamalapit muna · Walang location",
+    "ogButton": "Okay ako"
   },
   "site": {
     "skip": "Lumaktaw sa content",

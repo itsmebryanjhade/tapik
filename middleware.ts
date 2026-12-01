@@ -28,5 +28,5 @@ export default async function middleware(request: NextRequest) {
 
 export const config = {
   // Every page route; API, auth callback, opt-out, Next internals and files are left alone.
-  matcher: ['/((?!api|auth|optout|_next|_vercel|.*\\..*).*)'],
+  matcher: ['/((?!api|auth|optout|_next|_vercel|.*opengraph-image|.*\\..*).*)'],
 };

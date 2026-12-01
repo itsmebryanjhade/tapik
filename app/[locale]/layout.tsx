@@ -14,18 +14,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
     metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
-    title: 'Tapik',
+    title: t('title'),
     description: t('description'),
+    // The preview image comes from app/[locale]/opengraph-image.tsx.
     openGraph: {
-      title: 'Tapik',
+      title: t('title'),
       description: t('description'),
       siteName: 'Tapik',
       locale: locale === 'tl' ? 'tl_PH' : 'en_PH',
       type: 'website',
-      images: [{ url: '/brand/tapik-icon-glossy.webp', alt: 'Tapik' }],
     },
     icons: { icon: { url: '/brand/tapik-icon-glossy.png', type: 'image/png' }, apple: '/icons/apple-touch-icon.png' },
-    twitter: { card: 'summary', title: 'Tapik', description: t('description'), images: ['/brand/tapik-icon-glossy.webp'] },
+    twitter: { card: 'summary_large_image', title: t('title'), description: t('description') },
   };
 }
 

@@ -1,6 +1,11 @@
 {
   "meta": {
-    "description": "A daily check-in for people who live alone. One tap a day. If you go quiet, Tapik reminds you, then the person nearest you, then your family. No location, ever."
+    "description": "A daily check-in for people who live alone. One tap a day. If you go quiet, Tapik reminds you, then the person nearest you, then your family. No location, ever.",
+    "title": "Tapik · A daily check-in for people who live alone",
+    "ogLine1": "A daily check-in",
+    "ogLine2": "for people who live alone.",
+    "ogFoot": "One tap a day · Nearest person first · No location, ever",
+    "ogButton": "Okay ako"
   },
   "site": {
     "skip": "Skip to content",
