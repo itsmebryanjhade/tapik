@@ -94,7 +94,8 @@
     "testSent": "Three test emails are on their way to your inbox. Nobody else got them.",
     "historyTitle": "Last 7 check-ins",
     "historyEmpty": "No check-ins yet. Your first tap starts the streak.",
-    "emergency": "Not an emergency service. In an emergency, call 911."
+    "emergency": "Not an emergency service. In an emergency, call 911.",
+    "testFailed": "The test didn't go through. Check your connection and try again."
   },
   "hero": {
     "eyebrow": "Silence is the signal.",

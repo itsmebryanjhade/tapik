@@ -14,9 +14,13 @@ export function BusyToggle({ busy }: { busy: boolean }) {
   function flip() {
     setError(false);
     startTransition(async () => {
-      const res = await toggleBusy(!busy);
-      if (res.ok) router.refresh();
-      else setError(true);
+      try {
+        const res = await toggleBusy(!busy);
+        if (res.ok) router.refresh();
+        else setError(true);
+      } catch {
+        setError(true);
+      }
     });
   }
 
@@ -27,6 +31,7 @@ export function BusyToggle({ busy }: { busy: boolean }) {
       <button
         type="button"
         onClick={flip}
+        disabled={pending}
         aria-pressed={busy}
         aria-busy={pending}
         className="mt-3 h-12 w-full rounded-sm border border-line bg-surface-raised px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint active:translate-y-px"

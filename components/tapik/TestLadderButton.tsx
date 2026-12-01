@@ -13,8 +13,12 @@ export function TestLadderButton() {
   function run() {
     setResult(null);
     startTransition(async () => {
-      const res = await testLadder(locale);
-      setResult(res.ok ? { ok: true, text: t('testSent') } : { ok: false, text: res.error });
+      try {
+        const res = await testLadder(locale);
+        setResult(res.ok ? { ok: true, text: t('testSent') } : { ok: false, text: res.error });
+      } catch {
+        setResult({ ok: false, text: t('testFailed') });
+      }
     });
   }
 
@@ -23,6 +27,7 @@ export function TestLadderButton() {
       <button
         type="button"
         onClick={run}
+        disabled={pending}
         aria-busy={pending}
         className="h-12 w-full rounded-sm border border-line bg-surface-raised px-5 text-[15px] font-medium text-teal transition-colors hover:bg-teal-tint active:translate-y-px"
       >

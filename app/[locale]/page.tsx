@@ -12,7 +12,7 @@ import { BusyToggle } from '@/components/tapik/BusyToggle';
 import { Ladder } from '@/components/tapik/Ladder';
 import { History } from '@/components/tapik/History';
 import type { AlertRow, CheckinRow, ContactRow, ProfileRow, SilenceRow } from '@/lib/db/types';
-import { countdownTarget, formatTime, isSatisfied, localDate, nextDeadline, streak } from '@/lib/time/deadline';
+import { countdownTarget, formatTime, isDone, isSatisfied, localDate, nextDeadline, streak } from '@/lib/time/deadline';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -39,7 +39,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const today = localDate(now, tz);
   const checkins = (checkinRows ?? []).map((r) => new Date(r.at));
   const latest = checkins[0];
-  const doneToday = !!latest && localDate(latest, tz) === today;
+  // Done = the upcoming deadline is already covered (its window, not the calendar day); latest is then the covering check-in.
+  const doneToday = !!latest && isDone(now, deadline, tz, checkins);
 
   // The ladder shows the open silence, or one resolved today (with its safe row); otherwise only waiting steps.
   const shown = silence && (!silence.resolved_at || localDate(new Date(silence.resolved_at), tz) === today) ? silence : null;

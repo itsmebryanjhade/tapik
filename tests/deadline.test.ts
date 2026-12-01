@@ -1,6 +1,6 @@
 process.env.TZ = 'UTC';
 import { expect, test } from 'vitest';
-import { deadlineOn, mostRecentDeadline, isSatisfied, nextDueDeadline, streak, formatTime, countdownTarget } from '@/lib/time/deadline';
+import { deadlineOn, mostRecentDeadline, isSatisfied, nextDueDeadline, streak, formatTime, countdownTarget, isDone } from '@/lib/time/deadline';
 
 const M = 'Asia/Manila';
 test('deadlineOn is Manila wall time', () => {
@@ -45,4 +45,15 @@ test('countdownTarget: due today before deadline, capped at tomorrow after a lat
   const t = countdownTarget(now, '10:00', M, [at('2026-12-01T03:00:00Z')]);
   expect(t.toISOString()).toBe('2026-12-02T02:00:00.000Z');
   expect(t.getTime() - now.getTime()).toBeLessThan(24 * 3600 * 1000);
+});
+
+test('11 PM check-in, then past midnight: still done, countdown to that morning\'s deadline', () => {
+  const ci = new Date('2026-12-01T15:00:00Z'); // 11 PM Dec 1 Manila
+  const now = new Date('2026-12-01T16:30:00Z'); // 12:30 AM Dec 2 Manila
+  expect(isDone(now, '10:00', M, [ci])).toBe(true);
+  const t = countdownTarget(now, '10:00', M, [ci]);
+  expect(t.toISOString()).toBe('2026-12-02T02:00:00.000Z');
+  expect(t.getTime() - now.getTime()).toBeLessThan(24 * 3600 * 1000);
+  // Once Dec 2 10 AM passes, it is due again for Dec 3.
+  expect(isDone(new Date('2026-12-02T02:30:00Z'), '10:00', M, [ci])).toBe(false);
 });

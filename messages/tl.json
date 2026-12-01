@@ -94,7 +94,8 @@
     "testSent": "Papunta na sa inbox mo ang tatlong test emails. Walang ibang nakatanggap.",
     "historyTitle": "Huling 7 check-ins",
     "historyEmpty": "Wala pang check-in. Ang unang tap mo ang simula ng streak.",
-    "emergency": "Hindi ito emergency service. Kapag emergency, tumawag sa 911."
+    "emergency": "Hindi ito emergency service. Kapag emergency, tumawag sa 911.",
+    "testFailed": "Hindi natuloy ang test. I-check ang connection mo at subukan ulit."
   },
   "hero": {
     "eyebrow": "Silence is the signal.",

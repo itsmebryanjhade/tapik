@@ -53,10 +53,18 @@ export function formatTime(d: Date, tz: string): string {
   return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz }).format(d).replace(/[  ]/g, ' '); // some ICU builds emit a narrow nbsp before AM/PM
 }
 
-/** What the home countdown counts to: the next unmet deadline, but never past tomorrow's,
- *  so a check-in made after today's deadline (which also covers tomorrow's) still shows under 24h. */
+/** Home is "done" when the upcoming deadline is already covered by a check-in in its window. */
+export function isDone(now: Date, deadline: string, tz: string, checkins: Date[]): boolean {
+  return isSatisfied(nextDeadline(now, deadline, tz), checkins);
+}
+
+/** What the home countdown counts to: the next unmet deadline, but no later than the deadline on the day
+ *  after the latest check-in, so a late check-in (which also covers the next deadline) still shows under 24h. */
 export function countdownTarget(now: Date, deadline: string, tz: string, checkins: Date[]): Date {
   const due = nextDueDeadline(now, deadline, tz, checkins);
-  const tomorrow = deadlineOn(shiftDate(localDate(now, tz), 1), deadline, tz);
-  return due < tomorrow ? due : tomorrow;
+  const past = checkins.filter((c) => c <= now);
+  if (!past.length) return due;
+  const latest = new Date(Math.max(...past.map((c) => c.getTime())));
+  const cap = deadlineOn(shiftDate(localDate(latest, tz), 1), deadline, tz);
+  return cap > now && cap < due ? cap : due;
 }

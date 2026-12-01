@@ -33,10 +33,11 @@ export function CheckInButton({ doneAt }: { doneAt: string | null }) {
       <div className="relative">
         {!done && !pending && <span aria-hidden="true" className="due-pulse absolute top-1/2 left-1/2 size-[176px] rounded-full bg-teal-tint" />}
         {ripple > 0 && <span key={ripple} aria-hidden="true" className="tap-ripple absolute top-1/2 left-1/2 size-[176px] rounded-full border-2 border-tap" />}
-        {/* Never disabled: tapping again just records another check-in. */}
+        {/* Disabled only while a request is in flight; once done, tapping again records another check-in. */}
         <button
           type="button"
           onClick={checkIn}
+          disabled={pending}
           className={`relative flex size-[176px] flex-col items-center justify-center gap-1 rounded-full transition-transform duration-[180ms] ease-[cubic-bezier(.3,1.4,.6,1)] focus-visible:outline-offset-4 active:scale-[.96] motion-reduce:transition-none ${
             done ? 'border border-line bg-surface-raised text-teal' : 'bg-teal text-on-teal shadow-raised ring-[10px] ring-teal-tint'
           } ${pending ? 'scale-[.96]' : ''}`}
