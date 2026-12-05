@@ -8,6 +8,12 @@ import { ctaBand } from '@/components/landing/Landing';
 import { Logo } from '@/components/landing/Logo';
 import { ThemeToggle } from '@/components/landing/ThemeToggle';
 import { localePath } from '@/lib/locale-path';
+import { languageAlternates } from '@/lib/site';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return { alternates: { canonical: localePath(locale, '/login'), languages: languageAlternates('/login') } };
+}
 
 export default async function LoginPage({
   params,

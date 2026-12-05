@@ -505,7 +505,12 @@ export function Landing({ locale }: { locale: string }) {
 
         <div className={wrap}>
           <div className="flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-muted md:flex-row md:items-center md:justify-between">
-            <p>&copy; 2026 Tapik. {t('footer.tagline')}</p>
+            <p>
+              &copy; 2026 Tapik. {t('footer.tagline')} Built by{' '}
+              <a href="https://bryanjhadeebuan.sanx.dev" className="font-medium text-ink underline underline-offset-4 transition-colors hover:text-teal">
+                Bryan Jhade Ebuan
+              </a>
+            </p>
             <p>{t('footer.emergency')}</p>
           </div>
         </div>

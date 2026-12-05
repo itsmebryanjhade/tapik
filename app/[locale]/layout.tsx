@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { Onest, JetBrains_Mono } from 'next/font/google';
 import { RegisterSW } from '@/components/tapik/RegisterSW';
 import { SmoothScroll } from '@/components/SmoothScroll';
+import { SITE_URL } from '@/lib/site';
 import '../globals.css';
 
 const onest = Onest({ variable: '--font-onest', subsets: ['latin'], weight: ['400', '500'] });
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   return {
-    metadataBase: new URL(process.env.APP_URL || 'http://localhost:3000'),
+    metadataBase: new URL(SITE_URL),
     title: t('title'),
     description: t('description'),
     // The preview image comes from app/[locale]/opengraph-image.tsx.
